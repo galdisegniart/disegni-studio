@@ -61,9 +61,14 @@ eleventyComputed:
   <blockquote>{{ p.closingQuote }}</blockquote>
   <div class="about-closing-copy">
     <p>{{ p.closingText }}</p>
+    {% if p.bookingCtaHref %}
+    <div class="about-booking-action">
+      <a class="cta" href="{{ p.bookingCtaHref }}" target="_blank" rel="noopener noreferrer">{{ p.bookingCtaLabel }} <span>{% if locale == 'he' %}←{% else %}→{% endif %}</span></a>
+    </div>
+    {% endif %}
     <div class="hero-actions balanced-actions">
-      <a class="cta" href="{{ p.closingCta1Href }}">{{ p.closingCta1Label }} <span>←</span></a>
-      <a class="cta cta-outline" href="{{ p.closingCta2Href }}">{{ p.closingCta2Label }} <span>←</span></a>
+      <a class="cta cta-outline" href="{{ p.closingCta1Href }}">{{ p.closingCta1Label }} <span>{% if locale == 'he' %}←{% else %}→{% endif %}</span></a>
+      <a class="cta cta-outline" href="{{ p.closingCta2Href }}">{{ p.closingCta2Label }} <span>{% if locale == 'he' %}←{% else %}→{% endif %}</span></a>
     </div>
   </div>
 </section>

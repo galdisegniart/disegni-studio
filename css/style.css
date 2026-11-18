@@ -4776,6 +4776,15 @@ a.workshop-compare-row:hover .workshop-compare-arrow {
   line-height: 1.7;
 }
 
+.about-booking-action {
+  margin-bottom: 12px;
+}
+
+.about-booking-action .cta {
+  margin-top: 0;
+  width: min(100%, 520px);
+}
+
 .balanced-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
