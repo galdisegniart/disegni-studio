@@ -1651,28 +1651,28 @@ footer {
   width: 56px;
   height: 56px;
   padding: 0;
-  border: 1px solid var(--line);
+  border: none;
   border-radius: 8px;
   background: var(--black);
   box-shadow: none;
   cursor: pointer;
   overflow: hidden;
-  transition: opacity 0.2s, border-color 0.2s;
+  opacity: 0.6;
+  transition: opacity 0.2s;
 }
 
 .artwork-thumbnail:hover {
-  opacity: 1;
-  border-color: var(--dim);
+  opacity: 0.9;
 }
 
 .artwork-thumbnail.is-active {
   opacity: 1;
-  border-color: var(--bone);
+  border: none;
   box-shadow: none;
 }
 
 .artwork-thumbnail:not(.is-active) {
-  opacity: 0.65;
+  opacity: 0.6;
 }
 
 .artwork-thumbnail img {
@@ -1680,7 +1680,7 @@ footer {
   height: 100%;
   display: block;
   object-fit: cover;
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--black);
 }
 
@@ -2018,7 +2018,7 @@ body.product-lightbox-lock {
   .artwork-detail-grid .print-order {
     margin: 32px 0 0;
     width: 100%;
-    max-width: 480px;
+    max-width: none;
   }
 
   .artwork-detail-grid .original-purchase-block {

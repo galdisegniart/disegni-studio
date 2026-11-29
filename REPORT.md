@@ -1,23 +1,18 @@
-# Completion Report: Hero Artwork Display and 3-Column Product Options
+# Completion Report: Refined Gallery Thumbnails and 3-Column Width Expansion
 
 ## Overview
-Upgraded the artwork presentation for products with mockups (such as Orin) to match the majestic, full-scale hero presentation of Light, while organizing the purchase options into an efficient 3-column layout without harsh highlight stripes or letterboxing.
+Removed all border lines and stripes from artwork thumbnails, relying purely on smooth opacity for active and resting states. Expanded the purchase options container to full column width so the 3-column cards fill the available space completely without empty gaps.
 
 ## Changes Implemented
 
-1. Hero Artwork Display (css/style.css):
-   - Removed white square box (`background: #fff; aspect-ratio: 1;`) from `.artwork-gallery .artwork-stage`.
-   - Removed the 64px artificial shrinking constraint (`calc(100% - 64px)`).
-   - Changed `.artwork-gallery` to a column layout where `.artwork-stage` occupies full column width, natural aspect ratio, and up to `80svh` height on dark background, matching Light.
-   - Realigned gallery thumbnails (`.artwork-thumbnails`) to sit underneath the artwork in a centered, clean horizontal row.
-   - Kept the artwork magnifying zoom lens active on hover across all products.
+1. Artwork Thumbnails (css/style.css):
+   - Set `border: none;` on `.artwork-thumbnail` and `.artwork-thumbnail.is-active`, eliminating visible border lines/stripes.
+   - Active state is distinguished purely by 100% full opacity, resting state is 60% opacity, and hover is 90% opacity.
 
-2. Product Options 3-Column Layout (css/style.css):
-   - Updated `.print-order-cards` to 3 columns on screens 481px and wider (`grid-template-columns: repeat(3, minmax(0, 1fr));`), utilizing horizontal space and significantly reducing vertical page length.
-   - Set `.option-card-image` to 58x58px with clean `object-fit: cover` and dark background.
-   - Maintained clean, subtle 1px border lines (`var(--line)`) without harsh highlight stripes.
+2. Full-Width 3-Column Options (css/style.css):
+   - Removed `max-width: 480px` constraint on `.artwork-detail-grid .print-order`, allowing the 3-column card grid to fill 100% of the available column width and eliminating empty dark space.
 
 ## Verification
 - Rebuilt all 160 pages cleanly with Eleventy (`npx @11ty/eleventy`).
-- Verified zero errors and clean git status.
+- Verified clean build and zero errors.
 - Verified no emojis and no long dashes in codebase or commit messages.
