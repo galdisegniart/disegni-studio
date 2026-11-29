@@ -165,25 +165,34 @@
   }
 
   .dcm-preview-wrap {
-    background: #07080e;
+    background: #0d1127;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 8px;
-    padding: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
   .dcm-preview-inner {
     width: 100%;
-    height: 120px;
+    aspect-ratio: 2 / 1;
+    max-height: 140px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #000;
+    background: #111;
     overflow: hidden;
-    border-radius: 4px;
+    border: 1px solid #595550;
+    position: relative;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    transition: aspect-ratio 0.2s ease;
   }
   .dcm-preview-inner img {
-    max-width: 100%;
-    max-height: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     display: block;
+    filter: saturate(0.9) contrast(1.02);
   }
 
   .dcm-footer {
@@ -265,8 +274,8 @@
 <div id="decap-crop-modal" role="dialog" aria-modal="true" aria-labelledby="dcm-dialog-title">
   <div class="dcm-card">
     <div class="dcm-header">
-      <h2 class="dcm-title" id="dcm-dialog-title">✂️ עריכה וחיתוך תמונה בתוך הטופס</h2>
-      <button type="button" class="dcm-close-btn" id="dcm-btn-close">✕ סגור וחזור לטופס</button>
+      <h2 class="dcm-title" id="dcm-dialog-title">עריכה וחיתוך תמונה בתוך הטופס</h2>
+      <button type="button" class="dcm-close-btn" id="dcm-btn-close">סגור וחזור לטופס</button>
     </div>
 
     <div class="dcm-body">
@@ -289,13 +298,13 @@
         <div>
           <div class="dcm-group-title">כיוונון מהיר</div>
           <div class="dcm-tools">
-            <button type="button" class="dcm-tool-btn" id="dcm-btn-align-top">🔝 הצמד למעלה (ראש)</button>
-            <button type="button" class="dcm-tool-btn" id="dcm-btn-align-center">🎯 מרכז</button>
-            <button type="button" class="dcm-tool-btn" id="dcm-btn-align-bottom">🔽 הצמד למטה</button>
-            <button type="button" class="dcm-tool-btn" id="dcm-btn-zoom-in">➕ זום</button>
-            <button type="button" class="dcm-tool-btn" id="dcm-btn-zoom-out">➖ התרחק</button>
-            <button type="button" class="dcm-tool-btn" id="dcm-btn-rotate">🔄 סיבוב</button>
-            <button type="button" class="dcm-tool-btn" id="dcm-btn-reset">↺ איפוס</button>
+            <button type="button" class="dcm-tool-btn" id="dcm-btn-align-top">הצמד למעלה (ראש)</button>
+            <button type="button" class="dcm-tool-btn" id="dcm-btn-align-center">מרכז</button>
+            <button type="button" class="dcm-tool-btn" id="dcm-btn-align-bottom">הצמד למטה</button>
+            <button type="button" class="dcm-tool-btn" id="dcm-btn-zoom-in">זום פנימה</button>
+            <button type="button" class="dcm-tool-btn" id="dcm-btn-zoom-out">התרחק</button>
+            <button type="button" class="dcm-tool-btn" id="dcm-btn-rotate">סיבוב 90 מעלות</button>
+            <button type="button" class="dcm-tool-btn" id="dcm-btn-reset">איפוס</button>
           </div>
         </div>
 
@@ -314,7 +323,7 @@
       <div class="dcm-status" id="dcm-status-text">גררו את מסגרת החיתוך או לחצו "הצמד למעלה (ראש)" כדי להבטיח שהראש לא ייחתך.</div>
       <div class="dcm-actions">
         <button type="button" class="dcm-btn-cancel" id="dcm-btn-cancel">ביטול וחזרה</button>
-        <button type="button" class="dcm-btn-save" id="dcm-btn-save">✓ החל חיתוך ועדכן בטופס</button>
+        <button type="button" class="dcm-btn-save" id="dcm-btn-save">החל חיתוך ועדכן בטופס</button>
       </div>
     </div>
   </div>
@@ -358,12 +367,51 @@
     }
   });
 
+  // Calculate top-aligned crop rectangle matching the website 2:1 presentation
+  function alignCropBoxToTop(ratio) {
+    if (!cropper) return;
+    var imgData = cropper.getImageData();
+    var nw = imgData.naturalWidth;
+    var nh = imgData.naturalHeight;
+    var cropW, cropH;
+
+    if (isNaN(ratio) || !ratio) {
+      cropW = nw;
+      cropH = Math.min(nh, nw / 2);
+    } else if (nw / nh >= ratio) {
+      cropH = nh;
+      cropW = nh * ratio;
+    } else {
+      cropW = nw;
+      cropH = nw / ratio;
+    }
+
+    var cropX = Math.max(0, (nw - cropW) / 2);
+    var cropY = 0; // Exactly top aligned: head and upper shelf are preserved 100%
+
+    cropper.setData({
+      x: cropX,
+      y: cropY,
+      width: cropW,
+      height: cropH
+    });
+  }
+
+  function alignCropBoxCenter() {
+    if (!cropper) return;
+    var imgData = cropper.getImageData();
+    var data = cropper.getData();
+    data.y = Math.max(0, (imgData.naturalHeight - data.height) / 2);
+    data.x = Math.max(0, (imgData.naturalWidth - data.width) / 2);
+    cropper.setData(data);
+  }
+
   function openCropModal(imgSrc, containerEl) {
     currentTargetContainer = containerEl;
     currentImgSrc = imgSrc;
-    statusText.textContent = "גררו את המסגרת או לחצו \"הצמד למעלה\" למרכוז מושלם של הראש.";
+    statusText.textContent = "גררו את המסגרת או השתמשו בכפתור 'הצמד למעלה (ראש)' לסנכרון מלא עם האתר.";
     btnSave.disabled = false;
-    btnSave.textContent = "✓ החל חיתוך ועדכן בטופס";
+    btnSave.textContent = "החל חיתוך ועדכן בטופס";
 
     modal.classList.add("is-open");
 
@@ -374,19 +422,43 @@
 
     imgEl.src = imgSrc;
 
-    // Detect if field is hero or banner to set default 2:1
-    var ratio = 2;
-    var activePreset = document.querySelector(".dcm-preset-btn.is-active");
-    if (activePreset) {
-      ratio = parseFloat(activePreset.dataset.ratio);
+    // Detect if field is hero banner or square artwork
+    var label = containerEl ? containerEl.querySelector("label") : null;
+    var labelText = label ? label.textContent.toLowerCase() : "";
+    var isHero = !containerEl || labelText.includes("הירו") || labelText.includes("hero") || labelText.includes("ראשי") || (window.location.hash && window.location.hash.includes("home"));
+    var isSquare = labelText.includes("יצירה") || labelText.includes("גלריה") || labelText.includes("artwork") || labelText.includes("thumb");
+
+    presetBtns.forEach(function (b) { b.classList.remove("is-active"); });
+    var targetPreset = null;
+    if (isSquare) {
+      targetPreset = document.querySelector('.dcm-preset-btn[data-name="square"]');
+    } else {
+      targetPreset = document.querySelector('.dcm-preset-btn[data-name="hero"]');
+    }
+    if (!targetPreset) targetPreset = presetBtns[0];
+    targetPreset.classList.add("is-active");
+
+    var ratio = parseFloat(targetPreset.dataset.ratio);
+
+    if (previewBox) {
+      previewBox.style.aspectRatio = isNaN(ratio) ? "auto" : (ratio + " / 1");
     }
 
     cropper = new Cropper(imgEl, {
       aspectRatio: isNaN(ratio) ? NaN : ratio,
       viewMode: 1,
-      autoCropArea: 0.95,
+      autoCropArea: 1,
       responsive: true,
       checkCrossOrigin: false,
+      ready: function () {
+        // Synchronize initial crop rectangle with live site presentation
+        if (isHero || ratio === 2) {
+          alignCropBoxToTop(2);
+        } else if (isSquare) {
+          alignCropBoxCenter();
+        }
+        updateModalPreview();
+      },
       crop: updateModalPreview
     });
   }
@@ -402,7 +474,7 @@
       if (canvas) {
         previewBox.innerHTML = "";
         var pImg = document.createElement("img");
-        pImg.src = canvas.toDataURL("image/webp", 0.82);
+        pImg.src = canvas.toDataURL("image/webp", 0.85);
         previewBox.appendChild(pImg);
       }
     } catch (e) {}
@@ -415,6 +487,14 @@
       var ratio = parseFloat(btn.dataset.ratio);
       if (cropper) {
         cropper.setAspectRatio(isNaN(ratio) ? NaN : ratio);
+        if (ratio === 2) {
+          alignCropBoxToTop(2);
+        } else if (ratio === 1) {
+          alignCropBoxCenter();
+        }
+      }
+      if (previewBox) {
+        previewBox.style.aspectRatio = isNaN(ratio) ? "auto" : (ratio + " / 1");
       }
     });
   });
@@ -427,19 +507,14 @@
   });
 
   document.getElementById("dcm-btn-align-center").addEventListener("click", function () {
-    if (!cropper) return;
-    var imgData = cropper.getImageData();
-    var cropData = cropper.getData();
-    cropData.y = Math.max(0, (imgData.naturalHeight - cropData.height) / 2);
-    cropData.x = Math.max(0, (imgData.naturalWidth - cropData.width) / 2);
-    cropper.setData(cropData);
+    alignCropBoxCenter();
   });
 
   document.getElementById("dcm-btn-align-bottom").addEventListener("click", function () {
     if (!cropper) return;
     var imgData = cropper.getImageData();
     var cropData = cropper.getData();
-    cropData.y = imgData.naturalHeight - cropData.height;
+    cropData.y = Math.max(0, imgData.naturalHeight - cropData.height);
     cropper.setData(cropData);
   });
 
@@ -453,7 +528,14 @@
     if (cropper) cropper.rotate(90);
   });
   document.getElementById("dcm-btn-reset").addEventListener("click", function () {
-    if (cropper) cropper.reset();
+    if (cropper) {
+      cropper.reset();
+      var activePreset = document.querySelector(".dcm-preset-btn.is-active");
+      var r = activePreset ? parseFloat(activePreset.dataset.ratio) : 2;
+      if (r === 2) {
+        alignCropBoxToTop(2);
+      }
+    }
   });
 
   // Save and apply directly into Decap CMS form in-place
@@ -563,7 +645,7 @@
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "decap-inline-crop-btn";
-        btn.innerHTML = "✂️ עריכה וחיתוך במקום";
+        btn.innerHTML = "[עריכה וחיתוך במקום]";
 
         btn.addEventListener("click", function (e) {
           e.preventDefault();
@@ -591,7 +673,7 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "decap-inline-crop-btn";
-      btn.innerHTML = "✂️ עריכה וחיתוך במקום";
+      btn.innerHTML = "[עריכה וחיתוך במקום]";
 
       btn.addEventListener("click", function (e) {
         e.preventDefault();
