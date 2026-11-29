@@ -466,5 +466,14 @@ noAnalytics: true
       setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
     }, "image/webp", 0.92);
   });
+
+  // Auto-load image if passed in query string (?img=...)
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var imgParam = params.get("img");
+    if (imgParam) {
+      initCropper(imgParam);
+    }
+  } catch (err) {}
 })();
 </script>

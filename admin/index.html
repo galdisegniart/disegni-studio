@@ -4,66 +4,578 @@
 <meta charset="UTF-8">
 <title>ניהול תוכן | גל דִּיסֵנִי</title>
 <meta name="robots" content="noindex">
-<!-- force redeploy: retrigger after failed FTP step at run 32063771142 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" crossorigin="anonymous" />
 <style>
-  /*
-    Decap CMS's own form fields don't go through this site's bidiWrap
-    filter (that only runs at Eleventy build time, producing the public
-    disegni.studio pages - it never touches Decap's own React UI). Field
-    values here are pure Hebrew+English mixed content (e.g. product
-    names like "מדבקת Seed Of Joy"), and Decap's default text inputs
-    assume LTR/English content, which is the same root cause we found
-    and fixed on the public site's CSS: wrong base direction, not a
-    markup problem. This can't isolate individual words the way bdi
-    does (that needs the isolate characters baked into the stored
-    string itself, which we can't inject into Decap's own rendering) -
-    just forces the correct base direction. Deliberately NOT
-    unicode-bidi: plaintext: that auto-detects the paragraph's direction
-    from its first strong character, which silently overrides this
-    direction:rtl whenever a field happens to start with a foreign-
-    script word (e.g. "Seed Of Joy" חולצה) - confirmed directly against
-    the live site before landing on this simpler, more reliable rule.
-  */
   input[type="text"],
   input[type="search"],
   textarea {
     direction: rtl;
   }
+
+  /* In-place Crop Modal Styles */
+  #decap-crop-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999999;
+    background: rgba(4, 5, 16, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    direction: rtl;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  #decap-crop-modal.is-open {
+    display: flex;
+  }
+  .dcm-card {
+    background: #0f1017;
+    border: 1px solid #d4a373;
+    border-radius: 14px;
+    width: min(100%, 1020px);
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+    color: #f5f0eb;
+  }
+  .dcm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: #141520;
+  }
+  .dcm-title {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #d4a373;
+  }
+  .dcm-close-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #e0deda;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .dcm-close-btn:hover {
+    border-color: #d4a373;
+    color: #fff;
+  }
+
+  .dcm-body {
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    gap: 16px;
+    padding: 16px 20px;
+    overflow-y: auto;
+    flex: 1;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .dcm-body {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .dcm-canvas-area {
+    background: #07080e;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    min-height: 380px;
+    max-height: 520px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dcm-canvas-area img {
+    max-width: 100%;
+    display: block;
+  }
+
+  .dcm-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .dcm-group-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #d4a373;
+    margin: 0 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .dcm-presets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  .dcm-preset-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    color: #f5f0eb;
+    padding: 8px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    text-align: right;
+    transition: all 0.15s;
+  }
+  .dcm-preset-btn:hover {
+    border-color: #d4a373;
+  }
+  .dcm-preset-btn.is-active {
+    background: rgba(212, 163, 115, 0.15);
+    border-color: #d4a373;
+    color: #d4a373;
+    font-weight: 600;
+  }
+
+  .dcm-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .dcm-tool-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    color: #e0deda;
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .dcm-tool-btn:hover {
+    border-color: #d4a373;
+    color: #fff;
+  }
+
+  .dcm-preview-wrap {
+    background: #07080e;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 8px;
+  }
+  .dcm-preview-inner {
+    width: 100%;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+  .dcm-preview-inner img {
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+  }
+
+  .dcm-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: #141520;
+    flex-wrap: wrap;
+  }
+  .dcm-status {
+    font-size: 13px;
+    color: #d4a373;
+  }
+  .dcm-actions {
+    display: flex;
+    gap: 10px;
+    margin-right: auto;
+  }
+  .dcm-btn-cancel {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: #e0deda;
+    padding: 9px 16px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .dcm-btn-cancel:hover {
+    border-color: #fff;
+    color: #fff;
+  }
+  .dcm-btn-save {
+    background: #d4a373;
+    border: 1px solid #d4a373;
+    border-radius: 8px;
+    color: #12100e;
+    font-weight: 700;
+    padding: 9px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .dcm-btn-save:hover {
+    opacity: 0.9;
+  }
+
+  /* Inline Trigger Button inside Decap form */
+  .decap-inline-crop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    margin-bottom: 4px;
+    padding: 7px 14px;
+    background: #24221d;
+    border: 1px solid #d4a373;
+    border-radius: 6px;
+    color: #d4a373;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .decap-inline-crop-btn:hover {
+    background: #d4a373;
+    color: #12100e;
+  }
 </style>
 </head>
 <body>
 <script src="https://unpkg.com/decap-cms@^3/dist/decap-cms.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js" crossorigin="anonymous"></script>
 
-<!-- Quick access bar for Admin Hub and Image Studio -->
-<div id="decap-quickbar" style="position: fixed; bottom: 16px; left: 16px; z-index: 99999; display: flex; gap: 10px; align-items: center; background: rgba(18, 16, 14, 0.94); border: 1px solid #d4a373; border-radius: 30px; padding: 7px 16px; box-shadow: 0 4px 18px rgba(0,0,0,0.55); font-family: system-ui, -apple-system, sans-serif; font-size: 13px; direction: rtl;">
-  <a href="/admin-hub/" target="_blank" rel="noopener" style="color: #f5f0eb; text-decoration: none; font-weight: 500;">מרכז הניהול ↗</a>
-  <span style="color: #666;">|</span>
-  <a href="/admin-image-studio/" target="_blank" rel="noopener" style="color: #d4a373; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 5px;">
-    <span>✂️</span>
-    <span>סטודיו עריכה וחיתוך תמונות ↗</span>
-  </a>
+<!-- In-place Cropping Modal Overlay -->
+<div id="decap-crop-modal" role="dialog" aria-modal="true" aria-labelledby="dcm-dialog-title">
+  <div class="dcm-card">
+    <div class="dcm-header">
+      <h2 class="dcm-title" id="dcm-dialog-title">✂️ עריכה וחיתוך תמונה בתוך הטופס</h2>
+      <button type="button" class="dcm-close-btn" id="dcm-btn-close">✕ סגור וחזור לטופס</button>
+    </div>
+
+    <div class="dcm-body">
+      <div class="dcm-canvas-area">
+        <img id="dcm-image-el" alt="תמונה נוכחית לעריכה">
+      </div>
+
+      <div class="dcm-sidebar">
+        <div>
+          <div class="dcm-group-title">יחס חיתוך (פורמט)</div>
+          <div class="dcm-presets">
+            <button type="button" class="dcm-preset-btn is-active" data-ratio="2" data-name="hero">באנר עמוד הבית (2:1)</button>
+            <button type="button" class="dcm-preset-btn" data-ratio="1" data-name="square">ריבוע יצירה (1:1)</button>
+            <button type="button" class="dcm-preset-btn" data-ratio="1.777777" data-name="card">כרטיס סדנאות (16:9)</button>
+            <button type="button" class="dcm-preset-btn" data-ratio="0.75" data-name="portrait">פורטרט (3:4)</button>
+            <button type="button" class="dcm-preset-btn" data-ratio="NaN" data-name="free">חיתוך חופשי</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="dcm-group-title">כיוונון מהיר</div>
+          <div class="dcm-tools">
+            <button type="button" class="dcm-tool-btn" id="dcm-btn-align-top">🔝 הצמד למעלה (ראש)</button>
+            <button type="button" class="dcm-tool-btn" id="dcm-btn-align-center">🎯 מרכז</button>
+            <button type="button" class="dcm-tool-btn" id="dcm-btn-align-bottom">🔽 הצמד למטה</button>
+            <button type="button" class="dcm-tool-btn" id="dcm-btn-zoom-in">➕ זום</button>
+            <button type="button" class="dcm-tool-btn" id="dcm-btn-zoom-out">➖ התרחק</button>
+            <button type="button" class="dcm-tool-btn" id="dcm-btn-rotate">🔄 סיבוב</button>
+            <button type="button" class="dcm-tool-btn" id="dcm-btn-reset">↺ איפוס</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="dcm-group-title">תצוגה מקדימה</div>
+          <div class="dcm-preview-wrap">
+            <div class="dcm-preview-inner" id="dcm-preview-box">
+              <span style="color: #888; font-size: 11px;">תצוגה מקדימה</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dcm-footer">
+      <div class="dcm-status" id="dcm-status-text">גררו את מסגרת החיתוך או לחצו "הצמד למעלה (ראש)" כדי להבטיח שהראש לא ייחתך.</div>
+      <div class="dcm-actions">
+        <button type="button" class="dcm-btn-cancel" id="dcm-btn-cancel">ביטול וחזרה</button>
+        <button type="button" class="dcm-btn-save" id="dcm-btn-save">✓ החל חיתוך ועדכן בטופס</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
-  // Add quick edit button beside image widgets in Decap CMS
-  (function () {
-    var checkInterval = setInterval(function () {
-      var imageWrappers = document.querySelectorAll('[class*="ImageWrapper"], [class*="ImagePreview"]');
-      imageWrappers.forEach(function (wrap) {
-        if (wrap.dataset.hasStudioLink) return;
-        wrap.dataset.hasStudioLink = "true";
-        var link = document.createElement("a");
-        link.href = "/admin-image-studio/";
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = "✂️ פתח בסטודיו לעריכה וחיתוך";
-        link.style.cssText = "display: inline-block; margin-top: 8px; margin-right: 8px; font-size: 12px; color: #d4a373; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-family: sans-serif;";
-        if (wrap.parentNode) {
-          wrap.parentNode.appendChild(link);
-        }
+(function () {
+  var modal = document.getElementById("decap-crop-modal");
+  var imgEl = document.getElementById("dcm-image-el");
+  var previewBox = document.getElementById("dcm-preview-box");
+  var statusText = document.getElementById("dcm-status-text");
+  var btnClose = document.getElementById("dcm-btn-close");
+  var btnCancel = document.getElementById("dcm-btn-cancel");
+  var btnSave = document.getElementById("dcm-btn-save");
+  var presetBtns = document.querySelectorAll(".dcm-preset-btn");
+
+  var cropper = null;
+  var currentTargetContainer = null;
+  var currentImgSrc = "";
+
+  function closeModal() {
+    modal.classList.remove("is-open");
+    if (cropper) {
+      cropper.destroy();
+      cropper = null;
+    }
+  }
+
+  btnClose.addEventListener("click", closeModal);
+  btnCancel.addEventListener("click", closeModal);
+
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal.classList.contains("is-open")) {
+      closeModal();
+    }
+  });
+
+  function openCropModal(imgSrc, containerEl) {
+    currentTargetContainer = containerEl;
+    currentImgSrc = imgSrc;
+    statusText.textContent = "גררו את המסגרת או לחצו \"הצמד למעלה\" למרכוז מושלם של הראש.";
+    btnSave.disabled = false;
+    btnSave.textContent = "✓ החל חיתוך ועדכן בטופס";
+
+    modal.classList.add("is-open");
+
+    if (cropper) {
+      cropper.destroy();
+      cropper = null;
+    }
+
+    imgEl.src = imgSrc;
+
+    // Detect if field is hero or banner to set default 2:1
+    var ratio = 2;
+    var activePreset = document.querySelector(".dcm-preset-btn.is-active");
+    if (activePreset) {
+      ratio = parseFloat(activePreset.dataset.ratio);
+    }
+
+    cropper = new Cropper(imgEl, {
+      aspectRatio: isNaN(ratio) ? NaN : ratio,
+      viewMode: 1,
+      autoCropArea: 0.95,
+      responsive: true,
+      checkCrossOrigin: false,
+      crop: updateModalPreview
+    });
+  }
+
+  function updateModalPreview() {
+    if (!cropper) return;
+    try {
+      var canvas = cropper.getCroppedCanvas({
+        maxWidth: 1200,
+        maxHeight: 1200,
+        imageSmoothingQuality: "high"
       });
-    }, 1500);
-  })();
+      if (canvas) {
+        previewBox.innerHTML = "";
+        var pImg = document.createElement("img");
+        pImg.src = canvas.toDataURL("image/webp", 0.82);
+        previewBox.appendChild(pImg);
+      }
+    } catch (e) {}
+  }
+
+  presetBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      presetBtns.forEach(function (b) { b.classList.remove("is-active"); });
+      btn.classList.add("is-active");
+      var ratio = parseFloat(btn.dataset.ratio);
+      if (cropper) {
+        cropper.setAspectRatio(isNaN(ratio) ? NaN : ratio);
+      }
+    });
+  });
+
+  document.getElementById("dcm-btn-align-top").addEventListener("click", function () {
+    if (!cropper) return;
+    var data = cropper.getData();
+    data.y = 0;
+    cropper.setData(data);
+  });
+
+  document.getElementById("dcm-btn-align-center").addEventListener("click", function () {
+    if (!cropper) return;
+    var imgData = cropper.getImageData();
+    var cropData = cropper.getData();
+    cropData.y = Math.max(0, (imgData.naturalHeight - cropData.height) / 2);
+    cropData.x = Math.max(0, (imgData.naturalWidth - cropData.width) / 2);
+    cropper.setData(cropData);
+  });
+
+  document.getElementById("dcm-btn-align-bottom").addEventListener("click", function () {
+    if (!cropper) return;
+    var imgData = cropper.getImageData();
+    var cropData = cropper.getData();
+    cropData.y = imgData.naturalHeight - cropData.height;
+    cropper.setData(cropData);
+  });
+
+  document.getElementById("dcm-btn-zoom-in").addEventListener("click", function () {
+    if (cropper) cropper.zoom(0.1);
+  });
+  document.getElementById("dcm-btn-zoom-out").addEventListener("click", function () {
+    if (cropper) cropper.zoom(-0.1);
+  });
+  document.getElementById("dcm-btn-rotate").addEventListener("click", function () {
+    if (cropper) cropper.rotate(90);
+  });
+  document.getElementById("dcm-btn-reset").addEventListener("click", function () {
+    if (cropper) cropper.reset();
+  });
+
+  // Save and apply directly into Decap CMS form in-place
+  btnSave.addEventListener("click", async function () {
+    if (!cropper || !currentTargetContainer) return;
+    btnSave.disabled = true;
+    statusText.textContent = "מעדכן את התמונה בטופס...";
+
+    var canvas = cropper.getCroppedCanvas({
+      maxWidth: 2048,
+      maxHeight: 2048,
+      imageSmoothingEnabled: true,
+      imageSmoothingQuality: "high"
+    });
+
+    if (!canvas) {
+      alert("שגיאה ביצירת התמונה החתוכה");
+      btnSave.disabled = false;
+      return;
+    }
+
+    var dataUrl = canvas.toDataURL("image/webp", 0.92);
+
+    // Try uploading as an actual asset to GitHub repository if logged in
+    var finalUrl = dataUrl;
+    try {
+      var userRaw = localStorage.getItem("decap-cms-user") || localStorage.getItem("netlify-cms-user");
+      if (userRaw) {
+        var userData = JSON.parse(userRaw);
+        var token = userData.token;
+        if (token) {
+          statusText.textContent = "שומר קובץ WebP חדש בשרת...";
+          var base64Data = dataUrl.split(",")[1];
+          var timestamp = Date.now();
+          var filePath = "images/uploads/cropped-" + timestamp + ".webp";
+
+          var res = await fetch("https://api.github.com/repos/galdisegniart/disegni-studio/contents/" + filePath, {
+            method: "PUT",
+            headers: {
+              "Authorization": "Bearer " + token,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              message: "Upload cropped image " + filePath + " [skip ci]",
+              content: base64Data,
+              branch: "main"
+            })
+          });
+
+          if (res.ok) {
+            finalUrl = "/" + filePath;
+          }
+        }
+      }
+    } catch (err) {
+      console.warn("Direct GitHub upload fallback to dataUrl", err);
+    }
+
+    // Now apply finalUrl directly into Decap CMS using the "Replace with URL" button
+    var buttons = currentTargetContainer.querySelectorAll("button");
+    var replaceUrlBtn = null;
+    buttons.forEach(function (b) {
+      var txt = b.textContent.toLowerCase();
+      if (txt.includes("replace with url") || txt.includes("url") || txt.includes("כתובת")) {
+        replaceUrlBtn = b;
+      }
+    });
+
+    if (replaceUrlBtn) {
+      var originalPrompt = window.prompt;
+      window.prompt = function () {
+        return finalUrl;
+      };
+      try {
+        replaceUrlBtn.click();
+      } finally {
+        window.prompt = originalPrompt;
+      }
+
+      statusText.textContent = "עודכן בהצלחה בטופס!";
+      setTimeout(closeModal, 400);
+    } else {
+      // If button not found, download file and prompt
+      var a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = "cropped-image.webp";
+      a.click();
+      alert("התמונה נשמרה כ-WebP. ניתן להעלות אותה בלחצן 'Choose different image'.");
+      closeModal();
+    }
+  });
+
+  // Watch Decap CMS DOM and attach the in-place modal crop button
+  setInterval(function () {
+    var imageWrappers = document.querySelectorAll('[class*="ImageWrapper"], [class*="ImagePreview"]');
+    imageWrappers.forEach(function (wrap) {
+      if (wrap.dataset.hasModalCropBtn) return;
+      wrap.dataset.hasModalCropBtn = "true";
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "decap-inline-crop-btn";
+      btn.innerHTML = "✂️ עריכה וחיתוך במקום";
+
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        var container = wrap.closest('[class*="ControlContainer"]') || wrap.parentElement;
+        var img = wrap.querySelector("img") || (container ? container.querySelector("img") : null);
+        if (!img || !img.src) {
+          alert("לא נמצאה תמונה פעילה לעריכה בשדה זה.");
+          return;
+        }
+
+        openCropModal(img.src, container || wrap);
+      });
+
+      wrap.appendChild(btn);
+    });
+  }, 800);
+})();
 </script>
 </body>
 </html>
