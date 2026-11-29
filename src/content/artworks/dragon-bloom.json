@@ -40,7 +40,14 @@
     "category": "pastel",
     "originalAvailable": true,
     "originalPrice": 4500,
-    "extraMaterials": [],
+    "handEmbellished": {
+      "available": true,
+      "price": 850,
+      "sizeLabel": "16×20 קנבס מתוח"
+    },
+    "extraMaterials": [
+      "canvas"
+    ],
     "story": {
       "heading": "מאחורי היצירה — סיפור הציור",
       "paragraphs": [
@@ -57,6 +64,11 @@
     "detailMedium": "Pastel on paper",
     "description": "An explosion of color and movement unfolding like a flower and fire at once. Petals, spirals, and a central eye meet in a moment of powerful blooming.",
     "alt": "Dragon Bloom, a radiant, colorful bloom around a central eye",
+    "handEmbellished": {
+      "available": true,
+      "price": 850,
+      "sizeLabel": "16×20\" Stretched Canvas"
+    },
     "story": {
       "heading": "Behind the Artwork — The Story",
       "paragraphs": [
