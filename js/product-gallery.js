@@ -193,6 +193,7 @@
     });
 
     stage.addEventListener("click", function () {
+      if (!isMobileGallery() && mainImage.getAttribute("data-zoom-enabled") === "true") return;
       openLightbox();
     });
 
