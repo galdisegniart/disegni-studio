@@ -134,7 +134,18 @@ collections:
       - { label: "שם הסדנה בכרטיס", name: "cardTitle", widget: "string", i18n: true }
       - { label: "תמונת כרטיס", name: "cardImage", widget: "image" }
       - { label: "טקסט חלופי לתמונת כרטיס", name: "cardImageAlt", widget: "string", i18n: true }
-      - { label: "מיקום התמונה בכרטיס (בעמוד רשימת הסדנאות)", name: "cardImagePosition", widget: "string", required: false, hint: "לדוגמה: center, center 20%, center top, left center - שולט מה נשאר בפריים כשהתמונה נחתכת" }
+      - label: "מיקום התמונה בכרטיס (שולט מה נשאר בפריים כשהתמונה נחתכת)"
+        name: "cardImagePosition"
+        widget: "select"
+        required: false
+        default: "center"
+        options:
+          - { label: "מרכז", value: "center" }
+          - { label: "עליון (חלק עליון/ראש)", value: "center top" }
+          - { label: "20% מלמעלה", value: "center 20%" }
+          - { label: "תחתון", value: "center bottom" }
+          - { label: "שמאל", value: "left center" }
+          - { label: "ימין", value: "right center" }
       - { label: "משפט קצר: למי הסדנה מתאימה (מוצג בעמוד רשימת הסדנאות)", name: "personaLine", widget: "string", required: false, i18n: true }
       - { label: "כותרת הדפדפן (title)", name: "title", widget: "string", i18n: true }
       - { label: "תיאור למנועי חיפוש", name: "metaDescription", widget: "text", i18n: true }
@@ -328,7 +339,18 @@ collections:
           - { label: "תיאור למנועי חיפוש", name: "metaDescription", widget: "text", i18n: true }
           - { label: "תמונת הירו", name: "heroImage", widget: "image" }
           - { label: "טקסט חלופי לתמונה", name: "heroImageAlt", widget: "string", i18n: true }
-          - { label: "מיקום חיתוך התמונה (למשל: center top, center 10%, center)", name: "heroImagePosition", widget: "string", required: false, i18n: true }
+          - label: "מיקום חיתוך התמונה בהירו"
+            name: "heroImagePosition"
+            widget: "select"
+            required: false
+            i18n: true
+            default: "center top"
+            options:
+              - { label: "חלק עליון (ראש ופדחת מוצגים במלואם)", value: "center top" }
+              - { label: "10% מלמעלה", value: "center 10%" }
+              - { label: "20% מלמעלה", value: "center 20%" }
+              - { label: "מרכז התמונה", value: "center" }
+              - { label: "חלק תחתון", value: "center bottom" }
           - { label: "כותרת - שורה 1", name: "headingLine1", widget: "string", i18n: true }
           - { label: "כותרת - שורה 2 (Enter לשבירת שורה ידנית)", name: "headingLine2", widget: "text", i18n: true }
           - { label: "טקסט פתיחה", name: "leadText", widget: "text", i18n: true }
@@ -349,7 +371,17 @@ collections:
               - { label: "כותרת", name: "label", widget: "string" }
               - { label: "תמונת הכרטיס", name: "image", widget: "image", hint: "התמונה שתוצג בכרטיס הקטגוריה בעמוד הראשי" }
               - { label: "טקסט חלופי לתמונה", name: "alt", widget: "string", required: false }
-              - { label: "מיקום התמונה בחיתוך (object-position, למשל 'center' או 'top')", name: "imagePosition", widget: "string", required: false }
+              - label: "מיקום התמונה בתוך החיתוך"
+                name: "imagePosition"
+                widget: "select"
+                required: false
+                default: "center"
+                options:
+                  - { label: "מרכז", value: "center" }
+                  - { label: "עליון (למעלה)", value: "center top" }
+                  - { label: "תחתון (למטה)", value: "center bottom" }
+                  - { label: "ימין", value: "right center" }
+                  - { label: "שמאל", value: "left center" }
               - { label: "כתובת הכפתור", name: "href", widget: "string" }
               - { label: "טקסט הכפתור", name: "ctaLabel", widget: "string" }
               - { label: "להציג בעמוד הבית", name: "visible", widget: "boolean", default: true }
@@ -617,6 +649,16 @@ collections:
           - { label: "תיאור למנועי חיפוש", name: "metaDescription", widget: "text", i18n: true }
           - { label: "תמונת פורטרט", name: "portrait", widget: "image" }
           - { label: "טקסט חלופי לפורטרט", name: "portraitAlt", widget: "string", i18n: true }
+          - label: "מיקום חיתוך הפורטרט (שולט מה נשאר בפריים)"
+            name: "portraitObjectPosition"
+            widget: "select"
+            required: false
+            default: "center top"
+            options:
+              - { label: "חלק עליון (ראש מלא)", value: "center top" }
+              - { label: "10% מלמעלה", value: "center 10%" }
+              - { label: "מרכז", value: "center" }
+              - { label: "חלק תחתון", value: "center bottom" }
           - { label: "רוחב תצוגת הפורטרט", name: "portraitSize", widget: "select", options: [{ label: "קטן", value: "small" }, { label: "בינוני", value: "medium" }, { label: "רחב", value: "wide" }], default: "medium" }
           - { label: "מיקום הפורטרט", name: "portraitPosition", widget: "select", options: [{ label: "ימין", value: "right" }, { label: "שמאל", value: "left" }], default: "right" }
           - { label: "כיתוב קטן בהירו", name: "heroEyebrow", widget: "string", i18n: true }
@@ -881,6 +923,16 @@ collections:
           - { label: "תיאור למנועי חיפוש", name: "metaDescription", widget: "text", i18n: true }
           - { label: "תמונת פורטרט", name: "portrait", widget: "image" }
           - { label: "טקסט חלופי לפורטרט", name: "portraitAlt", widget: "string", i18n: true }
+          - label: "מיקום חיתוך הפורטרט (שולט מה נשאר בפריים)"
+            name: "portraitObjectPosition"
+            widget: "select"
+            required: false
+            default: "center top"
+            options:
+              - { label: "חלק עליון (ראש מלא)", value: "center top" }
+              - { label: "10% מלמעלה", value: "center 10%" }
+              - { label: "מרכז", value: "center" }
+              - { label: "חלק תחתון", value: "center bottom" }
           - { label: "כיתוב קטן בהירו", name: "heroEyebrow", widget: "string", i18n: true }
           - { label: "כותרת הירו (אפשר <br> לשבירת שורה)", name: "heroHeading", widget: "string", i18n: true }
           - { label: "טקסט הירו", name: "heroLead", widget: "text", i18n: true }

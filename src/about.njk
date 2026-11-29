@@ -15,7 +15,7 @@ eleventyComputed:
 {% set p = pages.about | localize(locale) %}
 <section class="about-artist-hero{% if p.portraitPosition == 'left' %} is-image-left{% endif %}">
   <figure class="about-artist-portrait{% if p.portraitSize == 'small' %} is-size-small{% elif p.portraitSize == 'wide' %} is-size-wide{% endif %}">
-    <img src="{{ p.portrait }}" alt="{{ p.portraitAlt }}">
+    <img src="{{ p.portrait }}" alt="{{ p.portraitAlt }}" style="object-position: {{ p.portraitObjectPosition or 'center top' }};">
   </figure>
   <div class="about-artist-intro">
     <p class="hero-eyebrow">{{ p.heroEyebrow }}</p>

@@ -15,7 +15,7 @@ eleventyComputed:
 {% set isEn = locale == "en" %}
 <section class="about-artist-hero">
   <figure class="about-artist-portrait">
-    <img src="{{ p.portrait }}" alt="{{ p.portraitAlt }}">
+    <img src="{{ p.portrait }}" alt="{{ p.portraitAlt }}" style="object-position: {{ p.portraitObjectPosition or 'center top' }};">
   </figure>
   <div class="about-artist-intro">
     <p class="hero-eyebrow">{{ p.heroEyebrow }}</p>
