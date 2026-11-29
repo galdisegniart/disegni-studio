@@ -48,13 +48,27 @@
     "originalPrice": 5500,
     "extraMaterials": [
       "canvas"
-    ]
+    ],
+    "story": {
+      "heading": "דנ\"א של הנשמה — מאחורי היצירה",
+      "paragraphs": [
+        "היצירה שלפניך היא שער צבעוני אל עומק הנשמה. מעבר לגנטיקה הפיזית, קיימת בך הרוח, המסתורין והיופי הבלתי נדלה שנמצא בתוכך.",
+        "עוגן יומיומי לאור האינסופי שבך, המזמין את התדר והעוצמה הזו אל המרחב האישי והפנימי שלך."
+      ]
+    }
   },
   "en": {
     "name": "Soul DNA",
     "galleryMedium": "Mixed Technique",
     "detailMedium": "Mixed technique on paper · original artwork",
     "description": "An organic image winding like a living inner code. Colors, wings, and intertwined lines speak of the deep identity that lies beyond words.",
-    "alt": "Soul DNA, a colorful, organic, spiral-like structure"
+    "alt": "Soul DNA, a colorful, organic, spiral-like structure",
+    "story": {
+      "heading": "Behind the Artwork — Soul DNA",
+      "paragraphs": [
+        "This piece is a vibrant gateway to the depths of the soul. Beyond physical genetics lies your spirit, mystery, and the boundless beauty found within.",
+        "A daily anchor to the infinite light inside you, inviting this frequency and power into your personal and sacred space."
+      ]
+    }
   }
 }

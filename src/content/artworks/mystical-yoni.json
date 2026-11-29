@@ -165,13 +165,27 @@
         "shippingFirstILS": 45,
         "shippingAdditionalILS": 4
       }
-    ]
+    ],
+    "story": {
+      "heading": "שער מקודש אל סוד הבריאה",
+      "paragraphs": [
+        "נקודת המפגש שבין הכוח הנשי הקדום לבין תודעה קוסמית רחבה.",
+        "הציור מזמין למבט ישיר אל תוך מקור החיים — המקום שבו המסתורין הגופני והעומק הרוחני הופכים לאחד."
+      ]
+    }
   },
   "en": {
     "name": "Mystical Yoni",
     "galleryMedium": "Mixed Technique",
     "detailMedium": "Mixed technique on paper · original artwork",
     "description": "A mystical image built from layers of nature, body, and animal. The lines open from the center, speaking of birth, transformation, and ancient wisdom.",
-    "alt": "Mystical Yoni, a mystical, layered, organic image"
+    "alt": "Mystical Yoni, a mystical, layered, organic image",
+    "story": {
+      "heading": "Sacred Gateway to Creation",
+      "paragraphs": [
+        "The meeting point between ancient feminine power and vast cosmic consciousness.",
+        "This painting invites a direct gaze into the source of life — where bodily mystery and spiritual depth unite as one."
+      ]
+    }
   }
 }

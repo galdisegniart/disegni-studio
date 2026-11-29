@@ -40,13 +40,31 @@
     "category": "pastel",
     "originalAvailable": true,
     "originalPrice": 4500,
-    "extraMaterials": []
+    "extraMaterials": [],
+    "story": {
+      "heading": "מאחורי היצירה — סיפור הציור",
+      "paragraphs": [
+        "היצירה Dragon Bloom נולדה בשנת 2021. בתחילת אותה שנה התחלתי לצייר אותה בפעימות — מתחיל, מפסיק, ושוב חוזר, עד שהרגשתי רצון עמוק לפגוש את הפריחה הפנימית שבי ולהעצים אותה.",
+        "רציתי לראות את הצבעים שבי מתמזגים ומשתלבים בעונג וביופי. זוהי ההשתקפות של מה שקורה בי ומה שאני מבקש למגנט לחיי עוד ועוד.",
+        "הציור הזה מרגש אותי במיוחד — יש בו נועזות חדשה שביקשה להתקיים בתוכי. תהליך שבו כל התפתחות אל הלא-נודע ריגשה אותי: משכבות ראשונות של כוונה ואהבה, דרך ההתמסרות לתהליך, ועד לרגע שבו התאהבתי ביצירה השלמה.",
+        "בכל פעם שתרגישו רצון להתחבר לנועזות הזאת, שהיצירה תלווה אתכם למחוזות חדשים ביקום הפנימי והחיצוני שלכם."
+      ]
+    }
   },
   "en": {
     "name": "Dragon Bloom",
     "galleryMedium": "Pastel",
     "detailMedium": "Pastel on paper",
     "description": "An explosion of color and movement unfolding like a flower and fire at once. Petals, spirals, and a central eye meet in a moment of powerful blooming.",
-    "alt": "Dragon Bloom, a radiant, colorful bloom around a central eye"
+    "alt": "Dragon Bloom, a radiant, colorful bloom around a central eye",
+    "story": {
+      "heading": "Behind the Artwork — The Story",
+      "paragraphs": [
+        "Dragon Bloom was born in 2021. Early that year, I began painting it in waves — starting, pausing, and resuming, until I felt a deep desire to meet and amplify the inner bloom within me.",
+        "I wanted to see my inner colors merge and blend in pleasure and beauty. This is a reflection of an inner journey and what I wish to manifest in my life more and more.",
+        "This painting moves me deeply — there is a bold new presence here that asked to come alive within me. A journey where every step into the unknown sparked excitement: from the first layers of intention and love, to falling in love with the finished piece.",
+        "Whenever you feel the desire to connect with this boldness, may this artwork accompany you to new realms in your inner and outer universe."
+      ]
+    }
   }
 }
