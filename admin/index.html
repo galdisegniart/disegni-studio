@@ -548,10 +548,45 @@
 
   // Watch Decap CMS DOM and attach the in-place modal crop button
   setInterval(function () {
+    // 1. Target the button bar containing "Remove image" or "Replace with URL"
+    var buttons = document.querySelectorAll("button");
+    buttons.forEach(function (b) {
+      var txt = b.textContent.toLowerCase();
+      if (txt.includes("replace with url") || txt.includes("remove image")) {
+        var parent = b.parentElement;
+        if (!parent || parent.querySelector(".decap-inline-crop-btn")) return;
+
+        var container = b.closest('[class*="ControlContainer"]') || parent.parentElement;
+        var img = container ? container.querySelector("img") : null;
+        if (!img || !img.src) return;
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "decap-inline-crop-btn";
+        btn.innerHTML = "✂️ עריכה וחיתוך במקום";
+
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var currentImg = container.querySelector("img");
+          if (!currentImg || !currentImg.src) {
+            alert("לא נמצאה תמונה פעילה לעריכה בשדה זה.");
+            return;
+          }
+          openCropModal(currentImg.src, container);
+        });
+
+        parent.appendChild(btn);
+      }
+    });
+
+    // 2. Fallback: also check image wrapper parent
     var imageWrappers = document.querySelectorAll('[class*="ImageWrapper"], [class*="ImagePreview"]');
     imageWrappers.forEach(function (wrap) {
-      if (wrap.dataset.hasModalCropBtn) return;
-      wrap.dataset.hasModalCropBtn = "true";
+      var container = wrap.closest('[class*="ControlContainer"]') || wrap.parentElement;
+      if (!container || container.querySelector(".decap-inline-crop-btn")) return;
+      var img = wrap.querySelector("img") || container.querySelector("img");
+      if (!img || !img.src) return;
 
       var btn = document.createElement("button");
       btn.type = "button";
@@ -561,20 +596,12 @@
       btn.addEventListener("click", function (e) {
         e.preventDefault();
         e.stopPropagation();
-
-        var container = wrap.closest('[class*="ControlContainer"]') || wrap.parentElement;
-        var img = wrap.querySelector("img") || (container ? container.querySelector("img") : null);
-        if (!img || !img.src) {
-          alert("לא נמצאה תמונה פעילה לעריכה בשדה זה.");
-          return;
-        }
-
-        openCropModal(img.src, container || wrap);
+        openCropModal(img.src, container);
       });
 
-      wrap.appendChild(btn);
+      wrap.parentElement.appendChild(btn);
     });
-  }, 800);
+  }, 500);
 })();
 </script>
 </body>
