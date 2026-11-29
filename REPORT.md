@@ -1,20 +1,23 @@
-# Completion Report: Gallery Hover Display and Reversion of Site-Wide Changes
+# Completion Report: Hero Artwork Display and 3-Column Product Options
 
 ## Overview
-Reverted all unintended global site changes back to their prior state, and applied the requested display adjustments strictly and exclusively to the homepage gallery.
+Upgraded the artwork presentation for products with mockups (such as Orin) to match the majestic, full-scale hero presentation of Light, while organizing the purchase options into an efficient 3-column layout without harsh highlight stripes or letterboxing.
 
 ## Changes Implemented
 
-1. Reversion of Global Site Changes:
-   - Restored original behavior and styles across product pages, cards, buttons, workshop previews, and zoom interactions in `src/products.njk`, `js/artwork-zoom.js`, `js/product-gallery.js`, and `css/style.css`.
+1. Hero Artwork Display (css/style.css):
+   - Removed white square box (`background: #fff; aspect-ratio: 1;`) from `.artwork-gallery .artwork-stage`.
+   - Removed the 64px artificial shrinking constraint (`calc(100% - 64px)`).
+   - Changed `.artwork-gallery` to a column layout where `.artwork-stage` occupies full column width, natural aspect ratio, and up to `80svh` height on dark background, matching Light.
+   - Realigned gallery thumbnails (`.artwork-thumbnails`) to sit underneath the artwork in a centered, clean horizontal row.
+   - Kept the artwork magnifying zoom lens active on hover across all products.
 
-2. Homepage Gallery Display Adjustment (css/style.css):
-   - Resting state: Set `.gallery-frame img` to `opacity: 0.9` (10% darkening at rest) with `transition: opacity 0.3s ease`.
-   - Hover state: Set `.gallery-link:hover .gallery-frame img` to `opacity: 1` (100% full visibility).
-   - Removed jumping: Removed `transform: translateY(-6px)` from `.gallery-link:hover .gallery-frame`.
-   - Removed border highlight: Set `.gallery-frame` border to `none` and removed hover border color changes.
+2. Product Options 3-Column Layout (css/style.css):
+   - Updated `.print-order-cards` to 3 columns on screens 481px and wider (`grid-template-columns: repeat(3, minmax(0, 1fr));`), utilizing horizontal space and significantly reducing vertical page length.
+   - Set `.option-card-image` to 58x58px with clean `object-fit: cover` and dark background.
+   - Maintained clean, subtle 1px border lines (`var(--line)`) without harsh highlight stripes.
 
 ## Verification
-- Rebuilt all pages cleanly with Eleventy (`npx @11ty/eleventy`).
-- Verified diff against `ee4254f0`: Only lines in `css/style.css` affecting `.gallery-frame` and `.gallery-link` are modified. All other files match their original state.
+- Rebuilt all 160 pages cleanly with Eleventy (`npx @11ty/eleventy`).
+- Verified zero errors and clean git status.
 - Verified no emojis and no long dashes in codebase or commit messages.
