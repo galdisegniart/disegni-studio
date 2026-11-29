@@ -6117,7 +6117,9 @@ a.workshop-compare-row:hover .workshop-compare-arrow {
 }
 
 #inquiry-form,
-#options {
+#options,
+#gallery,
+.gallery-item {
   scroll-margin-top: 90px;
 }
 

@@ -78,7 +78,7 @@ eleventyComputed:
   ] %}
   {% include "partials/breadcrumbs.njk" %}
   <div class="artwork-utility">
-    <a class="artwork-back js-back-link" href="/"><span class="dir-arrow" aria-hidden="true">→</span> <span class="js-back-label">{{ "Back to Gallery" if isEn else "חזרה לגלריה" }}</span></a>
+    <a class="artwork-back js-back-link" href="{{ (locale | localePrefix) or '' }}/#gallery-{{ artwork.slug }}"><span class="dir-arrow" aria-hidden="true">→</span> <span class="js-back-label">{{ "Back to Gallery" if isEn else "חזרה לגלריה" }}</span></a>
   </div>
   <div class="artwork-detail-grid">
   {% if artwork.gallery and artwork.gallery.length %}
@@ -182,16 +182,6 @@ eleventyComputed:
       </div>
 
       <div class="print-order-cards" role="group" aria-label="{{ 'Choose an option' if isEn else 'בחירת אפשרות' }}">
-        {% if artwork.handEmbellished and artwork.handEmbellished.available %}
-        <a class="option-card" href="#hand-embellished">
-          <img class="option-card-image" src="{{ artwork.image }}" alt="" loading="lazy">
-          <span class="option-card-text">
-            <span class="option-card-label">{{ purchaseButtons.handEmbellishedLabel }}</span>
-            <span class="option-card-meta">{{ artwork.handEmbellished.sizeLabel }}</span>
-            <span class="option-card-price">{{ artwork.handEmbellished.price | numberFormat }} ₪</span>
-          </span>
-        </a>
-        {% endif %}
         {% if artwork.originalAvailable %}
         <a class="option-card" href="#original-purchase">
           <img class="option-card-image" src="{{ artwork.image }}" alt="" loading="lazy">
@@ -199,6 +189,16 @@ eleventyComputed:
             <span class="option-card-label">{{ purchaseButtons.originalLabel }}</span>
             <span class="option-card-meta">{{ printQuality.limitedEdition.heading }}</span>
             <span class="option-card-price">{{ artwork.originalPrice | numberFormat }} ₪</span>
+          </span>
+        </a>
+        {% endif %}
+        {% if artwork.handEmbellished and artwork.handEmbellished.available %}
+        <a class="option-card" href="#hand-embellished">
+          <img class="option-card-image" src="{{ artwork.image }}" alt="" loading="lazy">
+          <span class="option-card-text">
+            <span class="option-card-label">{{ purchaseButtons.handEmbellishedLabel }}</span>
+            <span class="option-card-meta">{{ artwork.handEmbellished.sizeLabel }}</span>
+            <span class="option-card-price">{{ artwork.handEmbellished.price | numberFormat }} ₪</span>
           </span>
         </a>
         {% endif %}
@@ -415,7 +415,7 @@ eleventyComputed:
 
 <section class="artwork-more">
   <div class="artwork-more-head">
-    <a class="js-back-link" href="{{ locale | localePrefix }}/"><span class="dir-arrow" aria-hidden="true">→</span> <span class="js-back-label">{{ "Back to Gallery" if isEn else "חזרה לגלריה" }}</span></a>
+    <a class="js-back-link" href="{{ (locale | localePrefix) or '' }}/#gallery-{{ artwork.slug }}"><span class="dir-arrow" aria-hidden="true">→</span> <span class="js-back-label">{{ "Back to Gallery" if isEn else "חזרה לגלריה" }}</span></a>
     <div class="artwork-sequence">
       <a id="previous-artwork" href="{{ locale | localePrefix }}/products/{{ seq.prev.slug }}/" aria-label="{{ ('Previous artwork, ' ~ seq.prev.name) if isEn else ('היצירה הקודמת, ' ~ seq.prev.name) }}">{{ "Previous" if isEn else "הקודמת" }}</a>
       <span>/</span>

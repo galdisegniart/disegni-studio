@@ -78,7 +78,7 @@ scripts:
   <div class="gallery-editorial home-art-grid">
     {% for raw in artworks %}
     {% set artwork = raw | localize(locale) %}
-    <figure class="gallery-item">
+    <figure class="gallery-item" id="gallery-{{ artwork.slug }}">
       <a class="gallery-link" href="{{ locale | localePrefix }}/products/{{ artwork.slug }}/">
         <span class="gallery-frame"><img src="{{ artwork.thumb }}" alt="{{ artwork.name }}" loading="lazy"></span>
         <figcaption><strong title="{{ artwork.name }}">{{ artwork.name }}</strong></figcaption>
