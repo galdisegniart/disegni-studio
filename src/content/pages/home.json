@@ -2,6 +2,7 @@
   "he": {
     "heroCtaHref": "#gallery",
     "heroImage": "/images/gal-disegni-opening.webp",
+    "heroImagePosition": "center top",
     "gatesAriaLabel": "דרכים ליצור ולרכוש",
     "heroImageAlt": "גל דִּיסֵנִי בסטודיו",
     "gates": [

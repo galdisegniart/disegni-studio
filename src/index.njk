@@ -18,7 +18,7 @@ scripts:
 
 <section class="artist-opening">
   <figure class="artist-opening-art">
-    <img src="{{ p.heroImage }}" alt="{{ p.heroImageAlt }}">
+    <img src="{{ p.heroImage }}" alt="{{ p.heroImageAlt }}" style="object-position: {{ p.heroImagePosition or 'center top' }};">
   </figure>
   <div class="artist-opening-copy">
     <h1 id="hero-title">{{ p.headingLine1 }}<br><span>{{ p.headingLine2 | nl2br | safe }}</span></h1>
