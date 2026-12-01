@@ -116,7 +116,7 @@ Authorization: Bearer <MAKE_BIT_RECEIPTS_SECRET>
 `amount`, `paymentDate`, `description`, `bitReference` והדגל האופציונלי
 `sendEmail`. כל שדות התשלום נדרשים.
 ה-Worker שולח ל-SmartBee קבלה עם `receiptDetails.otherItems`, תיאור אמצעי
-התשלום `Bit` ומע״מ `Free`. רק כאשר `sendEmail` סומן בטיוטה, נשלח גם
+התשלום ומע״מ `Free`. אמצעי התשלום הוא `Bit` או `העברה בנקאית` (שדה `paymentMethod`; כשהוא חסר נרשם `Bit`, וערך אחר נדחה). רק כאשר `sendEmail` סומן בטיוטה, נשלח גם
 `creationMetadata.sendOriginalToCustomer: true` כדי לבקש מ-SmartBee לשלוח
 את המסמך לכתובת הדוא״ל שנבדקה.
 

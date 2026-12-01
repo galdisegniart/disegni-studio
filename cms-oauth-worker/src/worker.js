@@ -2218,6 +2218,10 @@ async function handleSmartBeeCreateBitReceiptLive(request, env) {
   try {
     const apiBase = smartBeeLiveApiBase(env);
     const token = await smartBeeAuthenticateLive(apiBase, env);
+    const methodLabel = receipt.paymentMethod;
+    const isBank = methodLabel === BIT_RECEIPT_BANK_METHOD;
+    const commentsText = isBank ? `אסמכתת העברה בנקאית: ${receipt.bitReference}` : `אסמכתת Bit: ${receipt.bitReference}`;
+
     const documentRequest = {
       // SmartBee uses providerMsgId to identify retries. Keeping requestId
       // stable is what prevents a retry from creating another document.
@@ -2231,7 +2235,7 @@ async function handleSmartBeeCreateBitReceiptLive(request, env) {
       },
       docType: "Receipt",
       createDraftOnFailure: false,
-      comments: `אסמכתת Bit: ${receipt.bitReference}`,
+      comments: receipt.notes ? `${commentsText}\n${receipt.notes}` : commentsText,
       currency: { currencyType: "ILS" },
       documentItems: {
         paymentItems: [
@@ -2246,8 +2250,8 @@ async function handleSmartBeeCreateBitReceiptLive(request, env) {
       receiptDetails: {
         otherItems: [
           {
-            description: "Bit",
-            date: receipt.paymentDate,
+            description: methodLabel,
+            date: smartBeeCalendarDate(receipt.paymentDate),
             sum: receipt.amount,
           },
         ],
@@ -2397,6 +2401,25 @@ async function handleSmartBeeBitReceiptStatusLive(request, env) {
   }
 }
 
+const BIT_RECEIPT_BANK_METHOD = "העברה בנקאית";
+const BIT_RECEIPT_NOTES_MAX_LENGTH = 300;
+
+// A request from before the method existed, or from Make, has none and is a Bit payment.
+function normalizeBitReceiptPaymentMethod(value) {
+  const method = cleanText(value, 50);
+  if (!method || method.toLowerCase() === "bit") return "Bit";
+  if (method === BIT_RECEIPT_BANK_METHOD || method.toLowerCase() === "bank_transfer") {
+    return BIT_RECEIPT_BANK_METHOD;
+  }
+  return "";
+}
+
+// SmartBee takes a date with a time. A bare "2026-11-04" printed as 03/11 on a real receipt, so the
+// day is sent at noon UTC: it is the same day there and in Israel, in summer and in winter.
+function smartBeeCalendarDate(day) {
+  return `${day}T12:00:00Z`;
+}
+
 function validateBitReceiptInput(input) {
   const source = input && typeof input === "object" ? input : {};
   const rawFields = {
@@ -2421,7 +2444,9 @@ function validateBitReceiptInput(input) {
   const phone = normalizeIsraeliPhone(source.phone);
   const email = cleanText(source.email, 160);
   const description = cleanText(source.description, 500);
+  const notes = cleanText(source.notes, BIT_RECEIPT_NOTES_MAX_LENGTH);
   const bitReference = cleanText(source.bitReference, 100);
+  const paymentMethod = normalizeBitReceiptPaymentMethod(source.paymentMethod);
   const amount = Number(source.amount);
   const paymentDateMatch = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(source.paymentDate).trim());
   const paymentDate = paymentDateMatch ? paymentDateMatch[0] : "";
@@ -2439,6 +2464,8 @@ function validateBitReceiptInput(input) {
   ) invalid.push("paymentDate");
   if (!description) invalid.push("description");
   if (!bitReference) invalid.push("bitReference");
+  if (!paymentMethod) invalid.push("paymentMethod");
+  if (typeof source.notes === "string" && source.notes.trim().length > BIT_RECEIPT_NOTES_MAX_LENGTH) invalid.push("notes");
 
   if (invalid.length) {
     return { ok: false, error: "Invalid fields", fields: invalid };
@@ -2455,6 +2482,8 @@ function validateBitReceiptInput(input) {
       paymentDate,
       description,
       bitReference,
+      paymentMethod,
+      notes,
       sendEmail: source.sendEmail === true,
     },
   };
@@ -2571,6 +2600,8 @@ function bitReceiptAdminResponse(record) {
     paymentDate: record.paymentDate,
     description: record.description,
     bitReference: record.bitReference,
+    paymentMethod: record.paymentMethod || "Bit",
+    notes: record.notes || "",
     sendEmail: record.sendEmail === true,
     documentId: record.documentId || null,
     linkToOriginal: record.linkToOriginal || null,
@@ -3044,7 +3075,9 @@ async function handleAdminBitReceiptPrepare(request, env) {
     amount: input.amount !== undefined ? input.amount : record.amount,
     paymentDate: input.paymentDate !== undefined ? input.paymentDate : record.paymentDate,
     description: input.description !== undefined ? input.description : record.description,
+    notes: input.notes !== undefined ? input.notes : record.notes,
     bitReference: input.bitReference !== undefined ? input.bitReference : record.bitReference,
+    paymentMethod: input.paymentMethod !== undefined ? input.paymentMethod : (record.paymentMethod || "Bit"),
     sendEmail: input.sendEmail !== undefined ? input.sendEmail === true : record.sendEmail === true,
   };
   const validated = validateBitReceiptInput(reviewedFields);
@@ -3148,6 +3181,8 @@ async function handleAdminBitReceiptApprove(request, env) {
     paymentDate: record.paymentDate,
     description: record.description,
     bitReference: record.bitReference,
+    paymentMethod: record.paymentMethod,
+    notes: record.notes,
     sendEmail: record.sendEmail === true,
   };
 
@@ -3359,6 +3394,8 @@ async function handleAdminBitReceiptRetry(request, env) {
       paymentDate: record.paymentDate,
       description: record.description,
       bitReference: record.bitReference,
+      paymentMethod: record.paymentMethod,
+      notes: record.notes,
       sendEmail: record.sendEmail === true,
     }),
   });

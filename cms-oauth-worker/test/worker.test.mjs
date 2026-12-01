@@ -965,7 +965,7 @@ test("creates a pending Bit receipt request with a stable id and no email delive
     assert.deepEqual(documentRequest.receiptDetails.otherItems, [
       {
         description: "Bit",
-        date: "2026-08-05",
+        date: "2026-08-05T12:00:00Z",
         sum: 134,
       },
     ]);
@@ -2142,7 +2142,7 @@ test("admin bit receipt retry: retries a confirmed resultCodeId 99 once with a n
     assert.equal(documentRequest.providerMsgId, "BIT-20260805-0001-R1");
     assert.equal(documentRequest.providerMsgReferenceId, "BIT-20260805-0001-R1");
     assert.equal(documentRequest.docDate, undefined);
-    assert.equal(documentRequest.receiptDetails.otherItems[0].date, "2026-08-05");
+    assert.equal(documentRequest.receiptDetails.otherItems[0].date, "2026-08-05T12:00:00Z");
 
     const stored = JSON.parse(await env.ORDERS_KV.get(key));
     assert.equal(stored.retryCount, 1);
@@ -2851,3 +2851,138 @@ test("blocked-dates: without GOOGLE_CALENDAR_ICAL_URL configured, behavior is un
   assert.equal(response.status, 200);
   assert.deepEqual(body.blocked, []);
 });
+
+function bitAdminCall(path, body) {
+  return new Request(`https://worker.example${path}`, {
+    method: "POST",
+    headers: { Origin: "https://disegni.studio", "Content-Type": "application/json", "X-Disegni-Admin-Key": "admin-secret" },
+    body: JSON.stringify(body),
+  });
+}
+
+// Runs the creator's real path (submit, save draft, approve) and returns what SmartBee would receive.
+async function issueBitReceipt({ submit = {}, prepare = {} }) {
+  const originalFetch = globalThis.fetch;
+  const documents = [];
+  const env = bitAdminEnv();
+  globalThis.fetch = async (url, options) => {
+    if (url.endsWith("/Login/authenticate")) return Response.json({ token: "test-token" });
+    if (url.endsWith("/Documents/create")) documents.push(JSON.parse(options.body));
+    return Response.json({ resultCodeId: 101, result: "msg-1", validationErrors: {} });
+  };
+  try {
+    const submitted = await (await worker.fetch(bitPublicSubmitRequest(submit), env)).json();
+    const saved = await (await worker.fetch(bitAdminCall("/admin/bit-receipts/prepare", { requestId: submitted.requestId, ...prepare }), env)).json();
+    const approved = await worker.fetch(bitAdminCall("/admin/bit-receipts/approve", { requestId: submitted.requestId }), env);
+    return { saved, approvedStatus: approved.status, documents, env, requestId: submitted.requestId };
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+}
+
+for (const [label, input, method, comment] of [
+  ["a bank transfer chosen at creation", { submit: { paymentMethod: "העברה בנקאית" } }, "העברה בנקאית", "אסמכתת העברה בנקאית: BIT-REF-PUBLIC-1"],
+  ["a method corrected to bank transfer in the draft", { prepare: { paymentMethod: "העברה בנקאית" } }, "העברה בנקאית", "אסמכתת העברה בנקאית: BIT-REF-PUBLIC-1"],
+  ["a method corrected back to Bit", { submit: { paymentMethod: "העברה בנקאית" }, prepare: { paymentMethod: "Bit" } }, "Bit", "אסמכתת Bit: BIT-REF-PUBLIC-1"],
+  ["a request without a method", {}, "Bit", "אסמכתת Bit: BIT-REF-PUBLIC-1"],
+]) {
+  test(`approved receipt keeps ${label}`, async () => {
+    const { saved, approvedStatus, documents, env, requestId } = await issueBitReceipt(input);
+    assert.equal(saved.receipt.paymentMethod, method);
+    assert.equal(approvedStatus, 200);
+    assert.equal(documents.length, 1);
+    assert.equal(documents[0].receiptDetails.otherItems[0].description, method);
+    assert.equal(documents[0].comments, comment);
+    const stored = JSON.parse(await env.ORDERS_KV.get(`smartbee-bit:request:${requestId}`));
+    assert.equal(stored.paymentMethod, method);
+  });
+}
+
+test("an unknown payment method is refused, not turned into Bit", async () => {
+  const response = await worker.fetch(bitPublicSubmitRequest({ paymentMethod: "cheque" }), bitAdminEnv());
+  const body = await response.json();
+  assert.equal(response.status, 400);
+  assert.deepEqual(body.fields, ["paymentMethod"]);
+});
+
+test("a retried bank transfer stays a bank transfer: retries a confirmed resultCodeId 99 once with a new provider id and no document date", async () => {
+  const env = bitAdminEnv();
+  await worker.fetch(bitIntakeRequest(), env);
+  const key = "smartbee-bit:request:BIT-20260805-0001";
+  const pending = JSON.parse(await env.ORDERS_KV.get(key));
+  await env.ORDERS_KV.put(key, JSON.stringify({
+    ...pending,
+    paymentMethod: "העברה בנקאית",
+    status: "processing",
+    apiMessageId: "failed-msg-1",
+    lastStatusResponseSummary: { resultCodeId: 99, result: null, validationFields: [] },
+  }));
+
+  const originalFetch = globalThis.fetch;
+  let documentRequest;
+  globalThis.fetch = async (url, options) => {
+    if (url.endsWith("/Login/authenticate")) {
+      return Response.json({ token: "private-live-token" });
+    }
+    if (url.endsWith("/Documents/create")) {
+      documentRequest = JSON.parse(options.body);
+      return Response.json({ resultCodeId: 101, result: "retry-msg-1", validationErrors: {} });
+    }
+    throw new Error(`Unexpected URL: ${url}`);
+  };
+
+  try {
+    const response = await worker.fetch(bitRetryRequest(), env);
+    const body = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(body.status, "processing");
+    assert.equal(documentRequest.providerMsgId, "BIT-20260805-0001-R1");
+    assert.equal(documentRequest.providerMsgReferenceId, "BIT-20260805-0001-R1");
+    assert.equal(documentRequest.docDate, undefined);
+    assert.equal(documentRequest.receiptDetails.otherItems[0].date, "2026-08-05T12:00:00Z");
+
+    assert.equal(documentRequest.receiptDetails.otherItems[0].description, "העברה בנקאית");
+    const stored = JSON.parse(await env.ORDERS_KV.get(key));
+    assert.equal(stored.retryCount, 1);
+    assert.equal(stored.apiMessageId, "retry-msg-1");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+
+const TWO_MEETINGS = "התשלום עבור שתי פגישות: 10.11 ו-17.11";
+for (const [label, input, notes] of [
+  ["a note written at creation", { submit: { notes: TWO_MEETINGS } }, TWO_MEETINGS],
+  ["a note added in the draft", { prepare: { notes: TWO_MEETINGS } }, TWO_MEETINGS],
+  ["a note removed in the draft", { submit: { notes: TWO_MEETINGS }, prepare: { notes: "" } }, ""],
+  ["no note", {}, ""],
+]) {
+  test(`approved receipt carries ${label} beside the reference`, async () => {
+    const { saved, approvedStatus, documents } = await issueBitReceipt(input);
+    assert.equal(approvedStatus, 200);
+    assert.equal(saved.receipt.notes, notes);
+    assert.equal(documents[0].comments, notes ? `אסמכתת Bit: BIT-REF-PUBLIC-1\n${notes}` : "אסמכתת Bit: BIT-REF-PUBLIC-1");
+    assert.equal(documents[0].documentItems.paymentItems[0].description, "טיפול באמנות");
+  });
+}
+
+test("a note that is too long is refused rather than cut", async () => {
+  const response = await worker.fetch(bitPublicSubmitRequest({ notes: "א".repeat(301) }), bitAdminEnv());
+  assert.equal(response.status, 400);
+  assert.deepEqual((await response.json()).fields, ["notes"]);
+});
+
+// Summer and winter clocks, the nights they change, and month and year edges.
+for (const day of ["2026-11-04", "2026-11-18", "2026-07-15", "2026-03-27", "2026-10-25", "2026-12-01", "2026-12-31", "2027-01-01"]) {
+  test(`the payment date ${day} reaches SmartBee as that day in UTC and in Israel`, async () => {
+    const { saved, documents, env, requestId } = await issueBitReceipt({ submit: { paymentDate: day, paymentMethod: "העברה בנקאית" } });
+    const sent = documents[0].receiptDetails.otherItems[0].date;
+    assert.equal(sent, `${day}T12:00:00Z`);
+    assert.equal(new Date(sent).toISOString().slice(0, 10), day);
+    assert.equal(new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date(sent)), day);
+    // What is stored and shown for review stays a plain day.
+    assert.equal(saved.receipt.paymentDate, day);
+    assert.equal(JSON.parse(await env.ORDERS_KV.get(`smartbee-bit:request:${requestId}`)).paymentDate, day);
+  });
+}
