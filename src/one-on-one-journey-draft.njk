@@ -1,0 +1,173 @@
+---
+layout: base.njk
+locale: he
+permalink: "/he/workshops/1-on-1-sessions-draft/index.html"
+title: "לא צריך לדעת לצייר | טיוטה"
+description: "טיוטה פנימית"
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{# DRAFT v2: a scroll journey in Gal's own words (from his two Facebook posts).
+   Replaces the live page only after Gal's direct approval. Contact: 054-6887030 only. #}
+<style>
+  .jr { --brown: #623207; --soft: #8a5a2b; --paper: #fbf6ee; --blue: #bcd3e6; --peach: #f1cdb4; --rose: #e7a77c;
+    background: var(--paper); color: var(--brown); direction: rtl; font-family: var(--sans); overflow-x: hidden; line-height: 1.7; }
+  .jr-draft { background: var(--peach); text-align: center; font-weight: 600; padding: 8px 16px; }
+  .jr-wrap { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+
+  /* watercolor sky that opens the page and washes in and out between chapters */
+  .jr-hero { position: relative; padding: 48px 0 84px; text-align: center;
+    background:
+      radial-gradient(ellipse 60% 45% at 10% 6%, rgba(231,150,110,.55), transparent 70%),
+      radial-gradient(ellipse 55% 40% at 94% 3%, rgba(231,150,110,.4), transparent 70%),
+      linear-gradient(#cfe0ee, #e9dccf 70%, var(--paper)); }
+  .jr-hero img { width: min(100%, 520px); aspect-ratio: 4/3; object-fit: cover; border: 6px solid #fff; box-shadow: 0 10px 30px rgba(98,50,7,.2); transform: rotate(-1deg); display: block; margin: 0 auto 30px; }
+  .jr-hero h1 { font-size: clamp(34px, 8vw, 56px); line-height: 1.15; margin: 0 0 14px; font-weight: 700; }
+  .jr-hero p { font-size: clamp(18px, 3.4vw, 22px); margin: 0 0 26px; }
+  .jr-brush { display: block; width: 240px; height: 22px; margin: 6px auto 16px; }
+  .jr-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .jr-btn { display: inline-block; padding: 14px 32px; border-radius: 40px; background: var(--brown); color: #fbf6ee; font: 700 18px var(--sans); text-decoration: none; border: 2px solid var(--brown); }
+  .jr-btn.alt { background: transparent; color: var(--brown); }
+  .jr-cue { margin-top: 30px; font-size: 15px; color: var(--soft); }
+  .jr-cue span { display: block; font-size: 22px; animation: jr-bob 2.4s ease-in-out infinite; }
+  @keyframes jr-bob { 50% { transform: translateY(6px); } }
+
+  /* chapters */
+  .jr-chap { padding: 72px 0; position: relative; }
+  .jr-chap.blue { background: linear-gradient(var(--paper), #e4eef6 30%, #e4eef6 70%, var(--paper)); }
+  .jr-chap.peach { background: linear-gradient(var(--paper), #f8e6d8 30%, #f8e6d8 70%, var(--paper)); }
+  .jr-kicker { font-size: 15px; letter-spacing: .04em; color: var(--soft); margin: 0 0 18px; }
+  .jr-big { font-size: clamp(26px, 5.6vw, 38px); line-height: 1.4; font-weight: 700; margin: 0 0 26px; }
+  .jr-p { font-size: clamp(19px, 3.6vw, 22px); margin: 0 0 22px; }
+  .jr-quote { font-size: clamp(22px, 4.4vw, 28px); line-height: 1.5; margin: 34px 0; padding-right: 20px; border-right: 4px solid var(--rose); font-weight: 600; }
+
+  /* slow reveal while scrolling */
+  .rv { opacity: 0; transform: translateY(22px); transition: opacity 1.1s ease, transform 1.1s ease; }
+  .rv.in { opacity: 1; transform: none; }
+
+  .jr-steps { list-style: none; padding: 0; margin: 30px 0 0; counter-reset: s; }
+  .jr-steps li { counter-increment: s; position: relative; padding: 0 64px 28px 0; font-size: 20px; }
+  .jr-steps li::before { content: counter(s); position: absolute; right: 0; top: -2px; width: 44px; height: 44px; border-radius: 50%; background: var(--peach); display: grid; place-items: center; font-weight: 700; }
+  .jr-steps b { display: block; font-size: 22px; }
+
+  details { background: #fff; border-radius: 6px; margin: 0 0 12px; box-shadow: 0 3px 12px rgba(98,50,7,.1); }
+  summary { cursor: pointer; padding: 16px 18px; font-weight: 700; font-size: 19px; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: left; font-size: 24px; line-height: 1; }
+  details[open] summary::after { content: "\2212"; }
+  details p { margin: 0; padding: 0 18px 18px; font-size: 18px; }
+
+  .jr-strip { display: flex; gap: 10px; margin-top: 26px; }
+  .jr-strip img { width: 33.3%; aspect-ratio: 1; object-fit: cover; border: 3px solid #fff; box-shadow: 0 3px 10px rgba(98,50,7,.18); }
+  .jr-end { text-align: center; padding: 84px 0 72px; background: linear-gradient(var(--paper), #f1d9c6 40%, var(--blue)); }
+  .jr-end .jr-big { margin-bottom: 14px; }
+  .jr-sign { font-size: 20px; margin: 26px 0 0; font-weight: 700; }
+  .jr-share { display: inline-block; margin-top: 22px; color: var(--brown); font-size: 17px; text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) { .rv { transition: none; opacity: 1; transform: none; } .jr-cue span { animation: none; } }
+</style>
+
+<div class="jr">
+  <div class="jr-draft">טיוטה פנימית, לא פורסמה</div>
+
+  <section class="jr-hero">
+    <div class="jr-wrap">
+      <img src="/images/color/studio.jpg" alt="פינת היצירה בסטודיו: צבעי מים, מכחולים ונייר">
+      <h1>לא צריך לדעת לצייר.<br>רק לתת לצבע לדבר.</h1>
+      <svg class="jr-brush" viewBox="0 0 240 22" aria-hidden="true"><path d="M4 14 C 50 4, 90 20, 130 11 S 215 6, 236 12" fill="none" stroke="#e7a77c" stroke-width="8" stroke-linecap="round" opacity=".85"/></svg>
+      <p>מפגשי צבעי מים אישיים, אחד על אחד, בנחת ובבית.</p>
+      <div class="jr-btns">
+        <a class="jr-btn" href="https://wa.me/972546887030">כתבו לי בוואטסאפ</a>
+        <a class="jr-btn alt" href="tel:+972546887030">054-6887030</a>
+      </div>
+      <div class="jr-cue">הסיפור שלי, בהמשך<span aria-hidden="true">&#8595;</span></div>
+    </div>
+  </section>
+
+  <section class="jr-chap">
+    <div class="jr-wrap">
+      <p class="jr-kicker rv">רגע אחד</p>
+      <p class="jr-big rv">קשישה הנושקת לגיל 90, שאחרי 40 שנה שלא ציירה, חיבקה אותי בסוף המפגש.</p>
+      <p class="jr-p rv">זה קרה אחרי שהצלחנו להעיר בה מחדש את הניצוץ ההוא של פעם. הניצוץ שהביא אותה בעבר ליצור עשרות ציורים שתלויים עד היום בביתה.</p>
+      <p class="jr-p rv">החיבוק הזה העמיק בי את תחושת המלאות. את הידיעה שאני מצליח להביא את המתנות שלי בעיקר למקומות שבהם תחושת התקיעות משתלטת.</p>
+    </div>
+  </section>
+
+  <section class="jr-chap blue">
+    <div class="jr-wrap">
+      <p class="jr-kicker rv">איך זה מתחיל</p>
+      <p class="jr-big rv">כל מפגש מתחיל בדמיון מודרך, שמגיע ברגע, בלי שום תכנון מראש.</p>
+      <p class="jr-p rv">מתוכו אנחנו יוצאים ליצירה עם צבעי מים ועוד טכניקות שכיף לחקור יחד.</p>
+      <p class="jr-p rv">יש מקום לשיחה, לציור, למשחק, לפעילות קוגניטיבית, ואפילו לשירה עם שירונים. כל מה שנותן לגוף להיזכר, לנוח ולהרגיש יותר בבית.</p>
+    </div>
+  </section>
+
+  <section class="jr-chap">
+    <div class="jr-wrap">
+      <p class="jr-kicker rv">למה אחד על אחד</p>
+      <p class="jr-big rv">שנתיים עבדתי כל יום עם קשישים בספקטרום הדמנטי, במרכז בפרדס חנה.</p>
+      <p class="jr-p rv">שם הבנתי שהקסם האמיתי, בשבילי, קורה באחד על אחד. במפגש אישי יש מקום להקשבה מלאה, לעומק, ולרגעים משמעותיים שקשה מאוד להגיע אליהם בקבוצה.</p>
+      <p class="jr-quote rv">פעם, באמצע מפגש, קשיש עם דמנציה אמר לי: "ממש שימחת אותי היום".</p>
+      <p class="jr-p rv">זו הרוח במפרשים שלי. מעבר לכישורי כצייר, אני קודם כל אדם רגיש שאוהב להקשיב ולהתחבר. וזה מה שגורם לי לרצות עוד ועוד מפגשים כאלה.</p>
+    </div>
+  </section>
+
+  <section class="jr-chap peach">
+    <div class="jr-wrap">
+      <p class="jr-kicker rv">למי שאוהב.ת מישהו</p>
+      <p class="jr-big rv">אני יודע כמה זה לא קל למשפחה להכיל מצב כזה.</p>
+      <p class="jr-p rv">האם חשבתם להעצים את חווית הנינוחות, הרוגע והמשמעות עבור יקירכם? אולי הזיכרון שלו כבר לא מה שהיה, וחדוות היצירה עם הצבעים, והמפגש מלב אל לב, יפתחו משהו שנשמר בזיכרון הרגשי.</p>
+      <p class="jr-p rv">אני מוכן לבוא ולבדוק יחד אתכם, מכל הלב.</p>
+    </div>
+  </section>
+
+  <section class="jr-chap">
+    <div class="jr-wrap">
+      <p class="jr-kicker rv">איך זה נראה</p>
+      <p class="jr-big rv">שעה אחת של רוגע.</p>
+      <ol class="jr-steps">
+        <li class="rv"><b>אני מגיע</b>אליכם הביתה, או שאתם מגיעים אליי.</li>
+        <li class="rv"><b>מתחילים מדמיון</b>רגע של שקט, ומשם הדרך נפתחת.</li>
+        <li class="rv"><b>נותנים לצבע לדבר</b>מים, צבע ונייר. אין נכון ואין לא נכון.</li>
+      </ol>
+      <div class="jr-strip rv" aria-label="מעבודותיי">
+        <img src="/images/color/dragon-bloom.webp" alt="ציור בצבעי מים: Dragon Bloom">
+        <img src="/images/color/protector.webp" alt="ציור: The Protector Of Earth">
+        <img src="/images/color/harmonized.webp" alt="ציור: Harmonized Electric Earth">
+      </div>
+    </div>
+  </section>
+
+  <section class="jr-chap blue">
+    <div class="jr-wrap">
+      <p class="jr-kicker rv">שאלות</p>
+      <details class="rv"><summary>איפה נפגשים?</summary><p>בביתי או בביתכם, באזור פרדס חנה-כרכור, זכרון יעקב, חדרה והסביבה.</p></details>
+      <details class="rv"><summary>מתי?</summary><p>פיניתי את ימי שלישי למפגשים אישיים של אחד על אחד.</p></details>
+      <details class="rv"><summary>למי זה מתאים?</summary><p>המפגשים מותאמים לבוגרים וקשישים, כולל מי שהזיכרון כבר לא מה שהיה.</p></details>
+      <details class="rv"><summary>צריך לדעת לצייר?</summary><p>ממש לא. לא צריך ניסיון. רק לתת לצבע לדבר.</p></details>
+      <details class="rv"><summary>אני עובד.ת סוציאלי.ת, אפשר לשלב?</summary><p>בשמחה. אשמח להכיר עובדות ועובדים שמחפשים ליווי לביקורי בית. אפשר לכתוב לי, ואשלח גם קורות חיים והמלצות.</p></details>
+    </div>
+  </section>
+
+  <section class="jr-end">
+    <div class="jr-wrap">
+      <p class="jr-big rv">מוזמנים לכתוב לי, להתקשר, או להעביר באהבה למי שזה עשוי להתאים לו.</p>
+      <div class="jr-btns rv">
+        <a class="jr-btn" href="https://wa.me/972546887030">וואטסאפ: 054-6887030</a>
+        <a class="jr-btn alt" href="tel:+972546887030">התקשרו</a>
+      </div>
+      <a class="jr-share rv" href="https://wa.me/?text=%D7%9E%D7%A4%D7%92%D7%A9%D7%99%20%D7%A6%D7%91%D7%A2%D7%99%20%D7%9E%D7%99%D7%9D%20%D7%90%D7%99%D7%A9%D7%99%D7%99%D7%9D%20https%3A%2F%2Fdisegni.studio%2Fhe%2Fworkshops%2F1-on-1-sessions%2F">העבירו הלאה בוואטסאפ</a>
+      <p class="jr-sign rv">גל<br><span style="font-weight:400">תרפיה באמנות</span></p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+  }, { threshold: 0.2 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
