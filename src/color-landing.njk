@@ -1,0 +1,150 @@
+---
+layout: base.njk
+locale: he
+permalink: "/he/workshops/color/index.html"
+title: "לא צריך לדעת לצייר | טיוטה"
+description: "טיוטה: שעה של רוגע ויצירה בצבעי מים, אחד על אחד, בנוחות של הבית"
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{# DRAFT landing page for one-to-one watercolor sessions (flyer QR target).
+   Contact is the mobile 054-6887030 only. Not published until Gal approves. #}
+<style>
+  .cl-page { --brown: #623207; --sky: #bcd3e6; --peach: #f1cdb4; --paper: #fbf6ee; --wash: #bcd3e6;
+    background: var(--paper); color: var(--brown); direction: rtl; font-family: var(--sans); overflow-x: hidden; }
+  .cl-draft { background: #f1cdb4; color: var(--brown); text-align: center; font-weight: 600; padding: 8px 16px; }
+  .cl-wrap { max-width: 880px; margin: 0 auto; padding: 0 22px; }
+  .cl-sky { position: relative; padding: 56px 0 72px;
+    background:
+      radial-gradient(ellipse 60% 50% at 12% 8%, rgba(231,150,110,.55), transparent 70%),
+      radial-gradient(ellipse 55% 45% at 92% 4%, rgba(231,150,110,.45), transparent 70%),
+      radial-gradient(ellipse 120% 70% at 50% 60%, var(--wash), transparent 75%),
+      linear-gradient(#cfe0ee, #f4e7d8 90%, var(--paper));
+    transition: background .8s ease; }
+  .cl-hero { text-align: center; }
+  .cl-hero img { width: min(100%, 560px); aspect-ratio: 4/3; object-fit: cover; border: 6px solid #fff; box-shadow: 0 10px 30px rgba(98,50,7,.2); margin: 0 auto 32px; display: block; transform: rotate(-1deg); }
+  .cl-hero h1 { font-weight: 700; font-size: clamp(34px, 7vw, 58px); line-height: 1.15; margin: 0 0 14px; color: var(--brown); }
+  .cl-brush { width: 220px; height: 10px; margin: 0 auto 18px; border-radius: 50%; background: linear-gradient(90deg, transparent, var(--peach) 20%, #e7a77c 50%, var(--peach) 80%, transparent); opacity: .9; }
+  .cl-hero p { font-size: clamp(18px, 3vw, 22px); margin: 0 0 26px; }
+  .cl-btn { display: inline-block; padding: 14px 34px; border-radius: 40px; background: var(--brown); color: #fbf6ee; font: 700 18px var(--sans); text-decoration: none; border: 0; cursor: pointer; }
+  .cl-btn.alt { background: transparent; color: var(--brown); border: 2px solid var(--brown); }
+  .cl-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .cl-block { padding: 56px 0; }
+  .cl-block h2 { font-size: clamp(26px, 4.5vw, 36px); font-weight: 700; text-align: center; margin: 0 0 26px; }
+
+  /* play with color */
+  .cl-play { text-align: center; }
+  .cl-dots { display: flex; gap: 14px; justify-content: center; margin-bottom: 22px; }
+  .cl-dot { width: 52px; height: 52px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 3px 10px rgba(98,50,7,.25); cursor: pointer; padding: 0; transition: transform .2s; }
+  .cl-dot:hover, .cl-dot[aria-pressed="true"] { transform: scale(1.18); }
+  .cl-canvas { position: relative; width: min(100%, 520px); height: 220px; margin: 0 auto; background: #fff; border-radius: 6px; box-shadow: 0 6px 22px rgba(98,50,7,.15); overflow: hidden; }
+  .cl-blob { position: absolute; border-radius: 50%; filter: blur(14px); opacity: .55; transform: scale(0); animation: cl-spread 1.6s ease-out forwards; }
+  @keyframes cl-spread { to { transform: scale(1); } }
+  .cl-say { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; padding: 0 20px; pointer-events: none; text-shadow: 0 0 12px #fff, 0 0 12px #fff; }
+
+  /* the hour */
+  .cl-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 0; list-style: none; margin: 0; }
+  .cl-steps li { background: #fff; border-radius: 6px; padding: 22px 18px; box-shadow: 0 4px 16px rgba(98,50,7,.1); }
+  .cl-steps b { display: block; font-size: 20px; margin-bottom: 6px; }
+  .cl-steps span { font-size: 17px; line-height: 1.5; }
+
+  /* real paintings */
+  .cl-art { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .cl-art img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 4px solid #fff; box-shadow: 0 4px 14px rgba(98,50,7,.18); }
+  .cl-cap { text-align: center; font-weight: 700; margin-top: 18px; font-size: 18px; }
+
+  .cl-contact { background: linear-gradient(#f4e7d8, #bcd3e6); text-align: center; padding: 56px 0 64px; }
+  .cl-contact h2 { margin-bottom: 10px; }
+  .cl-contact p { font-size: 19px; margin: 0 0 24px; }
+  .cl-small { font-size: 15px; margin-top: 18px; }
+  @media (max-width: 640px) { .cl-steps, .cl-art { grid-template-columns: 1fr; } .cl-art img { aspect-ratio: 4/3; } }
+  @media (prefers-reduced-motion: reduce) { .cl-blob { animation-duration: .01s; } .cl-sky { transition: none; } }
+</style>
+
+<div class="cl-page" id="clPage">
+  <div class="cl-draft">טיוטה פנימית, לא פורסמה</div>
+
+  <section class="cl-sky" id="clSky">
+    <div class="cl-wrap cl-hero">
+      <img src="/images/color/studio.jpg" alt="פינת היצירה בסטודיו: צבעי מים, מכחולים ונייר">
+      <h1>לא צריך לדעת לצייר.<br>רק לתת לצבע לדבר.</h1>
+      <div class="cl-brush" aria-hidden="true"></div>
+      <p>שעה של רוגע ויצירה בצבעי מים, אחד על אחד, בנוחות של הבית.</p>
+      <div class="cl-btns">
+        <a class="cl-btn" href="https://wa.me/972546887030?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A9%D7%A2%D7%94%20%D7%A9%D7%9C%20%D7%A6%D7%91%D7%A2%D7%99%20%D7%9E%D7%99%D7%9D">שלחו הודעה בוואטסאפ</a>
+        <a class="cl-btn alt" href="tel:+972546887030">054-6887030</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-block cl-play">
+    <div class="cl-wrap">
+      <h2>בחרו צבע, ותראו מה הוא אומר</h2>
+      <div class="cl-dots" role="group" aria-label="בחירת צבע">
+        <button class="cl-dot" style="background:#3d7ab8" data-c="#3d7ab8" data-w="#9fc3e6" data-t="נושמים לאט" aria-label="כחול" aria-pressed="false"></button>
+        <button class="cl-dot" style="background:#d9473b" data-c="#d9473b" data-w="#f1b7a8" data-t="מרשים לעצמנו להרגיש" aria-label="אדום" aria-pressed="false"></button>
+        <button class="cl-dot" style="background:#e8b43a" data-c="#e8b43a" data-w="#f6e0a3" data-t="קצת אור" aria-label="צהוב" aria-pressed="false"></button>
+        <button class="cl-dot" style="background:#4f9a6b" data-c="#4f9a6b" data-w="#b9dcc4" data-t="מקום להתאושש" aria-label="ירוק" aria-pressed="false"></button>
+        <button class="cl-dot" style="background:#8a5ab0" data-c="#8a5ab0" data-w="#d4bde6" data-t="לשמוע מה בפנים" aria-label="סגול" aria-pressed="false"></button>
+      </div>
+      <div class="cl-canvas" id="clCanvas"><div class="cl-say" id="clSay"></div></div>
+    </div>
+  </section>
+
+  <section class="cl-block" style="background:#fff7ec">
+    <div class="cl-wrap">
+      <h2>איך נראית השעה</h2>
+      <ol class="cl-steps">
+        <li><b>מגיעים כמו שאתם</b><span>בלי ניסיון ובלי ציוד. הכול מגיע אליכם הביתה.</span></li>
+        <li><b>נותנים לצבע לזרום</b><span>מים, צבע ונייר. אין נכון ואין לא נכון, יש רגע שקט.</span></li>
+        <li><b>לוקחים משהו איתכם</b><span>ציור שלכם, וקצת יותר רוגע מאשר בהתחלה.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cl-block">
+    <div class="cl-wrap">
+      <h2>מי מלווה אתכם</h2>
+      <div class="cl-art">
+        <img src="/images/color/dragon-bloom.webp" alt="ציור בצבעי מים של גל דיסגני: Dragon Bloom">
+        <img src="/images/color/protector.webp" alt="ציור של גל דיסגני: The Protector Of Earth">
+        <img src="/images/color/harmonized.webp" alt="ציור של גל דיסגני: Harmonized Electric Earth">
+      </div>
+      <p class="cl-cap">מצוירות ביד, ללא בינה מלאכותית.</p>
+    </div>
+  </section>
+
+  <section class="cl-contact">
+    <div class="cl-wrap">
+      <h2>לפרטים ולהרשמה</h2>
+      <p>כתבו לי בוואטסאפ או התקשרו, ונתאים זמן שנוח לכם.</p>
+      <div class="cl-btns">
+        <a class="cl-btn" href="https://wa.me/972546887030">וואטסאפ: 054-6887030</a>
+        <a class="cl-btn alt" href="tel:+972546887030">התקשרו</a>
+      </div>
+      <p class="cl-small">disegni.studio</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var sky = document.getElementById('clPage'), canvas = document.getElementById('clCanvas'), say = document.getElementById('clSay');
+  document.querySelectorAll('.cl-dot').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      document.querySelectorAll('.cl-dot').forEach(function (d) { d.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+      sky.style.setProperty('--wash', b.dataset.w);
+      var blob = document.createElement('div');
+      var s = 120 + Math.random() * 120;
+      blob.className = 'cl-blob';
+      blob.style.cssText = 'width:' + s + 'px;height:' + s + 'px;background:' + b.dataset.c + ';left:' + (Math.random() * 70 + 5) + '%;top:' + (Math.random() * 50) + '%';
+      canvas.appendChild(blob);
+      if (canvas.querySelectorAll('.cl-blob').length > 6) canvas.querySelector('.cl-blob').remove();
+      say.textContent = b.dataset.t;
+      say.style.color = b.dataset.c;
+    });
+  });
+})();
+</script>
