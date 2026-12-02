@@ -86,6 +86,33 @@ eleventyExcludeFromCollections: true
   .jr-sign { font-size: 1.6rem; margin: 30px 0 0; font-weight: 700; }
 
   /* a slim call bar that stays on the phone */
+
+  .jr-hero-sub { font-size: clamp(1.4rem, 3.4vw, 2.3rem) !important; line-height: 1.45; max-width: 22em !important; }
+  .jr-tel { margin: 14px 0 0; font-size: 1.3rem; } .jr-tel a { color: #fff6ea; font-weight: 700; }
+  .jr-center { text-align: center; } .jr-center .jr-p { margin-left: auto; margin-right: auto; }
+  .jr-band.wash { background:
+      radial-gradient(ellipse 60% 40% at 15% 12%, rgba(231,150,110,.45), transparent 70%),
+      radial-gradient(ellipse 55% 45% at 90% 85%, rgba(150,190,225,.55), transparent 70%),
+      linear-gradient(#fdf3e6, #f6e6d4); }
+  .jr-pic.tall img { aspect-ratio: 3/4; object-position: 50% 30%; }
+  .jr-pic.wide img { aspect-ratio: 16/10; object-position: 50% 50%; }
+  .jr-voices .jr-voice { max-width: 880px; margin: 40px auto 56px; text-align: center; position: relative; }
+  .jr-mark { display: block; font-size: 6rem; line-height: .6; color: var(--rose); font-family: Georgia, serif; height: 3rem; }
+  .jr-voice blockquote { font-size: clamp(1.7rem, 4vw, 2.8rem) !important; line-height: 1.45 !important; font-weight: 600; }
+  .jr-voice figcaption { font-size: 1.2rem; margin-top: 18px; color: var(--soft); }
+  .jr-small { gap: 28px !important; }
+  .jr-small figure { background: #fffaf3 !important; padding: 34px 28px 26px !important; border-radius: 14px !important; box-shadow: 0 10px 30px rgba(120,60,10,.12); text-align: center; }
+  .jr-small blockquote { font-size: 1.35rem !important; line-height: 1.65 !important; }
+  .jr-small figcaption { font-weight: 700; font-size: 1.15rem !important; } .jr-small figcaption span { font-weight: 400; font-size: 1rem; color: var(--soft); }
+  .jr-gallery { background: linear-gradient(#fbf6ee, #efe3d3); padding: 12vh 0; }
+  .jr-gtitle { font-size: clamp(2rem, 5vw, 3.6rem); text-align: center; margin: 0 0 40px !important; }
+  .jr-frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; }
+  .jr-frames figure { margin: 0; text-align: center; }
+  .jr-frame { background: #fffdf8; padding: 5%; box-shadow: 0 14px 40px rgba(60,30,5,.28); }
+  .jr-frame img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .jr-frames figcaption { margin-top: 14px; font-size: 1.1rem; color: var(--soft); direction: ltr; }
+  .jr-glink { text-align: center; margin: 36px 0 0; } .jr-glink a { color: var(--brown); font-size: 1.3rem; font-weight: 600; padding: 10px; }
+  @media (max-width: 760px) { .jr-frames { grid-template-columns: 1fr; gap: 28px; } }
   .jr-bar { display: none; }
   @media (max-width: 760px) {
     .jr-bar { display: flex; position: fixed; bottom: 0; right: 0; left: 0; z-index: 50; gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: rgba(251,246,238,.97); box-shadow: 0 -4px 18px rgba(40,20,0,.2); }
@@ -114,11 +141,11 @@ eleventyExcludeFromCollections: true
     <img src="/images/color/hands-painting.jpg" alt="הידיים של גל מציירות דיוקן בצבעי מים">
     <div class="jr-in">
       <h1>לא צריך לדעת לצייר.<br>רק לתת לצבע לדבר.</h1>
-      <p>מפגשי צבעי מים אחד על אחד, בבית. בנחת, בלי ציפייה להצליח.</p>
+      <p class="jr-hero-sub">להעיר מחדש את ניצוץ היצירה.<br>מפגשים פרטניים של תרפיה באמנות, עד הבית.</p>
       <div class="jr-btns">
-        <a class="jr-btn" href="https://wa.me/972546887030">כתבו לי בוואטסאפ</a>
-        <a class="jr-btn alt" href="tel:+972546887030">התקשרו: 054-6887030</a>
+        <a class="jr-btn" href="https://wa.me/972546887030">נשמח לדבר, כתבו לי בוואטסאפ</a>
       </div>
+      <p class="jr-tel">או בשיחה: <a href="tel:+972546887030" dir="ltr">054-6887030</a></p>
     </div>
     <div class="jr-cue" aria-hidden="true">&#8595;</div>
   </header>
@@ -127,41 +154,42 @@ eleventyExcludeFromCollections: true
     <div class="jr-in jr-split">
       <div>
         <p class="jr-kicker rv">למי שמלווה מישהו שהוא אוהב</p>
-        <h2 class="jr-big rv" id="h-family">האם חשבתם להעצים את הנינוחות, הרוגע והמשמעות עבור יקירכם?</h2>
-        <p class="jr-p rv">אולי הזיכרון שלו כבר לא מה שהיה. וחדוות היצירה עם הצבעים, והמפגש מלב אל לב, יפתחו משהו שנשמר בזיכרון הרגשי.</p>
+        <h2 class="jr-big rv" id="h-family">האם חשבתם להעצים את חווית הנינוחות, הרוגע והמשמעות עבורכם.ן או יקיריכם.ן?</h2>
+        <p class="jr-p rv">אולי הזיכרון כבר לא מה שהיה. וחדוות היצירה עם הצבעים, והמפגש מלב אל לב, יפתחו משהו שנשמר בזיכרון הרגשי.</p>
         <p class="jr-p rv">אני יודע כמה זה לא קל למשפחה להכיל מצב כזה, ואשמח לעזור: לתת לבן או בת המשפחה שלכם עוד רגעים טובים בבית.</p>
       </div>
-      <figure class="jr-pic rv"><img src="/images/color/gal-table.jpg" alt="ציורי צבעי מים של גל פרוסים על שולחן העבודה" style="object-position:82% 80%"></figure>
+      <figure class="jr-pic wide rv"><img src="/images/color/table-paintings.jpg" alt="ציורי צבעי מים של גל פרוסים על שולחן העבודה"></figure>
     </div>
   </section>
 
-  <section class="jr-band paper" aria-labelledby="h-hug">
-    <div class="jr-in jr-split rev">
-      <div>
-        <p class="jr-kicker rv">רגע אחד</p>
-        <h2 class="jr-big rv" id="h-hug">קשישה הנושקת לגיל 90, שאחרי 40 שנה שלא ציירה, חיבקה אותי בסוף המפגש.</h2>
-        <p class="jr-p rv">זה קרה אחרי שהצלחנו להעיר בה מחדש את הניצוץ ההוא של פעם. הניצוץ שהביא אותה בעבר ליצור עשרות ציורים שתלויים עד היום בביתה.</p>
-        <p class="jr-p rv">החיבוק הזה העמיק בי את תחושת המלאות. את הידיעה שאני מצליח להביא את המתנות שלי בעיקר למקומות שבהם תחושת התקיעות משתלטת.</p>
-      </div>
-      <figure class="jr-pic rv"><img src="/images/color/hands-painting.jpg" alt="מכחול על נייר: צבע אדום מתפשט בדיוקן" style="object-position:84% 40%"></figure>
+  <section class="jr-band wash" aria-labelledby="h-hug">
+    <div class="jr-in jr-center">
+      <p class="jr-kicker rv">רגע אחד</p>
+      <h2 class="jr-big rv" id="h-hug">קשישה הנושקת לגיל 90, שאחרי 40 שנה שלא ציירה, חיבקה אותי בסוף המפגש.</h2>
+      <p class="jr-p rv">זה קרה אחרי שהצלחנו להעיר בה מחדש את הניצוץ ההוא של פעם. הניצוץ שהביא אותה בעבר ליצור עשרות ציורים שתלויים עד היום בביתה.</p>
+      <p class="jr-p rv">החיבוק הזה העמיק בי את תחושת המלאות. את הידיעה שאני מצליח להביא את המתנות שלי בעיקר למקומות שבהם תחושת התקיעות משתלטת.</p>
     </div>
   </section>
 
-  <section class="jr-band peach" aria-labelledby="h-voices">
+  <section class="jr-band peach jr-voices" aria-labelledby="h-voices">
     <div class="jr-in">
-      <h2 class="jr-big rv" id="h-voices">מה אומרים על הליווי</h2>
+      <p class="jr-kicker rv jr-center">מה אומרים</p>
+      <h2 class="jr-big rv jr-center" id="h-voices">מה אומרים על הליווי</h2>
       <figure class="jr-voice rv">
-        <blockquote>"גל יצר קשר עדין ומותאם לקצב שלה. היא נהנתה מאוד מהתהליך ואף הופתעה מהיצירתיות שיצאה ממנה. שמחים מאוד להמליץ עליו."</blockquote>
+        <span class="jr-mark" aria-hidden="true">&#8222;</span>
+        <blockquote>גל יצר קשר עדין ומותאם לקצב שלה. היא נהנתה מאוד מהתהליך ואף הופתעה מהיצירתיות שיצאה ממנה. שמחים מאוד להמליץ עליו.</blockquote>
         <figcaption>משפחתה של לקוחה, בת 90</figcaption>
       </figure>
       <div class="jr-small rv">
         <figure>
-          <blockquote>"גל סבלני, קשוב ומכבד, ומצליח לעורר אנשים עם ירידה קוגניטיבית להשתתף בפעילות יצירתית."</blockquote>
-          <figcaption>עפרה עירון, מנהלת היחידה לתשושי נפש, מרכז היום רגש לרווחת הגיל השלישי</figcaption>
+          <span class="jr-mark" aria-hidden="true">&#8222;</span>
+          <blockquote>גל סבלני, קשוב ומכבד, ומצליח לעורר אנשים עם ירידה קוגניטיבית להשתתף בפעילות יצירתית.</blockquote>
+          <figcaption>עפרה עירון<br><span>מנהלת היחידה לתשושי נפש, מרכז היום רגש לרווחת הגיל השלישי</span></figcaption>
         </figure>
         <figure>
-          <blockquote>"גל משדר חום, סבלנות וסובלנות ומאיר פנים למטופל."</blockquote>
-          <figcaption>יהודית, ליווי פרטי עבור בעלה</figcaption>
+          <span class="jr-mark" aria-hidden="true">&#8222;</span>
+          <blockquote>גל משדר חום, סבלנות וסובלנות ומאיר פנים למטופל.</blockquote>
+          <figcaption>יהודית<br><span>ליווי פרטי עבור בעלה</span></figcaption>
         </figure>
       </div>
     </div>
@@ -169,7 +197,7 @@ eleventyExcludeFromCollections: true
 
   <section class="jr-band paper" aria-labelledby="h-me">
     <div class="jr-in jr-split">
-      <figure class="jr-pic rv"><img src="/images/color/gal-portrait.jpg" alt="גל דיסגני יושב בסטודיו ליד ציורי צבעי מים" style="object-position:50% 20%"></figure>
+      <figure class="jr-pic tall rv"><img src="/images/color/gal-with-paintings.jpg" alt="גל דיסגני מחזיק שני ציורי צבעי מים שלו"></figure>
       <div>
         <p class="jr-kicker rv">מי אני</p>
         <h2 class="jr-big rv" id="h-me">אני גל. קודם כל אדם רגיש שאוהב להקשיב ולהתחבר.</h2>
@@ -207,11 +235,17 @@ eleventyExcludeFromCollections: true
     </div>
   </section>
 
-  <div class="jr-strip">
-    <img src="/images/color/dragon-bloom.webp" alt="ציור בצבעי מים: Dragon Bloom">
-    <img src="/images/color/protector.webp" alt="ציור: The Protector Of Earth">
-    <img src="/images/color/harmonized.webp" alt="ציור: Harmonized Electric Earth">
-  </div>
+  <section class="jr-gallery" aria-labelledby="h-gal">
+    <div class="jr-in">
+      <h2 class="jr-gtitle rv" id="h-gal">מעבודותיי</h2>
+      <div class="jr-frames">
+        <figure class="rv"><div class="jr-frame"><img src="/images/color/dragon-bloom.webp" alt="ציור: Dragon Bloom"></div><figcaption>Dragon Bloom</figcaption></figure>
+        <figure class="rv"><div class="jr-frame"><img src="/images/color/protector.webp" alt="ציור: The Protector Of Earth"></div><figcaption>The Protector Of Earth</figcaption></figure>
+        <figure class="rv"><div class="jr-frame"><img src="/images/color/harmonized.webp" alt="ציור: Harmonized Electric Earth"></div><figcaption>Harmonized Electric Earth</figcaption></figure>
+      </div>
+      <p class="jr-glink rv"><a href="/he/portfolio/">לגלריה המלאה באתר</a></p>
+    </div>
+  </section>
 
   <section class="jr-band paper" aria-labelledby="h-faq">
     <div class="jr-in">
