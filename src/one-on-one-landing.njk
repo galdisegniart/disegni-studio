@@ -117,6 +117,9 @@ eleventyExcludeFromCollections: true
   .jr-pic img, .jr-pic.tall img, .jr-pic.wide img { aspect-ratio: auto !important; width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
   .jr-split > div { align-self: center; }
   @media (max-width: 760px) { .jr-pic img, .jr-pic.tall img, .jr-pic.wide img { height: auto; aspect-ratio: 4/3 !important; min-height: 0; } }
+  .jr-try { background: #17100a; padding: 8vh 0 4vh; text-align: center; }
+  .jr-trytitle { color: #f3e6d3; font-size: clamp(2rem, 5vw, 3.6rem); margin: 0 0 28px !important; padding: 0 16px; }
+  #jr-table { display: block; width: 100%; max-width: min(940px, max(560px, calc((100vh - 210px) * 1.16))); margin: 0 auto; border: 0; height: 900px; background: #17100a; }
   .jr-bar { display: none; }
   @media (max-width: 760px) {
     .jr-bar { display: flex; position: fixed; bottom: 0; right: 0; left: 0; z-index: 50; gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: rgba(251,246,238,.97); box-shadow: 0 -4px 18px rgba(40,20,0,.2); }
@@ -172,6 +175,25 @@ eleventyExcludeFromCollections: true
       <p class="jr-p rv">החיבוק הזה העמיק בי את תחושת המלאות. את הידיעה שאני מצליח להביא את המתנות שלי בעיקר למקומות שבהם תחושת התקיעות משתלטת.</p>
     </div>
   </section>
+
+  <section class="jr-try" aria-labelledby="h-try">
+    <h2 class="jr-trytitle" id="h-try">אין דרך לטעות</h2>
+    <iframe id="jr-table" src="/images/watercolor/index.html" title="שולחן צבעי מים: אפשר לצייר כאן באצבע או בעכבר" loading="lazy" scrolling="no"></iframe>
+  </section>
+  <script>
+    /* the table inside the frame decides how tall it is */
+    (function () {
+      var frame = document.getElementById('jr-table'), watched = null;
+      function fit() { var b = frame.contentDocument && frame.contentDocument.body; if (b && b.scrollHeight > 200) frame.style.height = b.scrollHeight + 'px'; }
+      function watch() {
+        var b = frame.contentDocument && frame.contentDocument.body;
+        if (!b || b === watched) return;
+        watched = b; fit();
+        if (window.ResizeObserver) new ResizeObserver(fit).observe(b);
+      }
+      frame.addEventListener('load', watch); watch();
+    })();
+  </script>
 
   <section class="jr-band peach jr-voices" aria-labelledby="h-voices">
     <div class="jr-in">

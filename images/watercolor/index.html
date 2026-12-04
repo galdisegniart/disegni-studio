@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שולחן צבעי המים</title>
+</head>
+<body style="margin:0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&display=swap">
+<style>
+/* the photograph is the interface: paint on its paper, dip into its pans and jar */
+:root { --bg:#17100a; --ink:#f3e6d3; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: Assistant, system-ui, sans-serif; }
+.bar { max-width: 560px; margin: 0 auto; }
+.wrap { max-width: 940px; margin: 0 auto; direction: ltr; }
+.scene { position: relative; width: 100%; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.scene img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-user-drag: none; }
+#sheet { position: absolute; mix-blend-mode: multiply; touch-action: none; cursor: crosshair; }
+#fx { mix-blend-mode: multiply; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hit { position: absolute; border: 0; padding: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hit:focus-visible { outline: 2px solid #fff; outline-offset: 0; }
+#jar { border-radius: 50%; }
+.gone, .held { position: absolute; pointer-events: none; }
+.scene img.gone { display: none; }
+.scene img.gone.on { display: block; }
+.held { display: none; z-index: 5; transition: transform .18s ease-out, left .18s ease-out, top .18s ease-out; }
+.held.on { display: block; }
+.shade { position: absolute; z-index: 4; display: none; pointer-events: none; mix-blend-mode: multiply; transition: transform .18s ease-out, left .18s ease-out, top .18s ease-out; }
+.shade.on { display: block; }
+.shade.moving { transition: transform .1s; }
+.scene .shade img { position: static; width: 100%; height: auto; display: block; }
+.held.moving { transition: transform .12s; }
+.scene .held img { position: static; width: 100%; height: auto; display: block; }
+.held b { position: absolute; border-radius: 50%; mix-blend-mode: normal; pointer-events: none; opacity: .8; filter: blur(1.5px); }
+.held b { top: .4%; height: 6%; transform: rotate(5deg); }
+.tag { position: absolute; z-index: 3; direction: rtl; font: 400 clamp(11px, 3vw, 14px) Assistant, sans-serif; color: #f6ead6; text-shadow: 0 1px 3px rgba(0,0,0,.9); background: rgba(20,12,6,.34); border: 1px solid transparent; border-radius: 20px; padding: 2px 9px; cursor: pointer; white-space: nowrap; }
+.tag[aria-pressed="true"] { border-color: rgba(255,250,238,.75); }
+.tag { transform: translate(-50%, -50%); text-align: center; line-height: 1.3; }
+@media (hover: hover) and (pointer: fine) { .scene, .scene * { cursor: none !important; } }
+#pick { position: absolute; z-index: 2; pointer-events: none; border: 2px solid #fff; border-radius: 5px; box-sizing: border-box; box-shadow: 0 0 0 1px rgba(0,0,0,.55), 0 2px 5px rgba(0,0,0,.5); transform: translate(-50%,-50%); }
+#pick.new { animation: settle .35s ease-out; }
+@keyframes settle { from { opacity: 0; } to { opacity: 1; } }
+#pick[hidden], #jarRing[hidden] { display: none; }
+#jarRing { position: absolute; z-index: 2; pointer-events: none; border: 1.5px solid rgba(255,250,238,.85); border-radius: 50%; box-sizing: border-box; }
+#chosen { position: absolute; z-index: 3; transform: translate(-50%, -50%); direction: rtl; display: flex; align-items: center; gap: 6px; font: 400 clamp(11px, 3vw, 14px) Assistant, sans-serif; color: #f6ead6; text-shadow: 0 1px 3px rgba(0,0,0,.9); background: rgba(20,12,6,.34); border-radius: 20px; padding: 2px 10px; pointer-events: none; white-space: nowrap; }
+#chosen i { width: .85em; height: .85em; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,250,238,.6); }
+@media (prefers-reduced-motion: reduce) { #pick.new { animation: none; } }
+.bar { direction: rtl; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; padding-block: 12px 24px; padding-left: max(16px, env(safe-area-inset-left,0px)); padding-right: max(16px, env(safe-area-inset-right,0px)); }
+.brushpick { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bar .brushpick button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 76px; padding: 8px; border-radius: 14px; background: rgba(243,230,211,.07); min-width: 0; }
+.bar .brushpick button[aria-pressed="true"] { border: 2px solid #f6ead6; background: rgba(243,230,211,.2); }
+.brushpick span { display: flex; align-items: center; justify-content: center; height: 34px; width: 100%; }
+.brushpick img { max-width: 100%; height: auto; }
+.brushpick button:first-child img { width: 96%; }
+.brushpick button:last-child img { width: 60%; }
+.bar p.feel { font-size: 16px; opacity: .85; text-wrap: balance; }
+.bar p { width: 100%; margin: 0; text-align: center; font-size: 17px; }
+.bar button { font: 600 16px Assistant, sans-serif; min-height: 44px; padding: 4px 20px; border-radius: 40px; border: 1px solid rgba(243,230,211,.45); background: transparent; color: var(--ink); cursor: pointer; }
+</style>
+<div class="wrap">
+  <div class="scene" id="scene">
+    <img id="photo" alt="שולחן עץ של צייר מלמעלה: דף אקוורל, קופסת צבעים, מכחולים וכוס מים" draggable="false">
+    <canvas id="sheet" role="img" aria-label="דף לציור באצבע"></canvas>
+    <button type="button" class="hit" id="tin" aria-label="קופסת הצבעים"></button>
+    <button type="button" class="hit" id="jar" aria-label="כוס מים"></button>
+    <button type="button" class="hit" id="big" aria-label="מברשת עגולה"></button>
+    <button type="button" class="hit" id="small" aria-label="מברשת ריינר, דקה"></button>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <span id="pick" aria-hidden="true"></span>
+    <span id="jarRing" aria-hidden="true" hidden></span>
+    <span id="chosen" aria-hidden="true"><i></i><span></span></span>
+    <img class="gone" id="goneBig" alt="" draggable="false">
+    <img class="gone" id="goneSmall" alt="" draggable="false">
+    <button type="button" class="tag" id="tagJar" aria-pressed="false">מים: ניקוי, דילול ופיזור</button>
+    <button type="button" class="tag" id="tagBig" aria-pressed="true">עגולה</button>
+    <button type="button" class="tag" id="tagSmall" aria-pressed="false">ריינר</button>
+    <div class="shade" id="shadeBig" aria-hidden="true"><img src="big-shadow.png" alt="" draggable="false"></div>
+    <div class="shade" id="shadeSmall" aria-hidden="true"><img src="small-shadow.png" alt="" draggable="false"></div>
+    <div class="held" id="heldBig" aria-hidden="true"><img src="big-held.png" alt="" draggable="false"><b></b></div>
+    <div class="held" id="heldSmall" aria-hidden="true"><img src="small-held.png" alt="" draggable="false"><b></b></div>
+  </div>
+  <div class="bar">
+    <div class="brushpick" role="group" aria-label="בחירת מברשת">
+      <button type="button" id="pickBig" aria-pressed="true"><span><img src="big-flat.png" alt=""></span>מברשת עגולה</button>
+      <button type="button" id="pickSmall" aria-pressed="false"><span><img src="small-flat.png" alt=""></span>מברשת ריינר (דקה)</button>
+    </div>
+    <p id="say" role="status">בחרו צבע בקופסה, וגעו בדף.</p>
+    <p class="feel">מדמה לחץ של יד אמיתית: לאט ובלחץ, קו רחב. מהר ובקלות, קו דק.</p>
+    <button type="button" id="wet">להרטיב שוב</button>
+    <button type="button" id="fresh">דף חדש</button>
+    <button type="button" id="mute" aria-pressed="true">צליל פועל</button>
+  </div>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // everything is measured on the photograph itself; a phone held upright gets the same photo turned a quarter
+  var META = {"brush": {"big": {"box": [1672, 683, 1768, 1554], "tip": [74.0, 3.0], "size": [96, 871], "held": {"size": [140, 870], "tip": [70, 2.0]}, "shadow": {"size": [220, 950], "tip": [110, 42.0]}}, "small": {"box": [1720, 759, 1807, 1592], "tip": [80.5, 3.0], "size": [87, 833], "held": {"size": [140, 831], "tip": [70, 2.0]}, "shadow": {"size": [220, 911], "tip": [110, 42.0]}}}, "layout": {"wide": {"turn": 0, "ox": 88, "oy": 165, "w": 1837, "h": 1580, "gone": {"big": [1534, 477, 171, 961], "small": [1582, 553, 162, 923]}}, "tall": {"turn": 0, "ox": 92, "oy": 140, "w": 1758, "h": 1584, "gone": {"big": [1530, 502, 171, 961], "small": [1578, 578, 162, 923]}}}};
+  var PIC = { wide: 'wide.jpg', tall: 'tall.jpg' };
+  var GONE = { wide: { big: 'big-gone-wide.png', small: 'small-gone-wide.png' }, tall: { big: 'big-gone-tall.png', small: 'small-gone-tall.png' } };
+  var mode = window.matchMedia && matchMedia('(max-width: 700px)').matches ? 'tall' : 'wide';
+  var L = META.layout[mode], turned = L.turn === 90;
+  function map(x, y) { return turned ? [2000 - y - L.ox, x - L.oy] : [x - L.ox, y - L.oy]; }       // photo -> scene
+  function unmap(u, v) { var a = u * L.w + L.ox, b = v * L.h + L.oy; return turned ? [b, 2000 - a] : [a, b]; }
+  function pc(v, whole) { return (v / whole * 100) + '%'; }
+  function box(el, x0, y0, x1, y1) {
+    var a = map(x0, y0), b = map(x1, y1);
+    el.style.left = pc(Math.min(a[0], b[0]), L.w); el.style.top = pc(Math.min(a[1], b[1]), L.h);
+    el.style.width = pc(Math.abs(b[0] - a[0]), L.w); el.style.height = pc(Math.abs(b[1] - a[1]), L.h);
+  }
+  function centre(el, x, y) { var a = map(x, y); el.style.left = pc(a[0], L.w); el.style.top = pc(a[1], L.h); }
+  $('scene').style.aspectRatio = L.w + ' / ' + L.h;
+  $('photo').src = PIC[mode];
+  box($('sheet'), 569, 274, 1584, 1704);
+  // the paper, without the metal clip in its corner
+  (function () {
+    var poly = [[569, 293], [1455, 276], [1455, 455], [1553, 455], [1584, 1694], [581, 1704]].map(function (p) { return map(p[0], p[1]); });
+    var a = map(569, 274), b = map(1584, 1704), x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]), w = Math.abs(b[0] - a[0]), h = Math.abs(b[1] - a[1]);
+    $('sheet').style.clipPath = 'polygon(' + poly.map(function (p) { return pc(p[0] - x, w) + ' ' + pc(p[1] - y, h); }).join(',') + ')';
+  })();
+  box($('tin'), 100, 255, 525, 885);
+  box($('jar'), 1530, 195, 1790, 445);
+  box($('big'), 1650, 680, 1752, 1570);
+  box($('small'), 1752, 740, 1850, 1600);
+  box($('jarRing'), 1572, 203, 1768, 388);
+  ['big', 'small'].forEach(function (n) {
+    var el = $(n === 'big' ? 'goneBig' : 'goneSmall'), g = L.gone[n];
+    el.src = GONE[mode][n];
+    el.style.left = pc(g[0], L.w); el.style.top = pc(g[1], L.h); el.style.width = pc(g[2], L.w); el.style.height = pc(g[3], L.h);
+    var held = $(n === 'big' ? 'heldBig' : 'heldSmall'), m = META.brush[n];
+    var shade_ = $(n === 'big' ? 'shadeBig' : 'shadeSmall'), sm = m.shadow;
+    shade_.style.width = pc(sm.size[0], L.w);
+    shade_.style.transformOrigin = pc(sm.tip[0], sm.size[0]) + ' ' + pc(sm.tip[1], sm.size[1]);
+    m = m.held;
+    held.style.width = pc(m.size[0], L.w);
+    var dot = held.querySelector('b'), wide_ = n === 'big' ? 17 : 8;     // the paint sits on the bristles
+    dot.style.width = wide_ + '%'; dot.style.left = (m.tip[0] / m.size[0] * 100 - wide_ * .8) + '%';
+    held.style.transformOrigin = pc(m.tip[0], m.size[0]) + ' ' + pc(m.tip[1], m.size[1]);
+  });
+  centre($('chosen'), turned ? 525 : 1020, turned ? 1130 : mode === 'tall' ? 208 : 222);
+  if (turned) { centre($('tagJar'), 1665, 640); centre($('tagBig'), 1640, 1300); centre($('tagSmall'), 1802, 1500); }
+  else if (mode === 'tall') { $('tagJar').textContent = 'מים'; centre($('tagJar'), 1668, 480); centre($('tagBig'), 1660, 1655); centre($('tagSmall'), 1750, 640); }
+  else { centre($('tagJar'), 1665, 478); centre($('tagBig'), 1665, 1650); centre($('tagSmall'), 1800, 640); }
+  var cv = $('sheet'), ctx = cv.getContext('2d');
+  var W = turned ? 372 : 264, H = turned ? 264 : 372, N = W * H;
+  cv.width = W * 3; cv.height = H * 3;
+  var off = document.createElement('canvas'); off.width = W; off.height = H;
+  var octx = off.getContext('2d'), img = octx.createImageData(W, H);
+
+  function F() { return new Float32Array(N); }
+  var water = F(), mr = F(), mg = F(), mb = F(), dr = F(), dg = F(), db = F();
+  var dw = F(), er = F(), eg = F(), eb = F(), perm = F(), grain = F(), touched = F();
+
+  function noise(step) {
+    var gw = Math.ceil(W / step) + 2, gh = Math.ceil(H / step) + 2, g = [], i;
+    for (i = 0; i < gw * gh; i++) g.push(Math.random());
+    return function (x, y) {
+      var fx = x / step, fy = y / step, ix = fx | 0, iy = fy | 0, tx = fx - ix, ty = fy - iy;
+      var a = g[iy * gw + ix], b = g[iy * gw + ix + 1], c = g[(iy + 1) * gw + ix], d = g[(iy + 1) * gw + ix + 1];
+      return a + (b - a) * tx + (c - a) * ty + (a - b - c + d) * tx * ty;
+    };
+  }
+  (function () {
+    var big = noise(22), mid = noise(7), small = noise(3), x, y, i;
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+      i = y * W + x;
+      var n = big(x, y) * .4 + mid(x, y) * .35 + small(x, y) * .25;
+      perm[i] = Math.max(.04, Math.min(1, Math.pow(n, 3.4) * 4.2));
+      grain[i] = .86 + small(x, y) * .18 + Math.random() * .1;
+    }
+    for (var f = 0; f < 3200; f++) {
+      var px = Math.random() * W, py = Math.random() * H, a = Math.random() * Math.PI * 2;
+      for (var s = 0, len = 4 + Math.random() * 12; s < len; s++) {
+        a += (Math.random() - .5) * .7; px += Math.cos(a); py += Math.sin(a);
+        if (px < 0 || py < 0 || px >= W || py >= H) break;
+        i = (py | 0) * W + (px | 0); perm[i] = Math.min(1, perm[i] + .45);
+      }
+    }
+  })();
+
+  // each pan: name, where it sits in the photo, and the colour it paints
+  var PANS = [
+    ['שחור', 180, 328, [34, 34, 42]], ['אוקר', 314, 328, [196, 138, 38]], ['חום', 446, 328, [118, 56, 38]],
+    ['אפור כהה', 180, 450, [64, 68, 82]], ['ירוק עמוק', 314, 450, [0, 104, 80]], ['ירוק יער', 446, 450, [28, 82, 52]],
+    ['אינדיגו', 180, 572, [34, 48, 94]], ['כחול', 314, 572, [34, 54, 172]], ['תכלת', 446, 572, [0, 126, 190]],
+    ['אדום יין', 180, 695, [160, 20, 52]], ['אדום', 314, 695, [222, 52, 30]], ['סגול ארגמן', 446, 695, [132, 28, 86]],
+    ['לבן', 180, 818, [255, 255, 255]], ['צהוב', 314, 818, [244, 190, 18]], ['כתום', 446, 818, [236, 138, 14]]
+  ];
+  var WHITE = 12, FIRST = 7;
+  var pigments = PANS.map(function (p) { return p[3].map(function (v) { return -Math.log(v / 255); }); });
+  var white = pigments[WHITE], current = FIRST, lastColour = FIRST, tool = 'wet', alive = 0, dirty = false;
+
+  function lighten(i, amount) {
+    var keep = 1 - amount;
+    mr[i] *= keep; mg[i] *= keep; mb[i] *= keep; dr[i] *= keep; dg[i] *= keep; db[i] *= keep;
+  }
+  function stamp(cx, cy, radius, amount, pig, wetness) {
+    var r = Math.ceil(radius * 1.3), x, y;
+    for (y = Math.max(1, (cy - r) | 0); y < Math.min(H - 1, cy + r); y++)
+      for (x = Math.max(1, (cx - r) | 0); x < Math.min(W - 1, cx + r); x++) {
+        var i = y * W + x, d = Math.hypot(x - cx, y - cy) / (radius * (.75 + perm[i] * .45));
+        if (d >= 1) continue;
+        var k = 1 - d * d;
+        water[i] = Math.min(2.6, water[i] + wetness * k);
+        if (pig === white) lighten(i, .14 * k);
+        else if (pig) {
+          var load = mr[i] + mg[i] + mb[i] + dr[i] + dg[i] + db[i];
+          var a = amount * k * Math.max(0, 1 - load / 6);
+          mr[i] += pig[0] * a; mg[i] += pig[1] * a; mb[i] += pig[2] * a;
+        } else {
+          var lr = dr[i] * .05 * k, lg = dg[i] * .05 * k, lb = db[i] * .05 * k;
+          dr[i] -= lr; mr[i] += lr; dg[i] -= lg; mg[i] += lg; db[i] -= lb; mb[i] += lb;
+        }
+      }
+    alive = 2400;
+  }
+  function dry(cx, cy, radius, pig) {
+    var r = Math.ceil(radius * 1.3) + 1, x, y;
+    for (y = Math.max(1, (cy - r) | 0); y < Math.min(H - 1, cy + r); y++)
+      for (x = Math.max(1, (cx - r) | 0); x < Math.min(W - 1, cx + r); x++) {
+        var i = y * W + x, d = Math.hypot(x - cx, y - cy) / (radius * (.9 + (grain[i] - .86) * .8));
+        if (d >= 1) continue;
+        if (pig === white) { lighten(i, .1 * (1 - d * d)); continue; }
+        if (!pig) { lighten(i, .13); continue; }
+        if (starve && (grain[i] - .86) / .28 < starve) continue;
+        var target = (d > .72 ? .95 : .7) * (.8 + perm[i] * .25) * Math.min(1, (1 - d) * 6);
+        var add = target - touched[i];
+        if (add <= 0) continue;
+        touched[i] = target;
+        var load = mr[i] + mg[i] + mb[i] + dr[i] + dg[i] + db[i];
+        add *= Math.max(0, 1 - load / 7);
+        dr[i] += pig[0] * add; dg[i] += pig[1] * add; db[i] += pig[2] * add;
+      }
+    dirty = true;
+  }
+  function flow(a, b) {
+    var wa = water[a], wb = water[b], wet = wa < wb ? wa : wb;
+    if (wa + wb < .04) return;
+    var p = (perm[a] + perm[b]) * .5;
+    var k = .21 * p * Math.min(1, wet * 2.5 + .08);
+    var push = (wa - wb) * .13 * (p + .15);
+    dw[a] -= push; dw[b] += push;
+    var share = push > 0 ? push / (wa + .25) : push / (wb + .25), s = push > 0 ? a : b, f;
+    f = (mr[a] - mr[b]) * k + mr[s] * share; er[a] -= f; er[b] += f;
+    f = (mg[a] - mg[b]) * k + mg[s] * share; eg[a] -= f; eg[b] += f;
+    f = (mb[a] - mb[b]) * k + mb[s] * share; eb[a] -= f; eb[b] += f;
+  }
+  function step() {
+    dw.fill(0); er.fill(0); eg.fill(0); eb.fill(0);
+    var x, y, i;
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+      i = y * W + x;
+      if (x < W - 1) flow(i, i + 1);
+      if (y < H - 1) flow(i, i + W);
+    }
+    for (i = 0; i < N; i++) {
+      var w = water[i] + dw[i] - .0005;
+      water[i] = w = w > 0 ? w : 0;
+      var r = Math.max(0, mr[i] + er[i]), g = Math.max(0, mg[i] + eg[i]), b = Math.max(0, mb[i] + eb[i]);
+      var dep = w < .06 ? .12 : .0009 * grain[i];
+      dr[i] += r * dep; dg[i] += g * dep; db[i] += b * dep;
+      mr[i] = r * (1 - dep); mg[i] = g * (1 - dep); mb[i] = b * (1 - dep);
+    }
+  }
+  var EXP = new Float32Array(1024);
+  for (var t = 0; t < 1024; t++) EXP[t] = Math.exp(-t / 128);
+  function light(v) { var j = (v * 128) | 0; return EXP[j > 1023 ? 1023 : j < 0 ? 0 : j]; }
+  // white means untouched: the photographed paper shows through because the canvas multiplies over it
+  function draw() {
+    var p = img.data;
+    for (var i = 0, j = 0; i < N; i++, j += 4) {
+      var gr = grain[i];
+      p[j] = 255 * light((mr[i] + dr[i]) * gr);
+      p[j + 1] = 255 * light((mg[i] + dg[i]) * gr);
+      p[j + 2] = 255 * light((mb[i] + db[i]) * gr);
+      p[j + 3] = 255;
+    }
+    octx.putImageData(img, 0, 0);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(off, 0, 0, cv.width, cv.height);
+  }
+  function rewet() { for (var i = 0; i < N; i++) water[i] = Math.max(water[i], .38 + perm[i] * .12); alive = 2400; }
+  function fresh() { [water, mr, mg, mb, dr, dg, db].forEach(function (a) { a.fill(0); }); rewet(); draw(); }
+
+  // ---- quiet effects, drawn in photo coordinates ----
+  var fx = $('fx'), g = fx.getContext('2d'), S = .5;
+  fx.width = Math.round(L.w * S); fx.height = Math.round(L.h * S);
+  var jc = map(1670, 296), JAR = { x: jc[0], y: jc[1], rx: 78, ry: 74 };
+  var rings = [], clouds = [], tint = [0, 0, 0, 0];
+  function ring() {}
+  function rgba(c, a) { return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a + ')'; }
+  function inJar() { g.beginPath(); g.ellipse(JAR.x * S, JAR.y * S, JAR.rx * S, JAR.ry * S, 0, 0, 7); g.clip(); }
+  // each rinse of a brush that carries paint leaves some of it in the water; it never clears by itself
+  var rinses = 0;
+  function dipWater() {
+    if (current < 0) return;
+    var p = held[tool], c = p && p !== white ? shade(p) : [235, 232, 225];
+    var share = rinses ? .38 : 1;
+    for (var j = 0; j < 3; j++) tint[j] += (c[j] * .9 + [80, 70, 56][j] * .1 - tint[j]) * share;
+    rinses++;
+    tint[3] = Math.min(.72, .2 + rinses * .07);
+    for (var k = 0; k < (calm ? 0 : 3); k++) clouds.push({ x: JAR.x - 24 + Math.random() * 48, y: JAR.y - 20 + Math.random() * 40, vx: -8 + Math.random() * 16, vy: -8 + Math.random() * 16, r: 20, c: c, life: 1400, t: -k * 160 });
+  }
+  var lastFrame = 0, busy = true;
+  function effects(now) {
+    var step_ = lastFrame ? Math.min(60, now - lastFrame) : 16; lastFrame = now;
+    if (!busy && !rings.length && !clouds.length) return;
+    var was = clouds.length;
+    g.clearRect(0, 0, fx.width, fx.height);
+    if (tint[3]) { g.save(); g.globalCompositeOperation = 'source-over'; inJar(); g.fillStyle = rgba(tint, tint[3]); g.fillRect(0, 0, fx.width, fx.height); g.restore(); }
+    clouds = clouds.filter(function (o) {
+      o.t += step_;
+      if (o.t < 0) return true;
+      var k = o.t / o.life; if (k >= 1) return false;
+      var x = (o.x + o.vx * k * 1.6) * S, y = (o.y + o.vy * k * 1.6) * S, r = o.r * (1 + k * 3) * S;
+      var gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, rgba(o.c, .75 * (1 - k))); gr.addColorStop(1, rgba(o.c, 0));
+      g.save(); inJar(); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.restore();
+      return true;
+    });
+    rings = rings.filter(function (o) {
+      o.t += step_;
+      if (o.t < 0) return true;
+      var k = o.t / o.life; if (k >= 1) return false;
+      var r = o.r * (.15 + .85 * Math.sqrt(k)) * S;
+      g.save(); if (o.clip) inJar();
+      g.lineWidth = 1.4; g.strokeStyle = 'rgba(255,255,255,' + o.a * (1 - k) + ')';
+      g.beginPath(); g.ellipse(o.x * S, o.y * S, r, r * o.s, 0, 0, 7); g.stroke();
+      g.strokeStyle = 'rgba(40,30,20,' + o.a * .5 * (1 - k) + ')';
+      g.beginPath(); g.ellipse(o.x * S, o.y * S + 1.4, r, r * o.s, 0, 0, 7); g.stroke();
+      g.restore();
+      return true;
+    });
+    busy = was > 0 && !clouds.length;
+  }
+
+  // ---- the brush in the hand ----
+  var HELD = { wet: { el: $('heldBig'), gone: $('goneBig'), x: 1746, y: 685, lie: 4.7, shade: $('shadeBig'), tag: $('tagBig') }, brush: { el: $('heldSmall'), gone: $('goneSmall'), x: 1800, y: 761, lie: 4.5, shade: $('shadeSmall'), tag: $('tagSmall') } };
+  // light in the photograph comes from the upper right, so shadows fall down and to the left, further the higher the thing is
+  function put(el, u, v, shift, rest) {
+    el.style.left = pc(u, L.w); el.style.top = pc(v, L.h);
+    var origin = getComputedStyle(el).transformOrigin.split(' '), k = $('scene').clientWidth / L.w;
+    el.style.transform = 'translate(' + (-parseFloat(origin[0]) - .55 * shift * k) + 'px,' + (-parseFloat(origin[1]) + .45 * shift * k) + 'px) ' + rest;
+  }
+  function restBrush() {
+    var h = HELD[tool], at_ = map(h.x - 10, h.y - 8), turn = 'rotate(' + (h.lie - 1.5) + 'deg) scale(1.02)';
+    h.el.classList.remove('moving'); h.shade.classList.remove('moving');
+    put(h.el, at_[0], at_[1], 0, turn);
+    put(h.shade, at_[0], at_[1], 34, turn);
+  }
+  // held at about fifty degrees, handle to the right hand; its shadow leaves the tip at a different angle
+  // and only touches it when the bristles touch the paper
+  function moveBrush(e) {
+    var q = pos(e, $('scene')), h = HELD[tool], u = q[0] * L.w, v = q[1] * L.h;
+    var up = e.buttons || e.type === 'pointerdown' ? 0 : 60;
+    h.el.classList.add('moving'); h.shade.classList.add('moving');
+    put(h.el, u, v, 0, 'rotate(-48deg) scale(.86,.62)');
+    put(h.shade, u, v, up, 'rotate(-5deg) scale(.9,.78)');
+  }
+  var marked = null;
+  function mark() {
+    var pick = $('pick'), tag = $('chosen'), on = current >= 0;
+    pick.hidden = !on; $('jarRing').hidden = on;
+    tag.querySelector('span').textContent = on ? PANS[current][0] : 'מים נקיים';
+    tag.querySelector('i').style.background = on ? 'rgb(' + PANS[current][3].join(',') + ')' : 'linear-gradient(135deg,#fff,#bcd8e4)';
+    if (on) { var x = PANS[current][1], y = PANS[current][2]; box(pick, x - 55, y - 50, x + 55, y + 50); centre(pick, x, y); }
+    if (on && marked !== current) { pick.classList.remove('new'); void pick.offsetWidth; pick.classList.add('new'); }
+    marked = current;
+    $('tagJar').setAttribute('aria-pressed', on ? 'false' : 'true');
+  }
+  // each brush keeps what it was last dipped in: without a rinse the new colour mixes with the old
+  var held = { wet: pigments[FIRST].slice(), brush: pigments[FIRST].slice() };
+  held.wet.from = held.brush.from = FIRST;
+  function takeUp(i) {
+    var old = held[tool], fresh_ = pigments[i], mix;
+    if (!old || old.from === i && !old.mixed) { mix = i === WHITE ? white : fresh_.slice(); }
+    else {
+      mix = fresh_.map(function (v, c) { return old[c] * .45 + v * .55; });
+      var off = Math.max(Math.abs(mix[0] - fresh_[0]), Math.abs(mix[1] - fresh_[1]), Math.abs(mix[2] - fresh_[2]));
+      mix.mixed = off > .12;
+      if (!mix.mixed) mix = i === WHITE ? white : fresh_.slice();
+    }
+    if (mix !== white) mix.from = i;
+    held[tool] = mix;
+  }
+  function paint() { return current < 0 ? null : held[tool] || null; }
+  function shade(p) { return p === white ? [255, 255, 255] : p.map(function (v) { return Math.round(255 * Math.exp(-v)); }); }
+  function load() {
+    mark();
+    var p = paint(), c = p ? shade(p) : [196, 214, 220];
+    ['heldBig', 'heldSmall'].forEach(function (id) { $(id).querySelector('b').style.background = 'rgba(' + c.join(',') + ',' + (current >= 0 ? Math.min(1, left[tool] * 1.6) : .35) + ')'; });
+  }
+  function choose() {
+    Object.keys(HELD).forEach(function (k) {
+      var h = HELD[k], on = k === tool;
+      h.el.classList.toggle('on', on); h.shade.classList.toggle('on', on); h.gone.classList.toggle('on', on); h.tag.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    restBrush();
+    $('pickBig').setAttribute('aria-pressed', tool === 'wet' ? 'true' : 'false');
+    $('pickSmall').setAttribute('aria-pressed', tool === 'brush' ? 'true' : 'false');
+  }
+
+  function wake() {}
+  // real recordings, played only on a tap
+  var quiet = false, clips = { page: new Audio('snd-page.mp3') }, lastDip = -1;
+  var dips = ['snd-dip1.mp3', 'snd-dip2.mp3', 'snd-dip3.mp3', 'snd-dip4.mp3'].map(function (u) { return new Audio(u); });
+  function play(name) {
+    if (quiet) return;
+    // one of the four dips Gal recorded, never the same one twice in a row
+    if (name === 'jar') { var n = Math.floor(Math.random() * (lastDip < 0 ? dips.length : dips.length - 1)); if (lastDip >= 0 && n >= lastDip) n++; lastDip = n; }
+    var c = name === 'jar' ? dips[lastDip] : clips[name]; c.currentTime = 0; var p = c.play(); if (p) p.catch(function () {}); }
+  var sound = { jar: function () { play('jar'); }, pan: function () {}, brush: function () {}, touch: function () {}, page: function () { play('page'); }, swish: function () {} };
+  $('mute').addEventListener('click', function () { quiet = !quiet; this.setAttribute('aria-pressed', String(!quiet)); this.textContent = quiet ? 'צליל כבוי' : 'צליל פועל'; });
+
+  function say(text) { $('say').textContent = text; }
+  function label() { if (current < 0) { say('המברשת נקייה. בחרו צבע, או ציירו במים כדי לדלל ולפזר.'); return; } if (held[tool] && held[tool].mixed) { say('המברשת לא נקייה והצבעים מתערבבים. לנקות בכוס המים.'); return; } say((current >= 0 ? PANS[current][0] : 'מים נקיים') + (tool === 'wet' ? ', מברשת עגולה' : ', מברשת ריינר')); }
+  function pos(e, el) { var r = el.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
+
+  var nextPan = -1;
+  $('tin').addEventListener('click', function (e) {
+    var q = pos(e, $('scene')), o = unmap(q[0], q[1]), x = o[0], y = o[1], best = -1, far = 1e9;
+    if (e.detail === 0) best = nextPan = (nextPan + 1) % PANS.length; // keyboard steps through the pans
+    else PANS.forEach(function (p, i) { var d = Math.hypot(p[1] - x, p[2] - y); if (d < far) { far = d; best = i; } });
+    if (e.detail !== 0 && far > 90) return;
+    current = lastColour = best; takeUp(best); busy = true; dip(); load(); wake(); sound.pan();
+    
+    label();
+  });
+  $('tagJar').addEventListener('click', function () { $('jar').click(); });
+  $('jar').addEventListener('click', function () { dipWater(); current = -1; held[tool] = null; busy = true; dip(); starve = 0; load(); wake(); sound.jar(); label(); });
+  function take(kind) { tool = kind; if (held[tool]) { current = held[tool] === white ? WHITE : held[tool].from; } else { current = -1; } load(); busy = true; $('wet').hidden = kind !== 'wet'; choose(); wake(); sound.brush(); label(); }
+  ['big', 'tagBig', 'pickBig'].forEach(function (id) { $(id).addEventListener('click', function () { take('wet'); }); });
+  ['small', 'tagSmall', 'pickSmall'].forEach(function (id) { $(id).addEventListener('click', function () { take('brush'); }); });
+  $('wet').addEventListener('click', function () { rewet(); wake(); });
+  $('fresh').addEventListener('click', function () { fresh(); wake(); sound.page(); });
+  $('scene').addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || down) moveBrush(e); });
+  $('scene').addEventListener('pointerleave', restBrush);
+
+  var down = false, last = null, sinceRing = 0, width = 2, heading = [0, 0], lastTime = 0;
+  function at(e) { var q = pos(e, cv); return [q[0] * W, q[1] * H]; }
+  function drop() {}
+  // how hard the hand presses, 0 to 1. A stylus or a phone that reports force is used directly;
+  // otherwise the size of the finger on the glass; otherwise the pace, slow meaning heavier.
+  var force = .4, contact = { low: 1e9, high: 0 }, hasForce = false;
+  function feel(e, speed) {
+    var p = e.pressure;
+    if (p > 0 && p < 1 && Math.abs(p - .5) > .005) hasForce = true;
+    if (e.pointerType === 'pen' || hasForce) return Math.max(.04, Math.min(1, p));
+    var byPace = Math.max(.06, Math.min(1, .85 - speed / 11));
+    var size = e.pointerType === 'touch' ? (e.width || 0) * (e.height || 0) : 0;
+    if (size > 4) {
+      contact.low = Math.min(contact.low, size); contact.high = Math.max(contact.high, size);
+      if (contact.high > contact.low * 1.35) {
+        var bySize = (size - contact.low) / (contact.high - contact.low);
+        return Math.max(.05, Math.min(1, bySize * .7 + byPace * .3));
+      }
+    }
+    return byPace;
+  }
+  function tipWidth(p) { return tool === 'brush' ? .75 + Math.pow(p, 1.7) * 10 : 2.6 + Math.pow(p, 1.4) * 15; }
+  var CAPACITY = { wet: 6500, brush: 5000 }, left = { wet: 1, brush: 1 }, starve = 0;
+  function dip() { left.wet = left.brush = 1; }
+  function spend(amount) {
+    if (current < 0) return 1;                       // clean water is not paint
+    var level = left[tool];
+    left[tool] = Math.max(0, level - amount / CAPACITY[tool]);
+    // an emptying brush skips over the hollows of the paper before it stops marking
+    starve = level < .3 ? (1 - level / .3) * .92 : 0;
+    if (level > 0 && left[tool] === 0) { say('המברשת התרוקנה. טבלו שוב בצבע.'); }
+    if (Math.floor(level * 8) !== Math.floor(left[tool] * 8)) load();
+    return level <= 0 ? 0 : Math.min(1, .2 + level * 1.5);
+  }
+  function brush(x, y, heavy) {
+    var pig = paint();
+    var strength = spend(tool === 'brush' ? width * .55 : width * .7);
+    if (!strength) return;
+    if (tool === 'brush') { dry(x, y, width, pig); return; }
+    // the big brush carries water: the harder it is pressed, the wider the mark and the more it releases
+    var wetness = .05 + force * force * (heavy ? 1.1 : .55);
+    stamp(x, y, width, (.07 + force * .2) * (heavy ? 1.7 : 1) * strength, pig, pig ? wetness * (.35 + .65 * strength) : wetness * 1.4);
+  }
+  cv.addEventListener('pointerdown', function (e) {
+    e.preventDefault(); cv.setPointerCapture(e.pointerId);
+    down = true; sinceRing = 0; touched.fill(0); last = at(e); hasForce = false; force = feel(e, 5); width = tipWidth(force * (tool === 'brush' ? .6 : 1)); heading = [0, 0]; lastTime = e.timeStamp; brush(last[0], last[1], true); moveBrush(e); wake(); sound.touch();
+    if (!calm) drop(e, 46, .5);
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var p = at(e), d = Math.hypot(p[0] - last[0], p[1] - last[1]), n = Math.floor(d / (tool === 'brush' ? .8 : 2.6));
+    if (!n) return;
+    var speed = d / Math.max(8, e.timeStamp - lastTime) * 16; lastTime = e.timeStamp;
+    force += (feel(e, speed) - force) * .35;
+    var aim = tipWidth(force);
+    heading = [(p[0] - last[0]) / d, (p[1] - last[1]) / d];
+    sound.swish(speed);
+    for (var s = 1; s <= n; s++) { width += (aim - width) * (tool === 'brush' ? .07 : .2); brush(last[0] + (p[0] - last[0]) * s / n, last[1] + (p[1] - last[1]) * s / n); }
+    sinceRing += d; last = p;
+    if (!calm && tool === 'wet' && sinceRing > 34) { drop(e, 28, .24); sinceRing = 0; }
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { cv.addEventListener(n, function (e) {
+    if (!down) return;
+    down = false;
+    if (tool === 'brush' && (heading[0] || heading[1])) {
+      var pig = paint();
+      for (var k = 1; k <= 10; k++) dry(last[0] + heading[0] * k, last[1] + heading[1] * k, Math.max(.7, width * (1 - k / 11)), pig);
+    }
+    if (e.pointerType !== 'mouse') restBrush(); else moveBrush(e);
+  }); });
+
+  fresh(); load(); choose();
+  window.addEventListener('resize', restBrush);
+  ['heldBig', 'heldSmall', 'shadeBig', 'shadeSmall'].forEach(function (id) { $(id).querySelector('img').addEventListener('load', restBrush); });
+  function frame(now) {
+    if (dirty && alive <= 0) { draw(); dirty = false; }
+    if (alive > 0 || (down && tool === 'wet')) {
+      if (down && last && tool === 'wet') { brush(last[0], last[1]); width = Math.min(tipWidth(1), width + .035); }
+      var start = performance.now(), n = 0;
+      do { step(); alive--; n++; } while (n < 3 && performance.now() - start < 9);
+      draw(); dirty = false;
+    }
+    effects(now);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  /*TEST*/
+})();
+</script>
+
+</body>
+</html>
