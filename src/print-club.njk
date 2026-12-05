@@ -1,0 +1,320 @@
+---
+layout: base.njk
+locale: he
+permalink: "/he/print-club/index.html"
+title: "Print Club | פרינט קלאב"
+description: "פרינט קלאב: דואר אמיתי שמגיע פעם בחודש, במעטפה שהכנתי בעצמי."
+noindex: true
+eleventyExcludeFromCollections: true
+---
+<link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap" rel="stylesheet">
+<style>
+  /* no English version yet */
+  .header-lang-toggle { display: none; }
+  .pc-wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .pc-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding-top: 48px; padding-bottom: 48px; }
+  .pc-hero h1 { font-weight: 300; font-size: clamp(40px, 6vw, 68px); line-height: 1.1; margin: 8px 0 16px; text-align: right; }
+  .pc-hero p { font-size: 20px; line-height: 1.8; margin: 0 0 24px; }
+  .pc-cta { display: inline-block; padding: 14px 40px; border: 0; border-radius: 4px; font: 600 18px var(--sans); text-align: center; cursor: pointer; }
+  .pc-block { border-top: 1px solid var(--line); padding-top: 48px; padding-bottom: 48px; }
+  .pc-block h2 { font-weight: 300; font-size: clamp(28px, 4vw, 40px); margin: 0 0 24px; text-align: center; }
+  .pc-narrow { max-width: 620px; margin: 0 auto; }
+  .pc-center { text-align: center; }
+
+  /* light, airy page */
+  .pc-page { background: #f8f5ef; color: #221c19; --bone: #221c19; --dim: #5d534c; --line: rgba(34, 28, 25, 0.14); --copper: #8a5a1c; }
+  .pc-page h2, .pc-page h1 { color: #221c19; }
+  .pc-page .hero-eyebrow { color: var(--copper); margin: 0; }
+  .pc-page .pc-cta { background: #221c19; color: #f8f5ef; }
+  .pc-hero p.pc-price { padding-bottom: 16px; border-bottom: 1px solid var(--line); font-size: 18px; }
+  .pc-hero .pc-cta { display: block; }
+
+  /* the envelope contents laid out on a table */
+  .pc-flat-wrap { margin: 0; order: -1; }
+  .pc-flat-wrap figcaption { font-size: 13px; color: var(--dim); text-align: center; margin-top: 8px; }
+  .pc-flat { position: relative; aspect-ratio: 1 / 1.3; container-type: inline-size; overflow: hidden; border-radius: 6px; background: radial-gradient(circle at 30% 20%, #5a2b55, #2c1430 75%); direction: rtl; }
+  .pc-flat > * { position: absolute; box-sizing: border-box; }
+  .pc-flat img { display: block; width: 100%; height: auto; }
+  .pc-flat .pc-sheet { top: 30%; left: 25%; width: 53%; transform: rotate(-1deg); box-shadow: 0 2cqw 5cqw rgba(0,0,0,0.45); }
+  .pc-flat .pc-lines { top: 38%; right: 4%; width: 31%; padding: 1cqw; background: #fff; transform: rotate(3deg); box-shadow: 0 2cqw 5cqw rgba(0,0,0,0.45); }
+  .pc-flat .pc-print { top: 47%; left: 6%; width: 26%; padding: 1.2cqw; background: #fff; transform: rotate(5deg); box-shadow: 0 1.5cqw 4cqw rgba(0,0,0,0.45); }
+  .pc-flat .pc-copy { bottom: 6%; z-index: 1; left: 4%; width: 31%; padding: 1.2cqw; background: #fff; transform: rotate(-6deg); box-shadow: 0 2cqw 5cqw rgba(0,0,0,0.45); }
+  .pc-flat .pc-sticker { bottom: 7%; left: 40%; width: 18%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 0.9cqw solid #fff; box-shadow: 0 1cqw 3cqw rgba(0,0,0,0.45); }
+  .pc-flat .pc-play { bottom: 6%; right: 4%; width: 33%; padding: 0; border: 0.8cqw solid #fff; background: #000; transform: rotate(3deg); box-shadow: 0 1.5cqw 4cqw rgba(0,0,0,0.45); cursor: pointer; line-height: 0; }
+  .pc-flat .pc-play::after { content: ""; position: absolute; inset: 0; margin: auto; width: 7cqw; height: 7cqw; border-radius: 50%; background: rgba(248, 245, 239, 0.92); box-shadow: 0 0 0 0.6cqw rgba(138, 90, 28, 0.9); }
+  .pc-flat .pc-play::before { content: ""; position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-30%, -50%); border-style: solid; border-width: 1.7cqw 0 1.7cqw 2.8cqw; border-color: transparent transparent transparent #8a5a1c; }
+  .pc-flat .pc-title { top: 7cqw; left: 0; right: 0; text-align: center; color: #f6e9d2; pointer-events: none; }
+  .pc-flat .pc-title small { display: block; font: 500 3.4cqw var(--sans); letter-spacing: 0.32em; direction: ltr; }
+  .pc-flat .pc-title strong { display: block; margin: 3cqw 0 2.5cqw; font: 600 13cqw/1 var(--sans); color: #f1d3a0; }
+  .pc-flat .pc-title span { display: block; font: 300 5cqw var(--sans); letter-spacing: 0.04em; }
+
+  .pc-flat .pc-note { color: #f6e9d2; font: 400 3.7cqw/1.2 "Gveret Levin", cursive; white-space: nowrap; pointer-events: none; z-index: 2; text-shadow: 0 0 6px #2c1430, 0 0 6px #2c1430; }
+  .pc-flat svg { width: 9cqw; height: 6.5cqw; fill: none; stroke: #f6e9d2; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; z-index: 2; }
+
+  /* short list of what arrives */
+  .pc-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; list-style: none; padding: 0; margin: 0; }
+  .pc-chips li { border: 1px solid var(--line); border-radius: 999px; padding: 10px 22px; font-size: 18px; background: #fff; }
+
+
+  /* three tiers */
+  .pc-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+  .pc-tier { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 32px 24px 24px; background: #fff; border: 1px solid var(--line); border-radius: 12px; text-align: center; }
+  .pc-tier h3 { margin: 0; font-weight: 600; font-size: 24px; color: #221c19; }
+  .pc-amount { margin: 0; font-size: 17px; color: var(--dim); }
+  .pc-amount strong { display: block; font-weight: 300; font-size: 52px; line-height: 1.2; color: #221c19; }
+  .pc-tier ul { list-style: none; margin: 0 0 8px; padding: 0; flex: 1; }
+  .pc-tier li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 18px; }
+  .pc-tier-mid { border: 2px solid #8a5a1c; box-shadow: 0 14px 36px rgba(34, 28, 25, 0.14); }
+  .pc-badge { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); margin: 0; padding: 4px 18px; border-radius: 999px; background: #8a5a1c; color: #fff; font-size: 15px; white-space: nowrap; }
+  .pc-page .pc-tier-vip { background: #2c1430; }
+  .pc-page .pc-tier-vip .pc-after, .pc-page .pc-tier-vip h3, .pc-page .pc-tier-vip li, .pc-page .pc-tier-vip .pc-amount, .pc-page .pc-tier-vip strong { color: #f6e9d2; border-color: rgba(246, 233, 210, 0.2); }
+  .pc-page .pc-tier-vip .pc-cta { background: #f1d3a0; color: #2c1430; }
+  .pc-after { margin: 0; font-size: 16px; color: var(--dim); }
+  .pc-pick { border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px; margin: 0; }
+  .pc-page .pc-pick label { display: flex; flex-direction: row; align-items: center; gap: 12px; min-height: 44px; }
+  .pc-page .pc-pick input[type="radio"] { width: 20px; height: 20px; accent-color: #8a5a1c; }
+  .pc-hero p.pc-price strong { font-size: 26px; }
+
+  /* purchase column, same order as the product pages: name, price, choice, button */
+  .pc-hero { align-items: start; }
+  .pc-options { border: 0; margin: 0 0 16px; padding: 0; min-width: 0; }
+  .pc-options legend { font-weight: 600; font-size: 22px; margin-bottom: 10px; padding: 0; }
+  .pc-page .pc-options label { display: flex; flex-direction: row; align-items: center; gap: 12px; min-height: 56px; margin: 0 0 8px; padding: 8px 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; font-size: 18px; }
+  .pc-page .pc-options input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: #8a5a1c; }
+  .pc-options span { flex: 1; font-weight: 600; }
+  .pc-options b { font-weight: 500; color: #8a5a1c; font-size: 16px; }
+  .pc-page .pc-options label:has(input:checked) { border: 2px solid #8a5a1c; padding: 7px 13px; }
+  .pc-hero .pc-cta { width: 100%; box-sizing: border-box; }
+  .pc-ask { display: block; margin-top: 10px; padding: 13px 16px; border: 1px solid #8a5a1c; border-radius: 4px; text-align: center; color: #221c19; font-weight: 600; text-decoration: none; }
+  .pc-hero p.pc-fine { margin: 12px 0 0; font-size: 15px; color: var(--dim); text-align: center; }
+
+  /* certificate */
+  .pc-cert { max-width: 640px; margin: 0 auto; text-align: center; }
+  .pc-cert-frame { margin: 0 0 24px; padding: clamp(10px, 3vw, 24px); background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 36px rgba(34, 28, 25, 0.12); }
+  .pc-cert img { display: block; width: 100%; height: auto; }
+  .pc-cert p { font-size: 20px; margin: 0 0 6px; }
+
+  /* more prints */
+  .pc-more { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; list-style: none; padding: 0; margin: 0; }
+  .pc-more a { display: block; color: inherit; text-align: center; text-decoration: none; }
+  .pc-more img { width: 100%; aspect-ratio: 1 / 1.2; object-fit: cover; border-radius: 4px; box-shadow: 0 8px 22px rgba(34, 28, 25, 0.14); transition: transform 0.2s; }
+  .pc-more a:hover img { transform: translateY(-3px); }
+  .pc-more strong { display: block; margin-top: 10px; font-weight: 500; font-size: 17px; }
+  .pc-more span { color: var(--dim); font-size: 15px; }
+
+  /* join form */
+  .pc-page .pc-form input:not([type="checkbox"]) { height: 48px; box-sizing: border-box; background: #fff; color: #221c19; border: 1px solid rgba(34, 28, 25, 0.25); }
+  .pc-form label.lead-form-checkbox { display: flex; flex-direction: row; gap: 12px; align-items: flex-start; }
+  .pc-form label.lead-form-checkbox input { width: 20px; height: 20px; flex: none; margin-top: 3px; accent-color: #8a5a1c; }
+  .pc-page .pc-form button.lead-submit { grid-column: 1 / -1; justify-self: stretch; padding: 14px 40px; border: 0; border-radius: 4px; background: #221c19; color: #f8f5ef; font: 600 18px var(--sans); cursor: pointer; }
+
+  .pc-block details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  .pc-block summary { cursor: pointer; font-weight: 600; }
+
+  /* video window */
+  .pc-dialog { padding: 0; border: 0; border-radius: 6px; width: min(92vw, 880px); background: #000; }
+  .pc-dialog::backdrop { background: rgba(20, 12, 22, 0.8); }
+  .pc-dialog video { display: block; width: 100%; max-height: 80vh; }
+  .pc-dialog button { position: absolute; top: 10px; left: 10px; z-index: 1; padding: 8px 16px; border: 0; border-radius: 4px; background: rgba(248, 245, 239, 0.95); color: #221c19; font: 600 15px var(--sans); cursor: pointer; }
+
+  @media (max-width: 800px) {
+    .pc-hero, .pc-tiers { grid-template-columns: 1fr; gap: 28px; }
+    .pc-hero { padding-top: 24px; }
+    .pc-hero .hero-eyebrow, .pc-hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .pc-more { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+
+<div class="pc-page" dir="rtl">
+<section class="pc-wrap pc-hero">
+  <div class="pc-buy">
+    <p class="hero-eyebrow">GAL DISEGNI ART</p>
+    <h1>פרינט קלאב</h1>
+    <p class="pc-price"><strong>55‏₪</strong> בחודש</p>
+    <p>פרינט קלאב הוא דואר אמיתי שמגיע פעם בחודש, במעטפה שהכנתי בעצמי, סגורה עם חותמת שעווה.</p>
+    <fieldset class="pc-options"><legend>בחרו מסלול</legend>
+      <label><input type="radio" name="heroTier" value="basic" checked><span>בסיסית</span><b>55‏₪ בחודש</b></label>
+      <label><input type="radio" name="heroTier" value="premium"><span>פרימיום</span><b>188‏₪ בחודש</b></label>
+      <label><input type="radio" name="heroTier" value="vip"><span>VIP</span><b>555‏₪ ל־3 חודשים</b></label>
+    </fieldset>
+    <a class="pc-cta" id="pc-hero-go" href="#pc-join" data-tier="basic">זה המסלול שלי</a>
+    <a class="pc-ask" href="https://wa.me/972552902934?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%9C%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%A4%D7%A8%D7%99%D7%A0%D7%98%20%D7%A7%D7%9C%D7%90%D7%91." target="_blank" rel="noopener noreferrer">שאלות לפני הצטרפות ב־WhatsApp</a>
+    <p class="pc-fine">שולחים לכתובות בישראל. אפשר לבטל בכל שלב.</p>
+  </div>
+  <figure class="pc-flat-wrap">
+    <div class="pc-flat">
+      <div class="pc-title"><small>GAL DISEGNI ART</small><strong>פרינט קלאב</strong><span>מנוי חודשי</span></div>
+      <img class="pc-sheet" src="/images/print-club/letter-blurred.webp" alt="מכתב אישי מהסטודיו, עם שם המקבלת מטושטש">
+      <div class="pc-copy"><img src="/images/artworks/Dragon_Bloom+WEB.webp" alt="העתק של הציור המקורי Dragon Bloom"></div>
+      <div class="pc-lines"><img src="/images/print-club/coloring-sheet.webp" alt="דף צביעה: הציור בקווים בלבד"></div>
+      <div class="pc-print"><img src="/images/artworks/orin+WEB.webp" alt="גלויה עם ציור מקורי נוסף"></div>
+      <img class="pc-sticker" src="/images/artworks/Dragon_Bloom+WEB.webp" alt="מדבקה קטנה עגולה של הציור">
+      <button type="button" class="pc-play" id="pc-open-video" aria-label="הפעלת סרטון מהסטודיו"><img src="/images/print-club/teaser-poster.webp" alt=""></button>
+      <span class="pc-note" style="top:27%; left:3%">מכתב אישי</span>
+      <svg viewBox="0 0 60 44" style="top:30%; left:13%" aria-hidden="true"><path d="M8 4 C8 28 24 36 46 32 M37 25 L47 32 L38 40"/></svg>
+      <span class="pc-note" style="top:26.5%; right:3%">דף צביעה להורדה</span>
+      <svg viewBox="0 0 60 44" style="top:31%; right:3%" aria-hidden="true"><path d="M48 4 C52 22 40 34 22 38 M30 30 L21 38 L31 43"/></svg>
+      <span class="pc-note" style="top:43%; left:3%">גלויה</span>
+      <span class="pc-note" style="bottom:1.5%; left:12%">העתק</span>
+      <span class="pc-note" style="bottom:1.5%; left:43%">מדבקה</span>
+      <span class="pc-note" style="bottom:1.5%; right:7%">הצצה מהסטודיו</span>
+    </div>
+    <figcaption>הדמיה להמחשה.</figcaption>
+  </figure>
+</section>
+
+<section class="pc-wrap pc-block">
+  <h2>מה במעטפה</h2>
+  <ul class="pc-chips">
+    <li>מכתב תודה אישי עם הסיפור על הציור</li>
+    <li>שני העתקים בחתימת יד האמן (של הציור המקורי ושל ציור מקורי נוסף)</li>
+    <li>מדבקה קטנה עגולה של הציור</li>
+    <li>קישור להורדת הציור כדף צביעה</li>
+  </ul>
+</section>
+
+<section class="pc-wrap pc-block" id="pc-tiers">
+  <h2>שלוש חבילות</h2>
+  <div class="pc-tiers">
+    <article class="pc-tier">
+      <h3>החבילה הבסיסית</h3>
+      <p class="pc-amount"><strong>55‏₪</strong> בחודש</p>
+      <p class="pc-after">אהבתם? תקבלו ממני קישור להמשך חודשי, ואפשר לבטל בכל שלב.</p>
+      <ul><li>מכתב תודה אישי עם הסיפור על הציור</li><li>שני העתקים בחתימת יד האמן (של הציור המקורי ושל ציור מקורי נוסף)</li><li>מדבקה קטנה עגולה של הציור</li><li>קישור להורדה כדף צביעה</li></ul>
+      <a class="pc-cta" href="#pc-join" data-tier="basic">זה המסלול שלי</a>
+    </article>
+    <article class="pc-tier pc-tier-mid">
+      <p class="pc-badge">5 מקומות בלבד</p>
+      <h3>פרימיום</h3>
+      <p class="pc-amount"><strong>188‏₪</strong> בחודש</p>
+      <ul><li>כל מה שבחבילה הבסיסית, ובנוסף מקבלים:</li><li>פורטרט מצויר ביד</li></ul>
+      <p class="pc-after">אפשר לבטל בכל שלב, והביטול עוצר את החיובים הבאים. פורטרט שכבר התחלתי לצייר לא מוחזר.</p>
+      <a class="pc-cta" href="#pc-join" data-tier="premium">זה המסלול שלי</a>
+    </article>
+    <article class="pc-tier pc-tier-vip">
+      <h3>VIP</h3>
+      <p class="pc-amount"><strong>555‏₪</strong> תשלום אחד ל־3 חודשים</p>
+      <ul><li>כל מה שבמסלולים האחרים, ובנוסף מקבלים:</li><li>בגדים ואביזרים מהקולקציה, בחודש השלישי</li><li>תעודת אותנטיות ממוספרת</li></ul>
+      <p class="pc-after">בלי חידוש אוטומטי. בביטול באמצע מוחזר החלק על מעטפות שעוד לא נשלחו, בניכוי דמי ביטול לפי החוק.</p>
+      <a class="pc-cta" href="#pc-join" data-tier="vip">זה המסלול שלי</a>
+    </article>
+  </div>
+</section>
+
+<section class="pc-wrap pc-block">
+  <div class="pc-cert">
+    <h2>תעודת אותנטיות</h2>
+    <figure class="pc-cert-frame"><img src="/images/print-club/certificate.webp" alt="תעודת אותנטיות של גל דיסני, מהדורה מוגבלת, עם מקום לחתימת האמן" loading="lazy"></figure>
+    <p>אמנות מקורית, בחתימת יד.</p>
+    <p>בחבילת VIP, ממוספרת.</p>
+  </div>
+</section>
+
+<section class="pc-wrap pc-block" id="pc-join">
+  <div class="pc-narrow">
+    <h2>רשימת המייסדים</h2>
+    <form class="lead-form pc-form" id="pc-form">
+      <label>שם פרטי<input type="text" name="firstName" autocomplete="given-name" required></label>
+      <label>דוא״ל<input type="email" name="email" autocomplete="email" required></label>
+            <fieldset class="pc-pick lead-form-full"><legend>איזה מסלול מדבר אליך?</legend>
+        <label><input type="radio" name="tier" value="basic"> בסיסית, 55‏₪</label>
+        <label><input type="radio" name="tier" value="premium"> פרימיום, 188‏₪</label>
+        <label><input type="radio" name="tier" value="vip"> VIP,‏ 555‏₪</label>
+      </fieldset>
+      <label class="lead-form-checkbox lead-form-full"><input type="checkbox" name="consent" required> <span>אני רוצה לקבל בדוא״ל עדכונים והצעות מ־Gal Disegni. אפשר להסיר את ההרשמה בכל עת. <a href="/he/privacy/">מדיניות הפרטיות</a></span></label>
+      <button type="submit" class="lead-submit">שמרו לי מקום</button>
+      <p class="lead-form-success lead-form-full" id="pc-done" role="status" hidden>הפרטים נשמרו. אעדכן אתכם בדוא״ל.</p>
+      <p class="lead-form-error lead-form-full" id="pc-fail" role="alert" hidden>השליחה לא הצליחה. נסו שוב בעוד רגע.</p>
+    </form>
+  </div>
+</section>
+
+<section class="pc-wrap pc-block">
+  <h2>הדפסים נוספים</h2>
+  <ul class="pc-more">
+    <li><a href="/he/products/orin/"><img src="/images/artworks/orin+WEB.webp" alt="Orin" loading="lazy"><strong>Orin</strong><span>מ־89‏₪</span></a></li>
+    <li><a href="/he/products/mystical-yoni/"><img src="/images/artworks/mystical-yoni+WEB.webp" alt="Mystical Yoni" loading="lazy"><strong>Mystical Yoni</strong><span>מ־89‏₪</span></a></li>
+    <li><a href="/he/products/soul-dna/"><img src="/images/artworks/soul-dna+WEB.webp" alt="Soul DNA" loading="lazy"><strong>Soul DNA</strong><span>מ־89‏₪</span></a></li>
+    <li><a href="/he/products/pure-masculine-and-feminine/"><img src="/images/artworks/pure-masculine-and-feminine+WEB.webp" alt="Pure Masculine and Feminine" loading="lazy"><strong>Pure Masculine &amp; Feminine</strong><span>מ־89‏₪</span></a></li>
+  </ul>
+</section>
+
+<section class="pc-wrap pc-block">
+  <div class="pc-narrow">
+    <h2>שאלות</h2>
+    <details><summary>כמה זה עולה?</summary><p>החבילה הבסיסית: 55‏₪ בחודש. פרימיום 188‏₪ בחודש, VIP‏ 555‏₪, תשלום אחד ל־3 חודשים.</p></details>
+    <details><summary>אפשר לבטל?</summary><p>אפשר לבטל בכל שלב. בפרימיום הביטול עוצר את החיובים הבאים, ופורטרט שכבר התחלתי לצייר לא מוחזר. ב־VIP מוחזר החלק על מעטפות שעוד לא נשלחו, בניכוי דמי ביטול לפי החוק.</p></details>
+    <details><summary>לאן שולחים?</summary><p>שולחים לכתובות בישראל.</p></details>
+  </div>
+</section>
+</div>
+
+<dialog class="pc-dialog" id="pc-video-dialog" aria-label="סרטון מהסטודיו">
+  <button type="button" id="pc-close-video">סגירה</button>
+  <video id="pc-video" controls playsinline preload="none" poster="/images/print-club/teaser-poster.webp">
+    <source src="/images/print-club/dragon-bloom-teaser.mp4" type="video/mp4">
+  </video>
+</dialog>
+
+<script>
+  // Saves to the site's existing lead store. Sends only from the live site,
+  // so previews and drafts never create records.
+  document.getElementById("pc-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var form = e.target;
+    var done = document.getElementById("pc-done");
+    var fail = document.getElementById("pc-fail");
+    var button = form.querySelector(".lead-submit");
+    done.hidden = true;
+    fail.hidden = true;
+    if (!/(^|\.)disegni\.studio$/.test(location.hostname)) {
+      done.textContent = "זו טיוטה: שום פרט לא נשלח ולא נשמר.";
+      done.hidden = false;
+      return;
+    }
+    var data = new FormData(form);
+    var tier = data.get("tier") || "";
+    button.disabled = true;
+    fetch("https://disegni-cms-oauth.galdisegniart.workers.dev/leads/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        formType: "print-club",
+        name: data.get("firstName"),
+        email: data.get("email"),
+        context: "tier: " + (tier || "none") + "; email consent: yes",
+        marketingConsent: true,
+        interests: ["print-club"],
+        locale: "he",
+        pageUrl: location.href
+      })
+    }).then(function (res) {
+      if (!res.ok) { throw new Error(res.status); }
+      done.hidden = false;
+    }).catch(function () {
+      button.disabled = false;
+      fail.hidden = false;
+    });
+  });
+  document.querySelectorAll("[data-tier]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var r = document.querySelector('input[name="tier"][value="' + a.dataset.tier + '"]');
+      if (r) { r.checked = true; }
+    });
+  });
+  document.querySelectorAll('input[name="heroTier"]').forEach(function (r) {
+    r.addEventListener("change", function () { document.getElementById("pc-hero-go").dataset.tier = r.value; });
+  });
+  (function () {
+    var dlg = document.getElementById("pc-video-dialog");
+    var vid = document.getElementById("pc-video");
+    document.getElementById("pc-open-video").addEventListener("click", function () {
+      if (dlg.showModal) { dlg.showModal(); }
+      vid.play().catch(function () {});
+    });
+    function stop() { vid.pause(); }
+    document.getElementById("pc-close-video").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("close", stop);
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) { dlg.close(); } });
+  })();
+</script>

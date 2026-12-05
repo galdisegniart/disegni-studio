@@ -5,7 +5,7 @@
     "heroEyebrow": "מדיניות פרטיות",
     "heroHeading": "מדיניות פרטיות",
     "heroLead": "מסמך זה מסביר אילו פרטים נאספים באתר, לשם מה, למי הם מועברים ולכמה זמן הם נשמרים - בשפה פשוטה וברורה.",
-    "updatedLabel": "עודכן לאחרונה: אוגוסט 2026",
+    "updatedLabel": "עודכן לאחרונה: דצמבר 2026",
     "identityHeading": "בעל המידע ואיש הקשר לפניות פרטיות",
     "waMessage": "שלום גל, יש לי פנייה בנושא מדיניות הפרטיות באתר.",
     "sections": [
@@ -26,7 +26,8 @@
           "<strong>מספר טלפון</strong> - ליצירת קשר ולתיאום מסירה מול חברת השילוח",
           "<strong>כתובת למשלוח</strong> - לאספקת ההזמנה",
           "<strong>כתובת דוא\"ל</strong> (לא חובה) - לשליחת אישור הזמנה וקבלה",
-          "<strong>פרטי ההזמנה</strong> - היצירות, המידות, הכמות והסכום ששולם"
+          "<strong>פרטי ההזמנה</strong> - היצירות, המידות, הכמות והסכום ששולם",
+          "<strong>כתובת דוא\"ל והסכמה לקבלת עדכונים</strong> - רק למי שנרשם לרשימת התפוצה (למשל מועדון Print Club), עם תאריך ההסכמה"
         ]
       },
       {
@@ -63,7 +64,7 @@
         "heading": "למה משמש המידע",
         "paragraphs": [
           "הפרטים משמשים אך ורק לצורך יצירת קשר איתך, אספקת ההזמנה, הפקת מסמך חשבונאי, מתן שירות לקוחות וטיפול בביטולים ובהחזרות.",
-          "המידע אינו נמכר, אינו מושכר ואינו מועבר לצד שלישי לצרכי שיווק. איננו מנהלים רשימת תפוצה ואיננו שולחים דיוור פרסומי.",
+          "המידע אינו נמכר, אינו מושכר ואינו מועבר לצד שלישי לצרכי שיווק. אם נרשמת בטופס לקבלת עדכונים (למשל מועדון Print Club), נשתמש בכתובת הדוא\"ל שלך לשליחת מכתבים, הדפסים ועדכונים מ־Gal Disegni. ההרשמה היא בהסכמתך בלבד, בתיבה שמסמנים בעצמך. אפשר להסיר את ההרשמה בכל עת, בקישור בתחתית כל מכתב או בפנייה אלינו.",
           "אם תפנה אלינו ביוזמתך בטופס יצירת קשר או ב-WhatsApp, נשתמש בפרטים שמסרת כדי להשיב לפנייה בלבד."
         ]
       },
@@ -72,13 +73,14 @@
         "paragraphs": [
           "פרטי הזמנה ומסמכים חשבונאיים נשמרים כל עוד הדין מחייב אותנו לשמור אותם לצורכי מס ודיווח, ולא פחות מהתקופה הקבועה בחוק.",
           "פניות שלא הבשילו לכדי הזמנה נשמרות עד שנה ממועד הפנייה, ולאחר מכן נמחקות.",
+          "אם נרשמת לקבלת עדכונים, הפרטים שלך נשמרים כל עוד ההרשמה פעילה. אפשר לבטל את ההרשמה בכל עת, ואז לא יישלחו אליך עוד עדכונים.",
           "הפרטים שנשמרו בדפדפן שלך נשארים שם עד שתמחק אותם בעצמך, ואינם מועברים אלינו באופן אוטומטי."
         ]
       },
       {
         "heading": "עוגיות ואיסוף מידע אוטומטי",
         "paragraphs": [
-          "האתר אינו משתמש בעוגיות מעקב, אינו מפעיל פיקסלים פרסומיים ואינו משתמש בכלי ניתוח נתונים כגון Google Analytics או Meta Pixel. איננו בונים עליך פרופיל ואיננו עוקבים אחריך בין אתרים.",
+          "האתר משתמש ב-Google Analytics למדידת ביקורים ושיפור האתר. השירות עשוי לשמור עוגיות ולהעביר ל-Google נתונים טכניים כגון כתובת IP ודפים שנצפו, בלי שם או פרטי קשר שלך. איננו משתמשים בפיקסלים פרסומיים ואיננו מוכרים מידע לצדדים שלישיים.",
           "השימוש היחיד באחסון מקומי (localStorage) בדפדפן שלך הוא לשמירת עגלת הקניות, בחירת המטבע והפרטים שהזנת בטופס - כדי שלא תצטרך להקליד אותם מחדש. המידע הזה נשמר במכשיר שלך בלבד.",
           "האתר טוען גופנים משירות Google Fonts. לצורך טעינת הגופן, הדפדפן שלך פונה לשרתי Google ומעביר אליהם את כתובת ה-IP שלך ופרטים טכניים על הדפדפן. זו העברה טכנית בלבד ואינה משמשת אותנו לזיהוי או למעקב.",
           "חברת האחסון שומרת יומני שרת טכניים הכוללים כתובות IP, לצורכי אבטחה ותפעול תקין של האתר."
@@ -122,7 +124,7 @@
     "heroEyebrow": "Privacy Policy",
     "heroHeading": "Privacy Policy",
     "heroLead": "This document explains what information is collected on the site, for what purpose, who it's shared with, and how long it's kept - in plain language.",
-    "updatedLabel": "Last updated: August 2026",
+    "updatedLabel": "Last updated: December 2026",
     "identityHeading": "Data Controller and Contact for Privacy Inquiries",
     "waMessage": "Hi Gal, I have an inquiry about the site's privacy policy.",
     "sections": [
@@ -143,7 +145,8 @@
           "<strong>Phone number</strong> - to get in touch and coordinate delivery with the shipping company",
           "<strong>Shipping address</strong> - to deliver the order",
           "<strong>Email address</strong> (optional) - to send order confirmation and a receipt",
-          "<strong>Order details</strong> - the artworks, dimensions, quantity, and amount paid"
+          "<strong>Order details</strong> - the artworks, dimensions, quantity, and amount paid",
+          "<strong>Email address and consent to receive updates</strong> - only for those who sign up to the mailing list (for example the Print Club), together with the date of consent"
         ]
       },
       {
@@ -180,7 +183,7 @@
         "heading": "What the Information Is Used For",
         "paragraphs": [
           "The details are used solely to contact you, deliver the order, issue an accounting document, provide customer service, and handle cancellations and returns.",
-          "The information is not sold, rented, or transferred to a third party for marketing purposes. We do not maintain a mailing list and do not send promotional mailings.",
+          "The information is not sold, rented, or transferred to a third party for marketing purposes. If you sign up in a form to receive updates (for example the Print Club), we will use your email address to send letters, prints and updates from Gal Disegni. Signing up is with your consent only, in a box you tick yourself. You can unsubscribe at any time, using the link at the bottom of every letter or by contacting us.",
           "If you contact us on your own initiative through the contact form or WhatsApp, we will use the details you provided solely to respond to your inquiry."
         ]
       },
@@ -189,13 +192,14 @@
         "paragraphs": [
           "Order details and accounting documents are kept for as long as the law requires us to retain them for tax and reporting purposes, and no less than the period set by law.",
           "Inquiries that did not turn into an order are kept for up to a year from the date of the inquiry, and are then deleted.",
+          "If you sign up for updates, your details are kept for as long as the sign-up is active. You can cancel it at any time, and then no more updates will be sent to you.",
           "Details saved in your browser remain there until you delete them yourself, and are not automatically transferred to us."
         ]
       },
       {
         "heading": "Cookies and Automatic Data Collection",
         "paragraphs": [
-          "The site does not use tracking cookies, does not run advertising pixels, and does not use analytics tools such as Google Analytics or the Meta Pixel. We do not build a profile of you and do not track you across sites.",
+          "The site uses Google Analytics to measure visits and improve the site. The service may store cookies and pass technical data to Google, such as IP address and pages viewed, without your name or contact details. We do not use advertising pixels and do not sell information to third parties.",
           "The only use of local storage (localStorage) in your browser is to save your shopping cart, currency selection, and the details you entered into a form - so you don't have to type them again. This information is stored on your device only.",
           "The site loads fonts from the Google Fonts service. To load the font, your browser contacts Google's servers and transmits your IP address and technical browser details to them. This is a technical transfer only and is not used by us for identification or tracking.",
           "The hosting company keeps technical server logs, including IP addresses, for security and proper operation of the site."
