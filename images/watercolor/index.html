@@ -189,7 +189,7 @@ body { background: var(--bg); color: var(--ink); font-family: Assistant, system-
     ['לבן', 180, 818, [255, 255, 255]], ['צהוב', 314, 818, [244, 190, 18]], ['כתום', 446, 818, [236, 138, 14]]
   ];
   var WHITE = 12, FIRST = 7;
-  var pigments = PANS.map(function (p) { return p[3].map(function (v) { return -Math.log(v / 255); }); });
+  var pigments = PANS.map(function (p) { return p[3].map(function (v) { return -Math.log(Math.max(v, 3) / 255); }); });
   var white = pigments[WHITE], current = FIRST, lastColour = FIRST, tool = 'wet', alive = 0, dirty = false;
 
   function lighten(i, amount) {
