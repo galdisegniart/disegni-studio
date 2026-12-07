@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1713" />
+  <title>דרקון הפריחה | חיית המחמד הקסומה שלך</title>
+  <meta name="description" content="גדלו את דרקון הפריחה האישי שלכם - ליטופים, שריפת דאגות באש מיסטית, נשימה רגועה, מיני-משחקים ושליחת ניצוצות לחברים." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="world-firefly-forest">
+  <div class="app-shell">
+    <!-- שכבת חלקיקים ואווירה -->
+    <div class="ambient-layer" id="ambientLayer">
+      <div class="campfire-glow" id="campfireGlow"></div>
+    </div>
+
+    <!-- סרגל עליון -->
+    <header class="hud-top">
+      <div class="hud-row">
+        <div class="pet-identity">
+          <input type="text" id="petNameInput" class="pet-name-input" maxlength="14" value="לוּמי" aria-label="שם הדרקון" title="לחצו לשנות את שם הדרקון" />
+          <span class="stage-pill" id="stagePill">ניצוץ צעיר</span>
+        </div>
+
+        <div class="hud-tools">
+          <div class="sparks-badge" title="ניצוצות זהב">
+            <span id="sparksCount">25</span>
+            <span>ניצוצות</span>
+          </div>
+          <button type="button" class="icon-pill" id="soundToggleBtn" onclick="app.toggleSound()">קול: פעיל</button>
+          <button type="button" class="icon-pill" onclick="app.openModal('shareModal')">שלח לחבר</button>
+        </div>
+      </div>
+
+      <!-- 3 מדדים רכים ללא ענישה -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-head"><span>אנרגיה</span><span id="energyVal">82%</span></div>
+          <div class="stat-track"><div class="stat-fill energy" id="energyBar" style="width: 82%"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-head"><span>שמחה</span><span id="joyVal">85%</span></div>
+          <div class="stat-track"><div class="stat-fill joy" id="joyBar" style="width: 85%"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-head"><span>להבה פנימית</span><span id="flameVal">80%</span></div>
+          <div class="stat-track"><div class="stat-fill flame" id="flameBar" style="width: 80%"></div></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- הבמה האינטראקטיבית של הדרקון -->
+    <main class="stage-wrap" id="stageWrap">
+      <div class="stage-hint" id="stageHint">לחצו על הדרקון לליטוף, או על הבמה כדי להזמין אותו אליכם</div>
+
+      <!-- HUD למיני-משחק תפיסת ניצוצות -->
+      <div class="game-hud" id="gameHud">
+        <span>זמן: <strong id="gameTimer">30</strong></span>
+        <span>ניקוד: <strong id="gameScore">0</strong></span>
+        <button type="button" class="icon-pill" style="padding: 3px 10px; font-size: 11px;" onclick="app.stopSparkGame()">סיום</button>
+      </div>
+
+      <!-- כרטיס דאגה מרחף לפני שריפה -->
+      <div class="worry-ember-card" id="worryEmberCard"></div>
+
+      <!-- שכבת נשימת הדרקון -->
+      <div class="breath-overlay" id="breathOverlay">
+        <div class="breath-orb" id="breathOrb">שאיפה</div>
+        <button type="button" class="breath-stop-btn" onclick="app.stopBreathExercise()">סיום תרגיל הנשימה</button>
+      </div>
+
+      <div class="stage-ground"></div>
+
+      <!-- דמות הדרקון -->
+      <div class="dragon-actor" id="dragonActor">
+        <div class="dragon-bubble" id="dragonBubble"></div>
+        <div class="dragon-sprite-wrap" id="dragonHitbox" title="לחצו לליטוף">
+          <video id="dragonVA" class="dragon-video active" autoplay loop muted playsinline preload="auto"></video>
+          <video id="dragonVB" class="dragon-video" autoplay loop muted playsinline preload="auto"></video>
+        </div>
+        <div class="dragon-shadow"></div>
+      </div>
+    </main>
+
+    <!-- סרגל פעולות תחתון -->
+    <nav class="dock">
+      <div class="dock-inner">
+        <button type="button" class="dock-btn" onclick="app.petDragon()">
+          <span>ליטוף</span>
+          <span class="dock-sub">חיזוק ואפרימציה</span>
+        </button>
+        <button type="button" class="dock-btn" onclick="app.feedDragon()">
+          <span>פרי אור</span>
+          <span class="dock-sub">האכלה וריצה</span>
+        </button>
+        <button type="button" class="dock-btn accent-btn" onclick="app.openModal('worryModal')">
+          <span>שריפת דאגה</span>
+          <span class="dock-sub">אש מיסטית</span>
+        </button>
+        <button type="button" class="dock-btn" onclick="app.openModal('gamesModal')">
+          <span>משחקים</span>
+          <span class="dock-sub">ניצוצות ורוגע</span>
+        </button>
+        <button type="button" class="dock-btn" id="sleepBtn" onclick="app.toggleSleep()">
+          <span id="sleepBtnLabel">מנוחה</span>
+          <span class="dock-sub" id="sleepBtnSub">שינה רגועה</span>
+        </button>
+        <button type="button" class="dock-btn" onclick="app.openModal('shopModal')">
+          <span>עולמות</span>
+          <span class="dock-sub">רקעים ואווירה</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- מודאל: שריפת דאגה -->
+  <div class="modal-backdrop" id="worryModal" onclick="if(event.target===this) app.closeModals()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title">שריפת דאגה באש מיסטית</h2>
+        <button type="button" class="modal-close" onclick="app.closeModals()">×</button>
+      </div>
+      <p class="modal-desc">כתבו מחשבה מציקה או דאגה קטנה (או בחרו אחת מוכנה). הדרקון ינשוף עליה אש מיסטית ויהפוך אותה לניצוצות זהב.</p>
+      <input type="text" id="worryInput" class="text-input" maxlength="80" placeholder="מה יושב לך על הלב עכשיו?" />
+      <div class="chips-wrap" id="quickWorriesWrap"></div>
+      <button type="button" class="primary-btn" onclick="app.triggerBurnWorry()">שרוף והפוך לאור</button>
+    </div>
+  </div>
+
+  <!-- מודאל: מיני-משחקים -->
+  <div class="modal-backdrop" id="gamesModal" onclick="if(event.target===this) app.closeModals()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title">פעילויות ומשחקים</h2>
+        <button type="button" class="modal-close" onclick="app.closeModals()">×</button>
+      </div>
+
+      <div class="mini-game-card">
+        <strong>תפוס את הניצוצות (30 שניות)</strong>
+        <p class="modal-desc">לחצו ימינה ושמאלה על הבמה כדי להריץ את הדרקון ולתפוס כמה שיותר ניצוצות נופלים. שיא אישי: <span id="bestScoreLabel">0</span></p>
+        <button type="button" class="primary-btn" onclick="app.startSparkGame()">התחל משחק</button>
+      </div>
+
+      <div class="mini-game-card">
+        <strong>נשימת הדרקון (רוגע ב-30 שניות)</strong>
+        <p class="modal-desc">שאיפה של 4 שניות, החזקה של 4, ונשיפה איטית של 6 שניות ביחד עם הדרקון. מטעין אנרגיה ומעניק +15 ניצוצות.</p>
+        <button type="button" class="secondary-btn" onclick="app.startBreathExercise()">התחל נשימה רגועה</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- מודאל: חנות עולמות ואווירה -->
+  <div class="modal-backdrop" id="shopModal" onclick="if(event.target===this) app.closeModals()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title">עולמות וקישוטי אווירה</h2>
+        <button type="button" class="modal-close" onclick="app.closeModals()">×</button>
+      </div>
+      <p class="modal-desc">הניצוצות שלך: <strong id="shopSparksLabel" style="color: var(--accent);">0</strong>. פותחים עולמות חדשים וקישוטים בחינם מתוך המשחק.</p>
+      <div style="font-size: 13px; font-weight: 700; color: var(--accent);">עולמות</div>
+      <div class="shop-list" id="worldsShopList"></div>
+      <div style="font-size: 13px; font-weight: 700; color: var(--accent); margin-top: 6px;">קישוטי אווירה</div>
+      <div class="shop-list" id="decosShopList"></div>
+    </div>
+  </div>
+
+  <!-- מודאל: שליחת מתנה לחבר -->
+  <div class="modal-backdrop" id="shareModal" onclick="if(event.target===this) app.closeModals()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title">שלח מתנת להבה לחבר</h2>
+        <button type="button" class="modal-close" onclick="app.closeModals()">×</button>
+      </div>
+      <p class="modal-desc">צרו קישור אישי לחבר. כשהוא יפתח אותו, הדרקון שלו יחגוג ויקבל +25 ניצוצות יחד עם הברכה שלכם!</p>
+      <input type="text" id="shareSenderInput" class="text-input" maxlength="20" placeholder="השם שלך (למשל: גל)" />
+      <input type="text" id="shareMsgInput" class="text-input" maxlength="90" placeholder="ברכה קצרה או אפרימציה לחבר..." />
+      <div class="chips-wrap" id="giftTemplatesWrap"></div>
+      <div class="share-link-box" id="shareLinkPreview"></div>
+      <div style="display: flex; gap: 8px;">
+        <button type="button" class="primary-btn" style="flex: 1;" onclick="app.copyGiftLink()">העתק קישור</button>
+        <a id="waShareBtn" class="secondary-btn" style="flex: 1;" target="_blank" rel="noopener noreferrer">שלח בוואטסאפ</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- מודאל: קבלת מתנה מחבר -->
+  <div class="modal-backdrop" id="giftReceivedModal" onclick="if(event.target===this) app.closeModals()">
+    <div class="modal-card" style="text-align: center;">
+      <h2 class="modal-title" style="color: var(--accent);">קיבלת מתנת להבה!</h2>
+      <p class="modal-desc" id="giftReceivedSender" style="font-weight: 700; color: var(--text);"></p>
+      <p id="giftReceivedMsg" style="margin: 4px 0; font-size: 16px; line-height: 1.5; color: #fffaf0; background: var(--accent-soft); padding: 14px; border-radius: 14px;"></p>
+      <button type="button" class="primary-btn" onclick="app.claimFriendGift()">קבל +25 ניצוצות וחגוג</button>
+    </div>
+  </div>
+
+  <script src="animations.js"></script>
+  <script src="sound-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
