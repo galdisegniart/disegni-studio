@@ -504,7 +504,7 @@
       material: "print-club",
       materialName: line.name,
       labelCm: line.terms,
-      image: "/images/print-club/teaser-poster.webp",
+      image: "/images/artworks/Dragon_Bloom+WEB.webp",
       priceILS: line.price,
       shippingFirstILS: 0,
       shippingAdditionalILS: 0,
@@ -663,6 +663,9 @@
     var emailLabel = document.querySelector('label[for="customer-email"]');
     var needsEmail = cart.some(function (item) { return item.productType === "print-club"; });
     if (emailField) emailField.required = needsEmail;
+    // Print Club is sold in shekels only and has no sizes to convert.
+    var currencyToggle = document.querySelector(".cart-currency-toggle");
+    if (currencyToggle) currencyToggle.style.display = needsEmail ? "none" : "";
     if (emailLabel) {
       emailLabel.textContent = needsEmail
         ? (isEn() ? "Email *" : "דוא\"ל *")
