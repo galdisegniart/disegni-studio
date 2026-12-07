@@ -263,7 +263,7 @@ module.exports = () => {
     });
   });
 
-  // Print Club: fixed one-time products, no separate shipping charge.
+  // Print Club: 55 total, split 45 + 10 shipping (Grow rejects a 0 shipping line).
   // Only Basic is sold online; Premium and VIP are arranged personally.
   catalog.push({
     artworkSlug: "print-club",
@@ -272,9 +272,9 @@ module.exports = () => {
     catalogNumber: "PRINT-CLUB-BASIC",
     productName: "פרינט קלאב בסיסית, מעטפה ראשונה",
     imageUrl: "",
-    unitPriceILS: 55,
-    shippingFirstILS: 0,
-    shippingAdditionalILS: 0,
+    unitPriceILS: 45,
+    shippingFirstILS: 10,
+    shippingAdditionalILS: 10,
   });
 
   return catalog;

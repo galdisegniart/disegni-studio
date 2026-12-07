@@ -266,6 +266,14 @@
     }
 
     cart.forEach(function (item) {
+      var club = item.productType === "print-club" && PRINT_CLUB_LINES[item.sizeId];
+      if (club && (item.priceILS !== club.price || item.shippingFirstILS !== club.shipping || item.image !== PRINT_CLUB_IMAGE)) {
+        item.priceILS = club.price;
+        item.shippingFirstILS = item.shippingAdditionalILS = club.shipping;
+        item.image = PRINT_CLUB_IMAGE;
+        changed = true;
+      }
+
       var artwork = catalog.find(function (entry) {
         return entry.slug === item.artworkSlug;
       });
@@ -483,8 +491,10 @@
     return localePrefix() + (item.productType === "print-club" ? "/print-club/" : "/products/" + slug + "/");
   }
 
+  var PRINT_CLUB_IMAGE = "/images/print-club/cart-collage.webp";
+
   var PRINT_CLUB_LINES = {
-    basic: { name: "בסיסית, 55\u200F₪ למעטפה הראשונה", price: 55, terms: "תשלום חד פעמי" },
+    basic: { name: "בסיסית, 55\u200F₪ למעטפה הראשונה", price: 45, shipping: 10, terms: "תשלום חד פעמי" },
   };
 
   // Called by the Print Club page. Only Basic is sold online. A second click
@@ -504,10 +514,10 @@
       material: "print-club",
       materialName: line.name,
       labelCm: line.terms,
-      image: "/images/artworks/Dragon_Bloom+WEB.webp",
+      image: PRINT_CLUB_IMAGE,
       priceILS: line.price,
-      shippingFirstILS: 0,
-      shippingAdditionalILS: 0,
+      shippingFirstILS: line.shipping,
+      shippingAdditionalILS: line.shipping,
       qty: 1,
     });
     window.location.assign("/he/cart/");
