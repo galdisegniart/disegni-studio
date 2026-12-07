@@ -303,7 +303,12 @@ eleventyExcludeFromCollections: true
     });
   });
   document.querySelectorAll("[data-tier]").forEach(function (a) {
-    a.addEventListener("click", function () {
+    a.addEventListener("click", function (e) {
+      // Basic goes to the cart; Premium and VIP stay with the sign-up form.
+      if (window.disegniBuyPrintClub && window.disegniBuyPrintClub(a.dataset.tier)) {
+        e.preventDefault();
+        return;
+      }
       var r = document.querySelector('input[name="tier"][value="' + a.dataset.tier + '"]');
       if (r) { r.checked = true; }
     });

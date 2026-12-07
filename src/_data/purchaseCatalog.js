@@ -263,5 +263,19 @@ module.exports = () => {
     });
   });
 
+  // Print Club: fixed one-time products, no separate shipping charge.
+  // Only Basic is sold online; Premium and VIP are arranged personally.
+  catalog.push({
+    artworkSlug: "print-club",
+    productType: "print-club",
+    sizeId: "basic",
+    catalogNumber: "PRINT-CLUB-BASIC",
+    productName: "פרינט קלאב בסיסית, מעטפה ראשונה",
+    imageUrl: "",
+    unitPriceILS: 55,
+    shippingFirstILS: 0,
+    shippingAdditionalILS: 0,
+  });
+
   return catalog;
 };

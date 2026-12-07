@@ -116,11 +116,11 @@
       var safeQty = Math.max(1, parseInt(item.qty, 10) || 1);
       line.className = "cart-drawer-line";
       line.innerHTML =
-        '<a class="cart-drawer-thumb" href="' + localePrefix() + '/products/' + safeSlug + '/">' +
+        '<a class="cart-drawer-thumb" href="' + itemHref(item, safeSlug) + '">' +
           '<img src="' + safeImage + '" alt="">' +
         '</a>' +
         '<div class="cart-drawer-info">' +
-          '<a class="cart-drawer-title" href="' + localePrefix() + '/products/' + safeSlug + '/"></a>' +
+          '<a class="cart-drawer-title" href="' + itemHref(item, safeSlug) + '"></a>' +
           '<span class="cart-drawer-meta"></span>' +
           '<div class="cart-drawer-line-actions">' +
             '<div class="cart-line-qty">' +
@@ -478,6 +478,42 @@
     });
   }
 
+  // Print Club has its own page, not a /products/ page.
+  function itemHref(item, slug) {
+    return localePrefix() + (item.productType === "print-club" ? "/print-club/" : "/products/" + slug + "/");
+  }
+
+  var PRINT_CLUB_LINES = {
+    basic: { name: "בסיסית, 55\u200F₪ למעטפה הראשונה", price: 55, terms: "תשלום חד פעמי" },
+  };
+
+  // Called by the Print Club page. Only Basic is sold online. A second click
+  // never raises the quantity.
+  window.disegniBuyPrintClub = function (tier) {
+    var line = PRINT_CLUB_LINES[tier];
+    if (!line) return false;
+    setCurrency("ILS");
+    saveCart(getCart().filter(function (item) {
+      return !(item.productType === "print-club" && item.sizeId === tier);
+    }));
+    addToCart({
+      artworkSlug: "print-club",
+      artworkName: "פרינט קלאב",
+      productType: "print-club",
+      sizeId: tier,
+      material: "print-club",
+      materialName: line.name,
+      labelCm: line.terms,
+      image: "/images/print-club/teaser-poster.webp",
+      priceILS: line.price,
+      shippingFirstILS: 0,
+      shippingAdditionalILS: 0,
+      qty: 1,
+    });
+    window.location.assign("/he/cart/");
+    return true;
+  };
+
   function addToCart(item) {
     var cart = getCart();
     var existing = cart.find(function (line) {
@@ -540,6 +576,7 @@
     "muscle-shirt",
     "t-shirt",
     "sticker",
+    "print-club",
   ];
 
   function isGrowTestEligible(cart, currency) {
@@ -621,6 +658,17 @@
     summaryEl.hidden = false;
     if (customerForm) customerForm.hidden = false;
 
+    // Print Club needs an email: the monthly continuation link is sent there.
+    var emailField = document.getElementById("customer-email");
+    var emailLabel = document.querySelector('label[for="customer-email"]');
+    var needsEmail = cart.some(function (item) { return item.productType === "print-club"; });
+    if (emailField) emailField.required = needsEmail;
+    if (emailLabel) {
+      emailLabel.textContent = needsEmail
+        ? (isEn() ? "Email *" : "דוא\"ל *")
+        : (isEn() ? "Email (optional)" : "דוא\"ל (לא חובה)");
+    }
+
     itemsEl.innerHTML = "";
     cart.forEach(function (item, index) {
       var li = document.createElement("li");
@@ -628,7 +676,7 @@
 
       var thumbLink = document.createElement("a");
       thumbLink.className = "cart-line-thumb";
-      thumbLink.href = localePrefix() + "/products/" + item.artworkSlug + "/";
+      thumbLink.href = itemHref(item, item.artworkSlug);
       thumbLink.setAttribute("aria-label", (isEn() ? "Back to the product page for " : "חזרה לעמוד המוצר ") + item.artworkName);
       var thumb = document.createElement("img");
       thumb.src = item.image || "";
@@ -639,7 +687,7 @@
       info.className = "cart-line-info";
       var productLink = document.createElement("a");
       productLink.className = "cart-line-title";
-      productLink.href = localePrefix() + "/products/" + item.artworkSlug + "/";
+      productLink.href = itemHref(item, item.artworkSlug);
       productLink.textContent = bidiIsolate(item.artworkName);
       var span = document.createElement("span");
       span.textContent = bidiIsolate(
