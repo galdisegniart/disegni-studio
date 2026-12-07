@@ -44,6 +44,11 @@
         "visible": true
       },
       {
+        "label": "פרינט קלאב",
+        "href": "/print-club/",
+        "visible": true
+      },
+      {
         "label": "אודות",
         "href": "/about/",
         "visible": true
