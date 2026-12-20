@@ -44,7 +44,7 @@
   </nav>
 
   <div class="header-actions">
-    {% if locale %}
+    {% if locale and not noAltLocale %}
     <a class="header-lang-toggle" href="{{ page.url | altLocaleUrl(locale) }}" hreflang="{{ 'he' if locale == 'en' else 'en' }}" lang="{{ 'he' if locale == 'en' else 'en' }}">{{ "עברית" if locale == "en" else "English" }}</a>
     {% endif %}
     <button class="header-search-toggle" type="button" aria-expanded="false" aria-controls="header-search" aria-label="{{ 'Search the site' if isEn else 'חיפוש באתר' }}">

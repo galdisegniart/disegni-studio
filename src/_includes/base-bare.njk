@@ -7,7 +7,7 @@
 <meta name="description" content="{{ description }}">
 {% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <link rel="canonical" href="{{ site.siteUrl }}{{ page.url }}">
-{% if locale %}
+{% if locale and not noAltLocale %}
 {% set enUrl = page.url if locale == "en" else (page.url | altLocaleUrl(locale)) %}
 {% set heUrl = page.url if locale == "he" else (page.url | altLocaleUrl(locale)) %}
 <link rel="alternate" hreflang="en" href="{{ site.siteUrl }}{{ enUrl }}">
@@ -39,7 +39,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css?v={{ buildTime }}">
 </head>
-<body id="top" data-whatsapp="{{ site.whatsappNumber }}">
+<body id="top" data-whatsapp="{{ (pagePhoneLink | replace("+", "")) if pagePhoneLink else site.whatsappNumber }}">
 
 <a class="skip-link" href="#main-content">{{ "Skip to main content" if locale == "en" else "דילוג לתוכן הראשי" }}</a>
 
