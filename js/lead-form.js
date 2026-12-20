@@ -1,6 +1,6 @@
 (function () {
   var leadForm = document.getElementById("lead-form");
-  var waNumber = document.body.dataset.whatsapp || "972552902934";
+  var waNumber = document.body.dataset.whatsapp || "972546887030";
 
   function buildMessage(data) {
     var name = data.get("name") || "";

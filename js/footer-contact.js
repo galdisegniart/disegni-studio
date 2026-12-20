@@ -2,7 +2,7 @@
   var form = document.getElementById("footer-contact-form");
   if (!form) return;
 
-  var waNumber = document.body.dataset.whatsapp || "972552902934";
+  var waNumber = document.body.dataset.whatsapp || "972546887030";
   var submitBtn = form.querySelector(".lead-submit");
   var successEl = form.querySelector(".js-footer-contact-success");
 

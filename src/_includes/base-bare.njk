@@ -39,7 +39,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css?v={{ buildTime }}">
 </head>
-<body id="top" data-whatsapp="{{ (pagePhoneLink | replace("+", "")) if pagePhoneLink else site.whatsappNumber }}">
+<body id="top" data-whatsapp="{{ site.whatsappNumber }}">
 
 <a class="skip-link" href="#main-content">{{ "Skip to main content" if locale == "en" else "דילוג לתוכן הראשי" }}</a>
 

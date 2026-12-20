@@ -419,7 +419,7 @@
     var links = document.querySelectorAll(".js-original-whatsapp");
     if (!links.length) return;
     var customer = getCustomer();
-    var waNumber = document.body.dataset.whatsapp || "972552902934";
+    var waNumber = document.body.dataset.whatsapp || "972546887030";
     links.forEach(function (link) {
       var slug = link.dataset.artworkSlug || "original";
       var price = parseFloat(link.dataset.price || "0");
@@ -834,7 +834,7 @@
         "\nביצעתי/אבצע העברה בנקאית לפרטים באתר.";
     var waBtn = document.getElementById("cart-whatsapp");
     if (waBtn) {
-      var waNumber = document.body.dataset.whatsapp || "972552902934";
+      var waNumber = document.body.dataset.whatsapp || "972546887030";
       waBtn.href = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(message);
     }
     var growBtn = document.getElementById("cart-grow-checkout");

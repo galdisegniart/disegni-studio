@@ -412,8 +412,8 @@ collections:
           - { label: "מספר עוסק", name: "businessNumber", widget: "string", required: false, hint: "חובה בחוק. השאירו ריק כדי לא להציג" }
           - { label: "כתובת העסק (רחוב ומספר בלבד, בלי עיר)", name: "businessAddress", widget: "string", required: false, hint: "לדוגמה 'בוטקובסקי 30'. העיר נכנסת בשדה הנפרד שמתחת - אל תכתבו אותה כאן פעמיים" }
           - { label: "עיר", name: "businessCity", widget: "string", required: false }
-          - { label: "טלפון להצגה", name: "businessPhone", widget: "string", required: false, hint: "לדוגמה 055-2902934" }
-          - { label: "טלפון לחיוג (פורמט בינלאומי)", name: "businessPhoneLink", widget: "string", required: false, hint: "לדוגמה +972552902934" }
+          - { label: "טלפון להצגה", name: "businessPhone", widget: "string", required: false, hint: "לדוגמה 054-6887030" }
+          - { label: "טלפון לחיוג (פורמט בינלאומי)", name: "businessPhoneLink", widget: "string", required: false, hint: "לדוגמה +972546887030" }
           - { label: "דוא\"ל לשירות לקוחות", name: "supportEmail", widget: "string", required: false }
           - { label: "זמן מענה לפניות", name: "responseTimeLabel", widget: "string", required: false, hint: "לדוגמה 'עד 3 ימי עסקים'" }
           - { label: "קישור עמוד יצירת קשר", name: "contactHref", widget: "string", hint: "לא לשנות בלי סיבה טובה - נתיב פנימי באתר" }
