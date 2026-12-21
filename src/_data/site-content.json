@@ -36,7 +36,15 @@
       {
         "label": "יצירות בהזמנה",
         "href": "/commissions/",
-        "visible": true
+        "visible": true,
+        "children": [
+          {
+            "label": "שלט כניסה לבית",
+            "href": "/signs/",
+            "noPrefix": true,
+            "visible": true
+          }
+        ]
       },
       {
         "label": "סדנאות",
@@ -45,13 +53,14 @@
       },
       {
         "label": "פרינט קלאב",
-        "href": "/print-club/",
+        "href": "/he/print-club/",
+        "noPrefix": true,
         "visible": true
       },
       {
         "label": "סשנים אחד על אחד",
         "href": "/workshops/1-on-1-sessions/",
-        "visible": true
+        "visible": false
       },
       {
         "label": "אודות",
@@ -74,7 +83,7 @@
         "visible": true
       }
     ],
-    "bookingMaxStartTime": "18:30",
+    "bookingMaxStartTime": "19:00",
     "businessLegalName": "גל דיסני",
     "responseTimeLabel": "עד 3 ימי עסקים",
     "socials": [

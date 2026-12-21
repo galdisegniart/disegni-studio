@@ -7,7 +7,7 @@
 <meta name="description" content="{{ description }}">
 {% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <link rel="canonical" href="{{ site.siteUrl }}{{ page.url }}">
-{% if locale %}
+{% if locale and not noAltLocale %}
 {% set enUrl = page.url if locale == "en" else (page.url | altLocaleUrl(locale)) %}
 {% set heUrl = page.url if locale == "he" else (page.url | altLocaleUrl(locale)) %}
 <link rel="alternate" hreflang="en" href="{{ site.siteUrl }}{{ enUrl }}">
@@ -17,7 +17,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{{ 'en_US' if locale == 'en' else 'he_IL' }}">
-{% if locale %}<meta property="og:locale:alternate" content="{{ 'he_IL' if locale == 'en' else 'en_US' }}">{% endif %}
+{% if locale and not noAltLocale %}<meta property="og:locale:alternate" content="{{ 'he_IL' if locale == 'en' else 'en_US' }}">{% endif %}
 <meta property="og:site_name" content="{{ (site | localize(locale)).brand }}">
 <meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ description }}">

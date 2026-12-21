@@ -23,7 +23,7 @@
     {% for child in navChildren %}{% if child.label == activeNav %}{% set childActive = true %}{% endif %}{% endfor %}
     <div class="nav-item has-dropdown">
       <div class="nav-item-row">
-        <a{% if item.label == activeNav or childActive %} class="active"{% endif %} href="{{ prefix }}{{ item.href }}" aria-haspopup="true">{{ item.label }}</a>
+        <a{% if item.label == activeNav or childActive %} class="active"{% endif %} href="{{ '' if item.noPrefix else prefix }}{{ item.href }}" aria-haspopup="true">{{ item.label }}</a>
         <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-label="{{ ('Show submenu ' ~ item.label) if isEn else ('הצגת תת-תפריט ' ~ item.label) }}">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"></path></svg>
         </button>
@@ -31,13 +31,13 @@
       <div class="nav-dropdown">
         {% for child in navChildren %}
         {% if child.visible != false %}
-        <a{% if child.label == activeNav %} class="active"{% endif %} href="{{ prefix }}{{ child.href }}">{{ child.label }}</a>
+        <a{% if child.label == activeNav %} class="active"{% endif %} href="{{ '' if child.noPrefix else prefix }}{{ child.href }}">{{ child.label }}</a>
         {% endif %}
         {% endfor %}
       </div>
     </div>
     {% else %}
-    <a{% if item.label == activeNav %} class="active"{% endif %} href="{{ prefix }}{{ item.href }}">{{ item.label }}</a>
+    <a{% if item.label == activeNav %} class="active"{% endif %} href="{{ '' if item.noPrefix else prefix }}{{ item.href }}">{{ item.label }}</a>
     {% endif %}
     {% endif %}
     {% endfor %}
@@ -72,14 +72,14 @@
       {% if item.children %}
       {% for child in item.children %}
       {% if child.visible != false %}
-      <a class="header-search-result" href="{{ prefix }}{{ child.href }}" data-search-text="{{ child.label }}" hidden>
+      <a class="header-search-result" href="{{ '' if child.noPrefix else prefix }}{{ child.href }}" data-search-text="{{ child.label }}" hidden>
         <span>{{ 'Category' if isEn else 'קטגוריה' }}</span>
         <strong>{{ child.label }}</strong>
       </a>
       {% endif %}
       {% endfor %}
       {% else %}
-      <a class="header-search-result" href="{{ prefix }}{{ item.href }}" data-search-text="{{ item.label }}" hidden>
+      <a class="header-search-result" href="{{ '' if item.noPrefix else prefix }}{{ item.href }}" data-search-text="{{ item.label }}" hidden>
         <span>{{ 'Category' if isEn else 'קטגוריה' }}</span>
         <strong>{{ item.label }}</strong>
       </a>

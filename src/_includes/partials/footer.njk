@@ -32,11 +32,11 @@
   <nav class="footer-links" aria-label="{{ 'Site links' if isEn else 'קישורים באתר' }}">
     {% for item in siteL.nav %}
     {% if item.visible != false %}
-    <a href="{{ prefix }}{{ item.href }}">{{ item.label }}</a>
+    <a href="{{ '' if item.noPrefix else prefix }}{{ item.href }}">{{ item.label }}</a>
     {% if item.children %}
     {% for child in item.children %}
     {% if child.visible != false %}
-    <a href="{{ prefix }}{{ child.href }}">{{ child.label }}</a>
+    <a href="{{ '' if child.noPrefix else prefix }}{{ child.href }}">{{ child.label }}</a>
     {% endif %}
     {% endfor %}
     {% endif %}
