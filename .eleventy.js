@@ -57,6 +57,18 @@ module.exports = function (eleventyConfig) {
     return str.split("\n").join("<br>");
   });
 
+  // /signs/: line breaks typed in the CMS become <br>; from break number
+  // `fixed` + 1 on they apply on phones only (used by the main heading).
+  eleventyConfig.addFilter("signLines", function (str, fixed) {
+    return escapeHtml(str == null ? "" : str).trim().split(/\r?\n/)
+      .map((line, i) => (i === 0 ? "" : fixed && i > fixed ? ' <br class="m">' : "<br>") + line.trim())
+      .join("");
+  });
+  // An empty line in the CMS field starts a new paragraph.
+  eleventyConfig.addFilter("signParas", function (str) {
+    return String(str == null ? "" : str).split(/\r?\n\s*\r?\n/).map((p) => p.trim()).filter(Boolean);
+  });
+
   eleventyConfig.addFilter("numberFormat", function (n) {
     return Number(n).toLocaleString("en-US");
   });

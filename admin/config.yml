@@ -443,6 +443,53 @@ collections:
               - { label: "שם הרשת", name: "name", widget: "string" }
               - { label: "קישור", name: "href", widget: "string" }
 
+  - name: "signsPage"
+    label: "עמוד השלטים (/signs/)"
+    description: "אחרי שמירה העמוד מתעדכן באתר תוך כ-2 דקות. ירידת שורה בשדה היא ירידת שורה בעמוד."
+    files:
+      - name: "signs"
+        label: "עמוד השלטים"
+        file: "src/content/pages/signs.json"
+        fields:
+          - { label: "כותרת הדפדפן (מופיעה גם בשיתוף בוואטסאפ)", name: "title", widget: "string" }
+          - { label: "תיאור (מופיע בשיתוף ובגוגל)", name: "metaDescription", widget: "text" }
+          - { label: "תמונה לשיתוף הקישור", name: "shareImage", widget: "image", hint: "רוחבית, 1200 על 630, עד 300KB" }
+          - { label: "פתיחה: המילה הגדולה", name: "heroWord", widget: "string" }
+          - { label: "פתיחה: כותרת", name: "heroHeading", widget: "text", hint: "השורה הראשונה תמיד נפרדת. שאר השבירות רק בנייד" }
+          - { label: "פתיחה: טקסט", name: "heroText", widget: "text", hint: "שורה ריקה פותחת פסקה חדשה" }
+          - { label: "טקסט הכפתור הראשי", name: "ctaLabel", widget: "string" }
+          - { label: "ההודעה שנפתחת בוואטסאפ", name: "waMessage", widget: "text" }
+          - { label: "הכניסה לסטודיו: טקסט", name: "studioWelcome", widget: "text" }
+          - { label: "תמונת הדיוקן שלך", name: "portrait", widget: "image", hint: "לאורך, JPG או WEBP, רוחב 1200, עד 400KB" }
+          - { label: "הסיפור שלך: כותרת", name: "storyHeading", widget: "text" }
+          - { label: "הסיפור שלך: טקסט", name: "storyText", widget: "text", hint: "שורה ריקה פותחת פסקה חדשה" }
+          - { label: "ציורי נשמה: כותרת", name: "soulHeading", widget: "text" }
+          - { label: "ציורי נשמה: טקסט", name: "soulText", widget: "text" }
+          - { label: "ציטוט (ריק = לא יוצג)", name: "quote", widget: "text", required: false }
+          - { label: "שם המצוטט", name: "quoteName", widget: "string", required: false }
+          - { label: "הקלפים: כותרת", name: "cardsHeading", widget: "text" }
+          - { label: "הקלפים: טקסט", name: "cardsText", widget: "text", hint: "שורה ריקה פותחת פסקה חדשה" }
+          - { label: "איך נולד השלט: כותרת", name: "stepsHeading", widget: "text" }
+          - { label: "שלב 1: טקסט", name: "step1Text", widget: "text" }
+          - { label: "שלב 1: תמונה", name: "step1Image", widget: "image", hint: "לרוחב, רוחב 1300, עד 300KB" }
+          - { label: "שלב 2: טקסט", name: "step2Text", widget: "text" }
+          - { label: "שלב 2: טקסט קטן", name: "step2Small", widget: "text", required: false }
+          - { label: "שלב 3: טקסט", name: "step3Text", widget: "text" }
+          - { label: "שלב 3: תמונה", name: "step3Image", widget: "image", hint: "לרוחב, רוחב 1000, עד 300KB" }
+          - { label: "משפט הסיום", name: "stepsClosing", widget: "text" }
+          - { label: "תמונת השלט הגמור", name: "signImage", widget: "image", hint: "PNG או WEBP בלי רקע. האורות בחלונות מופיעים רק בשלט של אביאל ודניאל" }
+          - { label: "תיאור השלט (נגישות)", name: "signAlt", widget: "string" }
+          - { label: "הזמנה: כותרת", name: "orderHeading", widget: "text" }
+          - { label: "הזמנה: טקסט", name: "orderText", widget: "text" }
+          - { label: "המשפט בכתב יד", name: "personalLine", widget: "text" }
+          - { label: "מחיר (ריק = לא יוצג)", name: "price", widget: "string", required: false }
+          - { label: "פרטים: גודל וזמן", name: "details", widget: "text" }
+          - { label: "להציג את הסדנה?", name: "workshopVisible", widget: "boolean", required: false, default: false }
+          - { label: "סדנה: כותרת", name: "workshopHeading", widget: "string", required: false }
+          - { label: "סדנה: טקסט (תאריך, מקום, מחיר)", name: "workshopText", widget: "text", required: false }
+          - { label: "סדנה: טקסט הכפתור", name: "workshopCta", widget: "string", required: false }
+          - { label: "סדנה: ההודעה בוואטסאפ", name: "workshopWa", widget: "text", required: false }
+
   - name: "shopContent"
     label: "תוכן החנות (מחירים, הדפסים, מקוריות)"
     i18n: true
