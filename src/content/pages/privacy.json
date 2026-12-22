@@ -80,7 +80,7 @@
       {
         "heading": "עוגיות ואיסוף מידע אוטומטי",
         "paragraphs": [
-          "האתר משתמש ב-Google Analytics למדידת ביקורים ושיפור האתר. השירות עשוי לשמור עוגיות ולהעביר ל-Google נתונים טכניים כגון כתובת IP ודפים שנצפו, בלי שם או פרטי קשר שלך. איננו משתמשים בפיקסלים פרסומיים ואיננו מוכרים מידע לצדדים שלישיים.",
+          "האתר משתמש ב-Google Analytics וב-Meta Pixel למדידת ביקורים, שיפור האתר והתאמת תוכן ופרסום. שירותים אלו עשויים לשמור עוגיות ולהעביר ל-Google ול-Meta נתונים טכניים כגון כתובת IP ודפים שנצפו. איננו מוכרים מידע אישי לצדדים שלישיים.",
           "השימוש היחיד באחסון מקומי (localStorage) בדפדפן שלך הוא לשמירת עגלת הקניות, בחירת המטבע והפרטים שהזנת בטופס - כדי שלא תצטרך להקליד אותם מחדש. המידע הזה נשמר במכשיר שלך בלבד.",
           "האתר טוען גופנים משירות Google Fonts. לצורך טעינת הגופן, הדפדפן שלך פונה לשרתי Google ומעביר אליהם את כתובת ה-IP שלך ופרטים טכניים על הדפדפן. זו העברה טכנית בלבד ואינה משמשת אותנו לזיהוי או למעקב.",
           "חברת האחסון שומרת יומני שרת טכניים הכוללים כתובות IP, לצורכי אבטחה ותפעול תקין של האתר."
@@ -199,7 +199,7 @@
       {
         "heading": "Cookies and Automatic Data Collection",
         "paragraphs": [
-          "The site uses Google Analytics to measure visits and improve the site. The service may store cookies and pass technical data to Google, such as IP address and pages viewed, without your name or contact details. We do not use advertising pixels and do not sell information to third parties.",
+          "The site uses Google Analytics and Meta Pixel to measure visits, improve the site, and tailor content and advertising. These services may store cookies and pass technical data to Google and Meta, such as IP address and pages viewed. We do not sell personal information to third parties.",
           "The only use of local storage (localStorage) in your browser is to save your shopping cart, currency selection, and the details you entered into a form - so you don't have to type them again. This information is stored on your device only.",
           "The site loads fonts from the Google Fonts service. To load the font, your browser contacts Google's servers and transmits your IP address and technical browser details to them. This is a technical transfer only and is not used by us for identification or tracking.",
           "The hosting company keeps technical server logs, including IP addresses, for security and proper operation of the site."
