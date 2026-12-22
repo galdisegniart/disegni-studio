@@ -27,6 +27,14 @@ permalink: "/signs/index.html"
   gtag('config', '{{ site.gaMeasurementId }}');
 </script>
 {% endif %}
+{% if site.metaPixelId %}
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '{{ site.metaPixelId }}');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={{ site.metaPixelId }}&ev=PageView&noscript=1"></noscript>
+{% endif %}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@400;500&family=Gveret+Levin&display=swap" rel="stylesheet">
 <style>{% raw %}
@@ -430,7 +438,7 @@ blockquote{font-size:clamp(25px,2.1vw,33px);line-height:1.45}
 <div hidden id="pics"><img data-n="wash" src="assets/wash.webp" alt="" decoding="async" fetchpriority="low"><img data-n="key-cut" src="assets/key-cut.webp" alt="" decoding="async" fetchpriority="low"><img data-n="key-in" src="assets/key-in.webp" alt="" decoding="async" fetchpriority="low"><img data-n="p-dna" src="assets/p-dna.webp" alt="" decoding="async" fetchpriority="low"><img data-n="p-rivers" src="assets/p-rivers.webp" alt="" decoding="async" fetchpriority="low"><img data-n="p-dragon" src="assets/p-dragon.webp" alt="" decoding="async" fetchpriority="low"><img data-n="p-electric" src="assets/p-electric.webp" alt="" decoding="async" fetchpriority="low"><img data-n="p-protector" src="assets/p-protector.webp" alt="" decoding="async" fetchpriority="low"><img data-n="p-firewater" src="assets/p-firewater.webp" alt="" decoding="async" fetchpriority="low"><img data-n="p-crystal" src="assets/p-crystal.webp" alt="" decoding="async" fetchpriority="low"><img data-n="p-vulnerability" src="assets/p-vulnerability.webp" alt="" decoding="async" fetchpriority="low"><img data-n="p-fire" src="assets/p-fire.webp" alt="" decoding="async" fetchpriority="low"><img data-n="p-dreaming" src="assets/p-dreaming.webp" alt="" decoding="async" fetchpriority="low"><img data-n="p-moon" src="assets/p-moon.webp" alt="" decoding="async" fetchpriority="low"></div>
 <script>{% raw %}
 const $=id=>document.getElementById(id);
-const trackWa=(a,card)=>{if(typeof gtag==='function')gtag('event','whatsapp_click',{event_category:'signs_landing',event_label:a.dataset.cta||a.id||'cta',card:card||'',page_path:'/signs/'})};
+const trackWa=(a,card)=>{if(typeof gtag==='function')gtag('event','whatsapp_click',{event_category:'signs_landing',event_label:a.dataset.cta||a.id||'cta',card:card||'',page_path:'/signs/'});if(typeof fbq==='function')fbq('track','Contact',{content_name:'signs_whatsapp',card:card||''})};
 let pickedCard='';
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/{% endraw %}{{ site.whatsappNumber }}{% raw %}?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener noreferrer';a.addEventListener('click',()=>trackWa(a,pickedCard))});
 document.querySelectorAll('a[href="#ask"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$('ask').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}));
@@ -445,16 +453,55 @@ mu.onclick=()=>{v.muted=!v.muted;v.muted?ic(mu,'off','הפעלת קול'):ic(mu,
 
 /* קיר הסטודיו: מתקרבים ונכנסים דרך חור המנעול */
 const cv=$('cv'),cx=cv.getContext('2d'),gate=$('gate'),im={};
-const wall=[ // x,y במידות של גובה הציור המרכזי
- ['dna',-.86,-.13,.70,1,0],['rivers',.80,-.22,.52,0,1.6],['dragon',1.33,.06,.74,1,0],['electric',-1.42,.10,.62,0,-1.4],
- ['protector',.80,.40,.44,1,0],['firewater',-.88,.52,.40,0,1.5],['crystal',1.96,-.1,.6,0,-1.2],['vulnerability',-2.02,-.06,.68,1,0],
- ['fire',.02,-1.12,.74,1,0],['dreaming',-.72,-1.02,.6,0,-2],['moon',.72,-1.0,.6,0,1.5],['rivers',-.62,1.12,.62,1,0],['dna',.62,1.14,.66,0,1.2]];
+const wall=[ // x,y במידות של גובה הציור המרכזי; שדה 5 = סגנון מסגרת גלריה (0 אגוז, 1 זהב עתיק, 2 אספרסו, 3 אלון)
+ ['dna',-.86,-.13,.70,0,0],['rivers',.80,-.22,.50,2,0],['dragon',1.35,.06,.72,1,0],['electric',-1.44,.10,.60,3,0],
+ ['protector',.80,.40,.44,1,0],['firewater',-.88,.52,.40,2,0],['crystal',1.98,-.10,.58,0,0],['vulnerability',-2.04,-.06,.66,2,0],
+ ['fire',.02,-1.12,.72,0,0],['dreaming',-.74,-1.02,.58,3,0],['moon',.74,-1.0,.58,1,0],['rivers',-.62,1.12,.60,0,0],['dna',.62,1.14,.64,2,0]];
+const FST=[
+ {t:['#63432b','#4f331f','#352012'],l:['#573923','#452c1a','#2e1b0f'],r:['#3e2717','#301d10','#1f1209'],b:['#342012','#26160c','#170d06'],fil:'rgba(176,142,88,.45)',mat:'#f6efe2',mp:1.08}, // אגוז עמוק מט
+ {t:['#72412c','#5b301f','#3c1e12'],l:['#643825','#4f291a','#33180e'],r:['#492618','#381c11','#241009'],b:['#3e1f13','#2e160d','#1c0c07'],fil:'rgba(182,146,92,.5)',mat:'#f7f1e4',mp:1.12}, // מהגוני יוקרתי (מרכזי)
+ {t:['#403833','#302926','#1e1917'],l:['#37302c','#292320','#191513'],r:['#26211e','#1c1816','#110e0d'],b:['#201b19','#171312','#0d0b0a'],fil:'rgba(160,136,96,.38)',mat:'#f4efe6',mp:1.02}, // אלון מעושן כהה
+ {t:['#9b7852','#83623f','#5d4329'],l:['#8d6c48','#765737','#523a22'],r:['#6d5033','#5a4128','#3f2c1a'],b:['#5f452b','#4d3721','#342415'],fil:'rgba(72,49,28,.45)',mat:'#f8f3e8',mp:1.04} // אלון טבעי מט
+];
 let W,H,D;const size=()=>{D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;draw()};
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(x,a,b)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
-function frame(x,y,w,h,f){ // מסגרת עץ
-  cx.fillStyle='#fbf3e3';cx.fillRect(x-f*1.2,y-f*1.2,w+f*2.4,h+f*2.4);
-  const X=x-f*1.2,Y=y-f*1.2,A=w+f*2.4,B=h+f*2.4;
-  [['#7a5030',[[X-f,Y-f],[X+A+f,Y-f],[X+A,Y],[X,Y]]],['#4b2e18',[[X+A+f,Y-f],[X+A+f,Y+B+f],[X+A,Y+B],[X+A,Y]]],['#3a2312',[[X-f,Y+B+f],[X+A+f,Y+B+f],[X+A,Y+B],[X,Y+B]]],['#65401f',[[X-f,Y-f],[X,Y],[X,Y+B],[X-f,Y+B+f]]]].forEach(([c,p])=>{cx.fillStyle=c;cx.beginPath();p.forEach((q,i)=>i?cx.lineTo(...q):cx.moveTo(...q));cx.fill()});
+function frame(x,y,w,h,f,st=0){ // מסגרת עץ גלריה יוקרתית בגימור מט עם טקסטורת עץ ופספרטו שקוע
+  const s=FST[st]||FST[0],m=f*s.mp,X=x-m,Y=y-m,A=w+m*2,B=h+m*2,o=f*1.25;
+  const mg=cx.createLinearGradient(X,Y,X+A,Y+B);mg.addColorStop(0,s.mat);mg.addColorStop(1,'#e9e0ce');
+  cx.fillStyle=mg;cx.fillRect(X,Y,A,B);
+  const rail=(pts,x0,y0,x1,y1,cols,horiz)=>{
+    cx.save();cx.beginPath();pts.forEach((q,i)=>i?cx.lineTo(...q):cx.moveTo(...q));cx.closePath();cx.clip();
+    const g=cx.createLinearGradient(x0,y0,x1,y1);
+    g.addColorStop(0,cols[2]);g.addColorStop(.18,cols[0]);g.addColorStop(.68,cols[1]);g.addColorStop(1,cols[2]);
+    cx.fillStyle=g;cx.fill();
+    // סיבי עץ עדינים לאורך הפרופיל (מט, בלי ברק מתכתי)
+    cx.lineWidth=Math.max(.6,f*.045);
+    for(let k=1;k<=5;k++){
+      const t=k/6;cx.strokeStyle=k%2?'rgba(18,8,2,.14)':'rgba(255,235,205,.06)';cx.beginPath();
+      if(horiz){const yy=y0+(y1-y0)*t;cx.moveTo(X-o,yy);cx.lineTo(X+A+o,yy)}
+      else{const xx=x0+(x1-x0)*t;cx.moveTo(xx,Y-o);cx.lineTo(xx,Y+B+o)}
+      cx.stroke();
+    }
+    cx.restore();
+  };
+  rail([[X-o,Y-o],[X+A+o,Y-o],[X+A,Y],[X,Y]],0,Y-o,0,Y,s.t,true);
+  rail([[X+A+o,Y-o],[X+A+o,Y+B+o],[X+A,Y+B],[X+A,Y]],X+A+o,0,X+A,0,s.r,false);
+  rail([[X-o,Y+B+o],[X+A+o,Y+B+o],[X+A,Y+B],[X,Y+B]],0,Y+B+o,0,Y+B,s.b,true);
+  rail([[X-o,Y-o],[X,Y],[X,Y+B],[X-o,Y+B+o]],X-o,0,X,0,s.l,false);
+  // שפה פנימית עדינה וצל רך על הפספרטו
+  cx.strokeStyle='rgba(20,10,4,.36)';cx.lineWidth=Math.max(1,f*.18);cx.strokeRect(X+f*.09,Y+f*.09,A-f*.18,B-f*.18);
+  cx.strokeStyle=s.fil;cx.lineWidth=Math.max(.8,f*.09);cx.strokeRect(X+f*.24,Y+f*.24,A-f*.48,B-f*.48);
+  // קווי חיבור עדינים בפינות הגרונג
+  cx.strokeStyle='rgba(15,8,4,.22)';cx.lineWidth=Math.max(.7,f*.05);
+  [[X-o,Y-o,X,Y],[X+A+o,Y-o,X+A,Y],[X-o,Y+B+o,X,Y+B],[X+A+o,Y+B+o,X+A,Y+B]].forEach(([a,b,c,d])=>{cx.beginPath();cx.moveTo(a,b);cx.lineTo(c,d);cx.stroke()});
+}
+function glassMat(x,y,w,h,f){ // חיתוך פספרטו שקוע וזכוכית מוזיאונית עדינה
+  const b=Math.max(1,f*.16);
+  cx.fillStyle='rgba(28,18,12,.34)';cx.fillRect(x-b,y-b,w+b*2,b);cx.fillRect(x-b,y,b,h);
+  cx.fillStyle='rgba(255,252,245,.65)';cx.fillRect(x-b,y+h,w+b*2,b);cx.fillRect(x+w,y-b,b,h+b);
+  const gl=cx.createLinearGradient(x,y,x+w*.85,y+h*.7);
+  gl.addColorStop(0,'rgba(255,255,255,.075)');gl.addColorStop(.38,'rgba(255,255,255,.015)');gl.addColorStop(.52,'rgba(255,255,255,0)');gl.addColorStop(1,'rgba(10,12,35,.06)');
+  cx.fillStyle=gl;cx.fillRect(x,y,w,h);
 }
 function draw(){
   if(!W)return;
@@ -470,16 +517,18 @@ function draw(){
   let g=cx.createRadialGradient(ox,oy,0,ox,oy,Math.max(W,H)*.8*Math.min(s,3));g.addColorStop(0,'rgba(120,110,190,.75)');g.addColorStop(.5,'rgba(40,40,110,.25)');g.addColorStop(1,'rgba(10,10,40,.8)');
   if(im.wash){const k=(W<700?.6:1)*(1+(s-1)*.22),pt=cx.createPattern(im.wash,'repeat');pt.setTransform(new DOMMatrix().translate(ox,oy).scale(k).translate(-512,-512));cx.fillStyle=pt;cx.fillRect(0,0,W,H);cx.globalAlpha=fade*.55}
   cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.globalAlpha=fade;
-  if(s<5)for(const [n,x,y,h,fr,rot] of wall){const i=im['p-'+n];if(!i)continue;const hh=h*ph,ww=hh*i.width/i.height,X=ox+x*ph,Y=oy+y*ph;
+  if(s<5)for(const [n,x,y,h,st,rot] of wall){const i=im['p-'+n];if(!i)continue;const hh=h*ph,ww=hh*i.width/i.height,X=ox+x*ph,Y=oy+y*ph;
     if(X+ww<0||X-ww>W||Y+hh<0||Y-hh>H)continue;
-    cx.save();cx.translate(X,Y);cx.rotate(rot*Math.PI/180);const f=ph*.02;
-    cx.shadowColor='rgba(4,3,20,.6)';cx.shadowBlur=ph*.05;cx.shadowOffsetY=ph*.025*D;cx.fillStyle='#000';const e=fr?f*2.2:0;cx.fillRect(-ww/2-e,-hh/2-e,ww+2*e,hh+2*e);cx.shadowColor='transparent';
-    if(fr)frame(-ww/2,-hh/2,ww,hh,f);cx.drawImage(i,-ww/2,-hh/2,ww,hh);cx.restore()}
-  const X=ox-pw/2,Y=oy-ph*(.5+.02*z),f=ph*.024;
-  if(s<7){cx.save();cx.shadowColor='rgba(255,170,60,.55)';cx.shadowBlur=ph*.16;cx.fillStyle='#000';cx.fillRect(X-f*2.2,Y-f*2.2,pw+f*4.4,ph+f*4.4);cx.restore();frame(X,Y,pw,ph,f)}
+    cx.save();cx.translate(X,Y);cx.rotate(rot*Math.PI/180);const f=ph*.021,e=f*(FST[st].mp+1.25);
+    cx.shadowColor='rgba(4,3,22,.68)';cx.shadowBlur=ph*.055;cx.shadowOffsetX=ph*.008*D;cx.shadowOffsetY=ph*.024*D;cx.fillStyle='#080614';cx.fillRect(-ww/2-e,-hh/2-e,ww+2*e,hh+2*e);
+    cx.shadowColor='rgba(4,3,22,.45)';cx.shadowBlur=ph*.014;cx.shadowOffsetX=ph*.003*D;cx.shadowOffsetY=ph*.008*D;cx.fillRect(-ww/2-e,-hh/2-e,ww+2*e,hh+2*e);cx.shadowColor='transparent';
+    frame(-ww/2,-hh/2,ww,hh,f,st);cx.drawImage(i,-ww/2,-hh/2,ww,hh);glassMat(-ww/2,-hh/2,ww,hh,f);cx.restore()}
+  const X=ox-pw/2,Y=oy-ph*(.5+.02*z),f=ph*.025,ce=f*(FST[1].mp+1.25);
+  if(s<7){cx.save();cx.shadowColor='rgba(255,175,65,.52)';cx.shadowBlur=ph*.15;cx.fillStyle='#080614';cx.fillRect(X-ce,Y-ce,pw+ce*2,ph+ce*2);cx.restore();frame(X,Y,pw,ph,f,1)}
   cx.globalAlpha=1;cx.clearRect(X,Y,pw,ph);
   if(im['key-cut']){cx.globalAlpha=fade;cx.drawImage(im['key-cut'],X,Y,pw,ph);
     const a=1-sm(z,.04,.42);if(im['key-in']&&a>0){cx.globalAlpha=a;cx.drawImage(im['key-in'],X,Y,pw,ph)}}
+  if(s<7&&fade>.05){cx.globalAlpha=fade;glassMat(X,Y,pw,ph,f)}
   cx.globalAlpha=1;
 }
 /* נגיעה בחור המנעול פותחת אותו */
@@ -662,6 +711,7 @@ document.querySelectorAll('.rise').forEach(e=>io.observe(e));
       const data=await res.json().catch(()=>({}));
       if(!res.ok){if(res.status===409||data.error==='slot_taken')showErr('השעה הזאת נתפסה הרגע. בחרו שעה אחרת ביומן.');else showErr('לא הצלחנו לשריין כרגע. אפשר לנסות שוב או לשלוח הודעה בוואטסאפ למטה.');btn.disabled=false;btn.textContent='לשריין את השיחה';return}
       if(typeof gtag==='function')gtag('event','booking_confirmed',{event_category:'signs_landing',date:selIso,time:selTime,card:pickedCard||''});
+      if(typeof fbq==='function')fbq('track','Schedule',{content_name:'signs_call',value:1800,currency:'ILS'});
       $('cal-ok-details').textContent=`קבענו ל${lbl}, בשעה ${selTime}. ניצור קשר לקראת השיחה.`;
       $('cal-ok-wa').href=wa(`שלום גל, קבעתי איתך שיחה ביומן ל${lbl} בשעה ${selTime}`+(pickedCard?` (בחרתי בקלף ${pickedCard})`:''));
       $('cal-step1').hidden=true;$('cal-ok').hidden=false;
