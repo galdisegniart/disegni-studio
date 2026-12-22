@@ -179,11 +179,13 @@ blockquote{font-size:clamp(25px,2.1vw,33px);line-height:1.45}
 [hidden]{display:none!important}
 
 /* שני כוחות שנפגשים: שני חצאי הציור מתקרבים לאורך הגלילה ונעשים אחד */
-.pm{position:relative;width:min(100%,470px);margin:auto}
-.pm .fr0{border:clamp(12px,1.3vw,18px) solid;border-color:#6b4526 #4c2f19 #3b2413 #5d3b20;box-shadow:0 34px 60px -14px rgba(50,25,10,.55);background:#fffaf0;padding:clamp(12px,1.4vw,20px);opacity:calc((var(--p,1) - .72)*3.6)}
+.pm{position:relative;width:min(100%,470px);margin:auto;--fw:clamp(14px,1.5vw,20px);--mp:clamp(14px,1.5vw,22px)}
+.pm .fr0{position:relative;padding:calc(var(--fw) + var(--mp));background:repeating-linear-gradient(12deg,rgba(18,8,2,.09) 0 2px,rgba(255,232,198,.03) 2px 5px),linear-gradient(135deg,#6a4129 0%,#4e2c1a 48%,#2f180c 100%);box-shadow:0 30px 58px -12px rgba(32,16,6,.52),0 10px 20px -6px rgba(20,10,4,.38),inset 1.5px 1.5px 0 rgba(255,234,202,.18),inset -2px -2px 0 rgba(12,5,2,.45);border-radius:2px;opacity:calc((var(--p,1) - .72)*3.6)}
+.pm .fr0::before{content:"";position:absolute;inset:var(--fw);background:linear-gradient(135deg,#f7f1e4,#e8decb);box-shadow:inset 2px 2px 5px rgba(20,10,4,.36),inset -1px -1px 2px rgba(255,250,240,.5),0 0 0 1px rgba(18,9,4,.5);outline:1.5px solid rgba(180,144,90,.48);outline-offset:-4px;pointer-events:none}
 .pm .art{position:relative;aspect-ratio:1000/1285;direction:ltr}
 .pm .fr0 .art{visibility:hidden}
-.pm .two2{position:absolute;inset:0;padding:calc(clamp(12px,1.3vw,18px) + clamp(12px,1.4vw,20px))}
+.pm .two2{position:absolute;inset:0;padding:calc(var(--fw) + var(--mp))}
+.pm.one .two2 .art::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 2px 2px 5px rgba(28,18,12,.34),inset -1px -1px 2px rgba(255,252,245,.65);background:linear-gradient(135deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.015) 36%,transparent 52%,rgba(10,12,35,.05) 100%)}
 .half{position:absolute;inset:0 auto 0 0;width:48.2%;overflow:hidden;will-change:transform;filter:drop-shadow(0 8px 14px rgba(60,30,10,.3))}
 .half img{position:absolute;top:0;left:0;height:100%;width:207.47%;max-width:none}
 .half.b{left:auto;right:0;width:51.9%}.half.b img{left:auto;right:0;width:192.68%}
@@ -274,7 +276,7 @@ blockquote{font-size:clamp(25px,2.1vw,33px);line-height:1.45}
   .duo{gap:20px}.duo+.duo{margin-top:78px}
   .duo h2{margin-bottom:10px}.duo p+p{margin-top:8px}
   .pg{width:min(62%,250px);margin:8px auto 14px}.kid{width:190px}.ones{margin:44px auto 0;font-size:30px}
-  .pm .fr0{border-width:9px;padding:9px}
+  .pm{--fw:10px;--mp:10px}
   blockquote{font-size:20px;margin-top:16px}cite{font-size:16px;margin-top:6px}
   .cards{padding:10px 0 50px}
   .lead{margin-top:10px}
