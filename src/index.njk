@@ -36,7 +36,7 @@ scripts:
   </div>
 </section>
 
-<section class="home-journeys" aria-label="קטגוריות הגלריה">
+<section class="home-journeys" aria-label="{{ 'Gallery categories' if locale == 'en' else 'קטגוריות הגלריה' }}">
   {% for category in portfolio.categories %}
   {% if category.visible != false %}
   <a class="portfolio-category-band" href="/portfolio/{{ category.slug }}/">

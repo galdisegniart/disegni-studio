@@ -18,6 +18,27 @@ permalink: "/signs/index.html"
 <meta property="og:url" content="https://disegni.studio/signs/">
 <meta property="og:image" content="{{ site.siteUrl }}{{ s.shareImage }}">
 <meta name="twitter:card" content="summary_large_image">
+{% set locale = "he" %}{% include "partials/schema-org.njk" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "{{ site.siteUrl }}/signs/#product",
+  "name": {{ s.title.split(" | ")[0] | dump | safe }},
+  "description": {{ s.metaDescription | dump | safe }},
+  "image": "{{ site.siteUrl }}{{ s.shareImage }}",
+  "url": "{{ site.siteUrl }}/signs/",
+  "brand": { "@type": "Brand", "name": {{ site.brand | dump | safe }} },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "ILS",
+    "price": "{{ s.price | digitsOnly }}",
+    "availability": "https://schema.org/MadeToOrder",
+    "url": "{{ site.siteUrl }}/signs/",
+    "seller": { "@id": "{{ site.siteUrl }}/#business" }
+  }
+}
+</script>
 {% if site.gaMeasurementId %}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.gaMeasurementId }}"></script>
 <script>

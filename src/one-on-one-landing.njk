@@ -23,6 +23,32 @@ permalink: "/he/workshops/1-on-1-sessions/index.html"
 <meta property="og:image" content="{{ site.siteUrl }}/images/color/hands-painting.jpg">
 <meta name="twitter:card" content="summary_large_image">
 {% include "partials/schema-org.njk" %}
+{# Same facts as the visible price, area and FAQ sections below: change both together. #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "{{ site.siteUrl }}{{ page.url }}#service",
+  "name": "מפגשים פרטניים של תרפיה באמנות",
+  "serviceType": "תרפיה באמנות",
+  "description": "מפגש אישי של שעה מלאה, אצלי בסטודיו או אצלך בבית. לא צריך לדעת לצייר. זה ליווי והדרכה יצירתית, לא טיפול קליני.",
+  "url": "{{ site.siteUrl }}{{ page.url }}",
+  "image": "{{ site.siteUrl }}/images/1on1/hero-studio.webp",
+  "provider": {
+    "@type": "Person",
+    "@id": "{{ site.siteUrl }}/#person",
+    "name": {{ site.businessLegalName | dump | safe }},
+    "alumniOf": { "@type": "EducationalOrganization", "name": "מכללת כרכור" }
+  },
+  "audience": { "@type": "PeopleAudience", "audienceType": "בוגרים וקשישים" },
+  "areaServed": ["חדרה", "פרדס חנה-כרכור", "זכרון יעקב", "בנימינה-גבעת עדה", "עמק חפר", "אור עקיבא", "כפר הרא\"ה", "המועצה האזורית מנשה"],
+  "offers": [
+    { "@type": "Offer", "name": "מפגש של שעה בסטודיו", "price": "300", "priceCurrency": "ILS" },
+    { "@type": "Offer", "name": "מפגש של שעה אצלכם בבית", "price": "350", "priceCurrency": "ILS" },
+    { "@type": "Offer", "name": "מפגש של שעה ביישובים מרוחקים יותר", "price": "375", "priceCurrency": "ILS" }
+  ]
+}
+</script>
 {% if site.gaMeasurementId %}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.gaMeasurementId }}"></script>
 <script>
@@ -1392,7 +1418,7 @@ body { font-size: clamp(17px, .5vw + 13.6px, 19px); line-height: 1.68; }
         </div>
         <figure class="jr-soft jr-soft-b jr-bloom-wrap rv" style="--d:120ms">
           <img class="jr-bloom-pigment" src="/images/1on1/wash-teal.webp" alt="" aria-hidden="true" style="--rot:12deg;--op:.6;">
-          <img class="jr-soft-img" src="/images/color/fb-post.jpg" alt="אישה מבוגרת מציירת בצבעים על בד, פניה מטושטשים לשמירה על פרטיותה">
+          <img loading="lazy" class="jr-soft-img" src="/images/color/fb-post.jpg" alt="אישה מבוגרת מציירת בצבעים על בד, פניה מטושטשים לשמירה על פרטיותה">
         </figure>
       </div>
     </section>
@@ -1463,7 +1489,7 @@ body { font-size: clamp(17px, .5vw + 13.6px, 19px); line-height: 1.68; }
           <img class="jr-bloom-pigment" src="/images/1on1/wash-warm.webp" alt="" aria-hidden="true" style="--rot:-10deg;--op:.68;">
           <img class="jr-bloom-pigment" src="/images/1on1/wash-teal.webp" alt="" aria-hidden="true" style="--rot:152deg;--op:.44;width:106%;">
           <div class="jr-portrait-blob">
-            <img src="/images/1on1/hello.webp" width="1300" height="1749" alt="גל דִּיסֵנִי מחזיק מחברת עם שני ציורי צבעי מים">
+            <img loading="lazy" src="/images/1on1/hello.webp" width="1300" height="1749" alt="גל דִּיסֵנִי מחזיק מחברת עם שני ציורי צבעי מים">
           </div>
         </figure>
         <div>
@@ -1505,15 +1531,15 @@ body { font-size: clamp(17px, .5vw + 13.6px, 19px); line-height: 1.68; }
         <p class="jr-p rv" style="--d:130ms">מתוכו אנחנו יוצאים ליצירה עם צבעי מים ועוד טכניקות שכיף לחקור יחד. יש מקום לשיחה, לציור, למשחק, לפעילות קוגניטיבית, ואפילו לשירה עם שירונים. כל מה שנותן לגוף להיזכר, לנוח ולהרגיש יותר בבית.</p>
         <ol class="jr-visit">
           <li class="rv">
-            <figure class="jr-soft jr-step-1 jr-bloom-wrap rv"><img class="jr-bloom-pigment" src="/images/1on1/wash-teal.webp" alt="" aria-hidden="true" style="--rot:8deg;--op:.6;"><img class="jr-soft-img" src="/images/1on1/step-meet.webp" width="1400" height="803" alt="שולחן היצירה בסטודיו עם שני כיסאות, נייר וצבעים"></figure>
+            <figure class="jr-soft jr-step-1 jr-bloom-wrap rv"><img class="jr-bloom-pigment" src="/images/1on1/wash-teal.webp" alt="" aria-hidden="true" style="--rot:8deg;--op:.6;"><img loading="lazy" class="jr-soft-img" src="/images/1on1/step-meet.webp" width="1400" height="803" alt="שולחן היצירה בסטודיו עם שני כיסאות, נייר וצבעים"></figure>
             <div><b>נפגשים</b><p>אצלי בסטודיו או אצלך בבית, עם כל חומרי היצירה.</p></div>
           </li>
           <li class="rv">
-            <figure class="jr-soft jr-step-2 jr-bloom-wrap rv"><img class="jr-bloom-pigment" src="/images/1on1/wash-warm.webp" alt="" aria-hidden="true" style="--rot:-14deg;--op:.6;"><img class="jr-soft-img" src="/images/1on1/step-imagine.webp" width="960" height="667" alt="ציור פסטל של צורות זורמות וצבעוניות"></figure>
+            <figure class="jr-soft jr-step-2 jr-bloom-wrap rv"><img class="jr-bloom-pigment" src="/images/1on1/wash-warm.webp" alt="" aria-hidden="true" style="--rot:-14deg;--op:.6;"><img loading="lazy" class="jr-soft-img" src="/images/1on1/step-imagine.webp" width="960" height="667" alt="ציור פסטל של צורות זורמות וצבעוניות"></figure>
             <div><b>מתחילים מדמיון</b><p>רגע של שקט, ומשם הדרך נפתחת.</p></div>
           </li>
           <li class="rv">
-            <figure class="jr-soft jr-step-3 jr-bloom-wrap rv"><img class="jr-bloom-pigment" src="/images/1on1/wash-teal.webp" alt="" aria-hidden="true" style="--rot:168deg;--op:.6;"><img class="jr-soft-img" src="/images/1on1/step-paint.webp" width="1400" height="933" alt="ידיים מציירות דיוקן בצבעי מים"></figure>
+            <figure class="jr-soft jr-step-3 jr-bloom-wrap rv"><img class="jr-bloom-pigment" src="/images/1on1/wash-teal.webp" alt="" aria-hidden="true" style="--rot:168deg;--op:.6;"><img loading="lazy" class="jr-soft-img" src="/images/1on1/step-paint.webp" width="1400" height="933" alt="ידיים מציירות דיוקן בצבעי מים"></figure>
             <div><b>נותנים לצבע לדבר</b><p>מים, צבע ונייר. אין נכון ואין לא נכון.</p></div>
           </li>
         </ol>
@@ -1526,9 +1552,9 @@ body { font-size: clamp(17px, .5vw + 13.6px, 19px); line-height: 1.68; }
         <h2 class="jr-gtitle rv" id="h-gal">מעבודותיי</h2>
         <p class="jr-gsub rv" style="--d:60ms">ציורים מקוריים בעבודת יד מהסטודיו</p>
         <div class="jr-frames">
-          <figure class="rv" style="--d:80ms"><div class="jr-frame"><div class="jr-mat"><img src="/images/color/dragon-bloom.webp" width="1000" height="1388" alt="ציור: Dragon Bloom"></div></div><figcaption>Dragon Bloom</figcaption></figure>
-          <figure class="rv" style="--d:160ms"><div class="jr-frame"><div class="jr-mat"><img src="/images/artworks/dreaming-reality+WEB.webp" width="1000" height="1387" alt="ציור: Dreaming Reality"></div></div><figcaption>Dreaming Reality</figcaption></figure>
-          <figure class="rv" style="--d:240ms"><div class="jr-frame"><div class="jr-mat"><img src="/images/artworks/moon-cycle-of-healing+WEB.webp" width="1000" height="1358" alt="ציור: Moon Cycle Of Healing"></div></div><figcaption>Moon Cycle Of Healing</figcaption></figure>
+          <figure class="rv" style="--d:80ms"><div class="jr-frame"><div class="jr-mat"><img loading="lazy" src="/images/color/dragon-bloom.webp" width="1000" height="1388" alt="ציור: Dragon Bloom"></div></div><figcaption>Dragon Bloom</figcaption></figure>
+          <figure class="rv" style="--d:160ms"><div class="jr-frame"><div class="jr-mat"><img loading="lazy" src="/images/artworks/dreaming-reality+WEB.webp" width="1000" height="1387" alt="ציור: Dreaming Reality"></div></div><figcaption>Dreaming Reality</figcaption></figure>
+          <figure class="rv" style="--d:240ms"><div class="jr-frame"><div class="jr-mat"><img loading="lazy" src="/images/artworks/moon-cycle-of-healing+WEB.webp" width="1000" height="1358" alt="ציור: Moon Cycle Of Healing"></div></div><figcaption>Moon Cycle Of Healing</figcaption></figure>
         </div>
         
         <p class="jr-glink rv" style="--d:280ms"><a href="/he/#gallery">לגלריה המלאה באתר</a></p>

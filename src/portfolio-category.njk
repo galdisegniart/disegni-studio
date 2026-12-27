@@ -1,26 +1,32 @@
 ---
 layout: base.njk
-activeNav: "פורטפוליו"
 pagination:
-  data: pages.portfolio.categories
+  data: portfolioPages
   size: 1
-  alias: category
+  alias: entry
   addAllPagesToCollections: true
-permalink: "/portfolio/{{ category.slug }}/index.html"
+permalink: "{{ entry.locale | localePrefix }}/portfolio/{{ entry.category.slug }}/index.html"
 eleventyComputed:
-  title: "{{ category.title }} | גל דִּיסֵנִי"
-  description: "{{ category.title }} — מבחר יצירות מאת גל דִּיסֵנִי."
+  title: "{{ entry.category.title | safe }} | {{ (site | localize(entry.locale)).brand | safe }}"
+  description: "{{ entry.category.description | safe }}"
+  ogImage: "{{ entry.category.image }}"
+  locale: "{{ entry.locale }}"
+  activeNav: "{{ 'Portfolio' if entry.locale == 'en' else 'פורטפוליו' }}"
 ---
-{% set categoryArtworks = artworks | artworksBySlugs(category.artworks) %}
+{% set category = entry.category %}
+{% set locale = entry.locale %}
+{% set isEn = locale == "en" %}
+{% set prefix = locale | localePrefix %}
+{% set categoryArtworks = artworks | localizeAll(locale) | artworksBySlugs(category.artworks) %}
 {% set crumbs = [
-  { label: "בית", href: "/" },
-  { label: "פורטפוליו", href: "/portfolio/" },
+  { label: "Home" if isEn else "בית", href: "/" },
+  { label: "Portfolio" if isEn else "פורטפוליו", href: "/portfolio/" },
   { label: category.title }
 ] %}
 {% include "partials/breadcrumbs.njk" %}
 
 <header class="portfolio-collection-heading">
-  <a class="portfolio-back-link" href="/portfolio/">→ חזרה לגלריה</a>
+  <a class="portfolio-back-link" href="{{ prefix }}/portfolio/"><span class="dir-arrow" aria-hidden="true">→</span> {{ "Back to Gallery" if isEn else "חזרה לגלריה" }}</a>
   <h1>{{ category.title }}</h1>
   <p>{{ category.description }}</p>
 </header>
@@ -29,7 +35,7 @@ eleventyComputed:
   <div class="gallery-editorial home-art-grid">
     {% for artwork in categoryArtworks %}
     <article class="gallery-item">
-      <a class="gallery-link" href="/products/{{ artwork.slug }}/">
+      <a class="gallery-link" href="{{ prefix }}/products/{{ artwork.slug }}/">
         <span class="gallery-frame"><img src="{{ artwork.thumb or artwork.image }}" alt="{{ artwork.alt }}" loading="lazy"></span>
         <span>{{ artwork.name }}</span>
       </a>

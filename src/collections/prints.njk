@@ -11,8 +11,8 @@ scripts:
   - /js/catalog-filter.js
   - /js/mark-list.js
 eleventyComputed:
-  title: "{{ (pages.prints | localize(locale)).title }}"
-  description: "{{ (pages.prints | localize(locale)).metaDescription }}"
+  title: "{{ (pages.prints | localize(locale)).title | safe }}"
+  description: "{{ (pages.prints | localize(locale)).metaDescription | safe }}"
   activeNav: "{{ 'Prints' if locale == 'en' else 'הדפסים' }}"
 ---
 {% include "partials/category-strip.njk" %}

@@ -11,8 +11,8 @@ scripts:
   - /js/share.js
   - /js/product-gallery.js
 eleventyComputed:
-  title: "{{ entry.item.name }} | גל דִּיסֵנִי"
-  description: "{{ entry.item.name }}, {{ entry.item.description }}"
+  title: "{{ entry.item.name | safe }} | {{ (site | localize(entry.locale)).brand | safe }}"
+  description: "{{ entry.item.name | safe }}, {{ entry.item.description | safe }}"
   ogImage: "{{ entry.item.image }}"
   locale: "{{ entry.locale }}"
   activeNav: "{{ 'Shop' if entry.locale == 'en' else 'חנות' }}"
@@ -31,7 +31,7 @@ eleventyComputed:
   "image": "{{ site.siteUrl }}{{ item.image }}",
   "description": {{ (item.name ~ ", " ~ item.description) | dump | safe }},
   "url": "{{ site.siteUrl }}{{ page.url }}",
-  "brand": { "@id": "{{ site.siteUrl }}/#person" },
+  "brand": { "@type": "Brand", "name": {{ (site | localize(locale)).brand | dump | safe }} },
   "offers": {
     "@type": "AggregateOffer",
     "priceCurrency": "ILS",
