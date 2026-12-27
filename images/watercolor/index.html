@@ -57,6 +57,22 @@ body { background: var(--bg); color: var(--ink); font-family: Assistant, system-
 .bar p.feel { font-size: 16px; opacity: .85; text-wrap: balance; }
 .bar p { width: 100%; margin: 0; text-align: center; font-size: 17px; }
 .bar button { font: 600 16px Assistant, sans-serif; min-height: 44px; padding: 4px 20px; border-radius: 40px; border: 1px solid rgba(243,230,211,.45); background: transparent; color: var(--ink); cursor: pointer; }
+
+/* draft 6: the things lie straight on the page's paper, cut out of the cloth with watercolor edges */
+:root { --bg: transparent; --ink: #23363d; color-scheme: normal; }
+html, body { background: transparent; }
+.wrap { max-width: 1060px; padding: 10px 3% 0; box-sizing: border-box; }
+.scene { overflow: visible; background: url(/images/1on1/shadow-table-wide.webp?v=2) center / 100% 100% no-repeat; }
+.scene #photo { -webkit-mask: url(/images/1on1/mask-table-wide.webp?v=2) center / 100% 100% no-repeat; mask: url(/images/1on1/mask-table-wide.webp?v=2) center / 100% 100% no-repeat; }
+@media (max-width: 700px) {
+  .scene { background-image: url(/images/1on1/shadow-table-tall.webp?v=2); }
+  .scene #photo { -webkit-mask-image: url(/images/1on1/mask-table-tall.webp?v=2); mask-image: url(/images/1on1/mask-table-tall.webp?v=2); }
+}
+.tag, #chosen { color: #23363d; text-shadow: none; background: rgba(252, 249, 242, .92); box-shadow: 0 1px 5px rgba(35, 54, 61, .25); }
+.tag[aria-pressed="true"] { border-color: #2f6672; }
+.bar { gap: 6px 26px; padding-block: 14px 8px; }
+.bar .brushpick, .bar p.feel { display: none; }
+.bar button { border: 0; border-radius: 0; padding: 4px 6px; color: #2f6672; text-decoration: underline; text-decoration-color: rgba(47, 102, 114, .4); text-underline-offset: 7px; }
 </style>
 <div class="wrap">
   <div class="scene" id="scene">
@@ -189,7 +205,7 @@ body { background: var(--bg); color: var(--ink); font-family: Assistant, system-
     ['לבן', 180, 818, [255, 255, 255]], ['צהוב', 314, 818, [244, 190, 18]], ['כתום', 446, 818, [236, 138, 14]]
   ];
   var WHITE = 12, FIRST = 7;
-  var pigments = PANS.map(function (p) { return p[3].map(function (v) { return -Math.log(v / 255); }); });
+  var pigments = PANS.map(function (p) { return p[3].map(function (v) { return -Math.log(Math.max(v, 4) / 255); }); });   // a channel of 0 would be infinite and paint pink
   var white = pigments[WHITE], current = FIRST, lastColour = FIRST, tool = 'wet', alive = 0, dirty = false;
 
   function lighten(i, amount) {
@@ -363,8 +379,9 @@ body { background: var(--bg); color: var(--ink); font-family: Assistant, system-
   function mark() {
     var pick = $('pick'), tag = $('chosen'), on = current >= 0;
     pick.hidden = !on; $('jarRing').hidden = on;
-    tag.querySelector('span').textContent = on ? PANS[current][0] : 'מים נקיים';
-    tag.querySelector('i').style.background = on ? 'rgb(' + PANS[current][3].join(',') + ')' : 'linear-gradient(135deg,#fff,#bcd8e4)';
+    var mixed = on && held[tool] && held[tool].mixed;
+    tag.querySelector('span').textContent = on ? PANS[current][0] + (mixed ? ', מעורבב' : '') : 'מים נקיים';
+    tag.querySelector('i').style.background = on ? 'rgb(' + (mixed ? shade(held[tool]) : PANS[current][3]).join(',') + ')' : 'linear-gradient(135deg,#fff,#bcd8e4)';
     if (on) { var x = PANS[current][1], y = PANS[current][2]; box(pick, x - 55, y - 50, x + 55, y + 50); centre(pick, x, y); }
     if (on && marked !== current) { pick.classList.remove('new'); void pick.offsetWidth; pick.classList.add('new'); }
     marked = current;
