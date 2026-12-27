@@ -1,324 +1,1369 @@
 ---
-layout: base-bare.njk
 locale: he
 permalink: "/he/workshops/1-on-1-sessions/index.html"
-title: "לא צריך לדעת לצייר | DISEGNI"
-description: "מפגשים פרטניים של תרפיה באמנות, אצלי בסטודיו או אצלך בבית. לא צריך לדעת לצייר, רק לתת לצבע לדבר."
-noindex: true
-noAltLocale: true
 eleventyExcludeFromCollections: true
 ---
+{% set waMsg = "היי גל, הגעתי מהעמוד ואשמח לשמוע על מפגשי הציור." %}
+{% set waAfterPaintMsg = "היי גל, התנסיתי בשולחן צבעי המים באתר ואשמח לשמוע על מפגשי הציור האישיים." %}
+{% set shareMsg = "מפגשי צבעי מים אישיים https://disegni.studio/he/workshops/1-on-1-sessions/" %}
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>לא צריך לדעת לצייר | גל דִּיסֵנִי</title>
+<meta name="description" content="מפגשים פרטניים של תרפיה באמנות, אצלי בסטודיו או אצלך בבית. לא צריך לדעת לצייר, רק לתת לצבע לדבר.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="{{ site.siteUrl }}/he/workshops/1-on-1-sessions/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="{{ (site | localize('he')).brand }}">
+<meta property="og:title" content="לא צריך לדעת לצייר | גל דִּיסֵנִי">
+<meta property="og:description" content="מפגשים פרטניים של תרפיה באמנות, אצלי בסטודיו או אצלך בבית. לא צריך לדעת לצייר, רק לתת לצבע לדבר.">
+<meta property="og:url" content="{{ site.siteUrl }}/he/workshops/1-on-1-sessions/">
+<meta property="og:image" content="{{ site.siteUrl }}/images/color/hands-painting.jpg">
+<meta name="twitter:card" content="summary_large_image">
+{% include "partials/schema-org.njk" %}
+{% if site.gaMeasurementId %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.gaMeasurementId }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ site.gaMeasurementId }}');
+</script>
+{% endif %}
+{% if site.metaPixelId %}
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '{{ site.metaPixelId }}');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={{ site.metaPixelId }}&ev=PageView&noscript=1"></noscript>
+{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@400;500;600;700&family=Gveret+Levin&display=swap" rel="stylesheet">
 <style>
-  .jr { --brown: #5a2d05; --soft: #7a4a1d; --paper: #fbf6ee; --blue: #bcd3e6; --peach: #f1cdb4; --rose: #e7a77c; --cream: #fff3e2;
-    background: var(--paper); color: var(--brown); direction: rtl; font-family: var(--sans); overflow-x: hidden; line-height: 1.75; font-size: 1.25rem; }
-  .jr *:focus-visible { outline: 4px solid #1d5fa8; outline-offset: 3px; border-radius: 4px; }
-  .jr-in { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 5vw; box-sizing: border-box; }
-  .jr h1, .jr h2, .jr h3 { margin: 0; font-family: inherit; }
+:root {
+  --brown: #4c2405;
+  --ink: #3a1d06;
+  --soft: #754a24;
+  --paper: #faf4ea;
+  --cream: #fffaf2;
+  --blue: #d7e6f2;
+  --peach: #f3d7c1;
+  --rose: #d98d5f;
+  --amber: #f2be6b;
+  --espresso: #2c1506;
+  --espresso-deep: #1e0e04;
+  --disp: "Rubik", "Assistant", "Segoe UI", sans-serif;
+  --sans: "Assistant", "Heebo", "Segoe UI", sans-serif;
+  --hand: "Gveret Levin", "Rubik", sans-serif;
+}
 
-  /* a full screen opening, the hands, large */
-  .jr-hero { position: relative; min-height: calc(100svh - 60px); display: flex; align-items: flex-end; color: #fff6ea; overflow: hidden; background: #2a1606; }
-  .jr-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 38% center; }
-  .jr-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(25,11,2,.92) 0%, rgba(25,11,2,.55) 50%, rgba(25,11,2,.1) 85%); }
-  .jr-hero .jr-in { position: relative; z-index: 2; padding-bottom: 8vh; padding-top: 18vh; }
-  .jr-hero h1 { font-size: clamp(2.3rem, 9.5vw, 8rem); line-height: 1.02; font-weight: 700; color: #fff6ea; text-shadow: 0 2px 24px rgba(0,0,0,.4); margin-bottom: 22px; }
-  .jr-hero p { font-size: clamp(1.3rem, 3vw, 2rem); margin: 0 0 30px; max-width: 20em; }
-  .jr-btns { display: flex; gap: 14px; flex-wrap: wrap; }
-  .jr-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px 36px; border-radius: 40px; background: #fff6ea; color: #3b1c03; font: 700 1.2rem var(--sans); text-decoration: none; border: 3px solid #fff6ea; }
-  .jr-btn.alt { background: transparent; color: #fff6ea; }
-  .jr-btn:hover { filter: brightness(.95); }
-  .jr-light .jr-btn, .jr-end .jr-btn { background: #5a2d05; color: #fff3e2; border-color: #5a2d05; }
-  .jr-light .jr-btn.alt, .jr-end .jr-btn.alt { background: transparent; color: #5a2d05; }
-  .jr-cue { position: absolute; z-index: 2; bottom: 14px; left: 50%; transform: translateX(-50%); color: #fff6ea; font-size: 1.8rem; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  direction: rtl;
+  font: 400 clamp(18px, 1.15vw + 14px, 21px)/1.7 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1, h2, h3, p, figure, blockquote, ul, ol { margin: 0; }
+h1, h2, h3 { font-family: var(--disp); font-weight: 500; text-wrap: balance; }
+p { text-wrap: pretty; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #1d5fa8; outline-offset: 3px; border-radius: 6px; }
 
-  /* scenes */
-  .jr-band { position: relative; padding: 14vh 0; }
-  .jr-band.paper { background: var(--paper); }
-  .jr-band.blue { background: linear-gradient(#f0f6fb, #d4e4f1 50%, #f0f6fb); }
-  .jr-band.peach { background: linear-gradient(#fbf1e6, #f3d5bf 50%, #fbf1e6); }
-  .jr-band.dark { background: radial-gradient(ellipse 80% 60% at 20% 20%, #7a4010, transparent 70%), #321803; color: #fff1dc; }
-  .jr-kicker { font-size: 1.05rem; letter-spacing: .06em; color: var(--soft); margin: 0 0 18px; font-weight: 600; }
-  .jr-dark .jr-kicker { color: var(--rose); }
-  .jr h2.jr-big { font-size: clamp(2.1rem, 6vw, 4.8rem); line-height: 1.2; font-weight: 700; margin: 0 0 30px; }
-  .jr-p { font-size: clamp(1.25rem, 2.6vw, 1.85rem); max-width: 28em; margin: 0 0 22px; }
-  .jr-split { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: center; }
-  .jr-split.rev .jr-pic { order: -1; }
-  .jr-pic { margin: 0; }
-  .jr-pic img { width: 100%; display: block; aspect-ratio: 4/5; object-fit: cover; border-radius: 4px; box-shadow: 0 18px 50px rgba(40,20,0,.35); }
-  .jr-pic.wide img { aspect-ratio: 3/2; }
-  .jr-quote { font-size: clamp(1.8rem, 4.6vw, 3.6rem); line-height: 1.3; font-weight: 700; margin: 34px 0; padding-right: 24px; border-right: 6px solid var(--rose); }
+.skip-link {
+  position: fixed;
+  top: -100px;
+  right: 16px;
+  z-index: 200;
+  background: var(--espresso);
+  color: var(--cream);
+  padding: 12px 20px;
+  border-radius: 999px;
+  font: 700 16px var(--sans);
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+  transition: top .2s;
+}
+.skip-link:focus { top: 14px; }
 
-  /* what people say */
-  .jr-voice { margin: 0 0 40px; }
-  .jr-voice blockquote { margin: 0; font-size: clamp(1.7rem, 4.2vw, 3.2rem); line-height: 1.35; font-weight: 600; }
-  .jr-voice figcaption, .jr-small figcaption { margin-top: 16px; font-size: 1.15rem; color: var(--soft); }
-  .jr-small { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; }
-  .jr-small figure { margin: 0; background: rgba(255,255,255,.6); padding: 26px; border-radius: 6px; }
-  .jr-small blockquote { margin: 0; font-size: 1.4rem; line-height: 1.6; }
+.jr { position: relative; overflow-x: clip; }
+.jr-in {
+  width: min(1140px, 100% - 40px);
+  margin-inline: auto;
+  position: relative;
+  z-index: 2;
+}
+.jr-narrow { max-width: 780px; margin-inline: auto; }
 
-  /* the facts about me */
-  .jr-facts { list-style: none; padding: 0; margin: 28px 0 0; }
-  .jr-facts li { padding: 14px 34px 14px 0; position: relative; font-size: clamp(1.15rem, 2.2vw, 1.5rem); }
-  .jr-facts li::before { content: ""; position: absolute; right: 0; top: 28px; width: 18px; height: 6px; border-radius: 3px; background: var(--rose); }
+/* minimal studio header (no store nav, no search, no cart) */
+.jr-top {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  z-index: 10;
+  padding: 16px 0;
+  background: linear-gradient(to bottom, rgba(22, 10, 2, .68), rgba(22, 10, 2, 0));
+}
+.jr-top-in {
+  width: min(1140px, 100% - 40px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #fff6ea;
+}
+.jr-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+  color: #fff6ea;
+}
+.jr-brand strong {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: 1.12rem;
+  letter-spacing: .01em;
+}
+.jr-brand span {
+  font-size: .92rem;
+  color: rgba(255, 244, 228, .82);
+}
+.jr-top-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: .95rem;
+}
+.jr-top-links a {
+  text-decoration: none;
+  color: rgba(255, 246, 234, .92);
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background .2s, color .2s;
+}
+.jr-top-links a:hover {
+  background: rgba(255, 246, 234, .14);
+  color: #fff;
+}
+.jr-top-tel {
+  border: 1px solid rgba(255, 246, 234, .34);
+  font-weight: 600;
+  direction: ltr;
+}
 
-  .jr-steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5vw; }
-  .jr-steps li { font-size: clamp(1.15rem, 2.2vw, 1.5rem); }
-  .jr-steps b { display: block; font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.25; margin-bottom: 8px; }
-  .jr-steps .n { display: block; font-size: clamp(4rem, 9vw, 7.5rem); line-height: 1; color: var(--rose); font-weight: 300; }
+/* hero */
+.jr-hero {
+  position: relative;
+  min-height: min(86svh, 760px);
+  display: flex;
+  align-items: flex-end;
+  color: #fff6ea;
+  overflow: hidden;
+  background: var(--espresso-deep);
+}
+.jr-hero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 36% 45%;
+}
+.jr-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 70% at 85% 90%, rgba(28, 12, 3, .88), transparent 72%),
+    linear-gradient(to top, rgba(24, 11, 3, .93) 0%, rgba(24, 11, 3, .58) 52%, rgba(24, 11, 3, .26) 100%);
+}
+.jr-hero .jr-in {
+  padding-top: 112px;
+  padding-bottom: clamp(56px, 8vh, 88px);
+}
+.jr-hero-kicker {
+  display: inline-block;
+  font-size: .95rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--amber);
+  margin-bottom: 14px;
+}
+.jr-hero h1 {
+  font-size: clamp(2.15rem, 5.8vw, 4.65rem);
+  line-height: 1.1;
+  font-weight: 600;
+  color: #fff8ee;
+  text-shadow: 0 3px 28px rgba(15, 6, 1, .45);
+  margin-bottom: 18px;
+}
+.jr-hero-sub {
+  font-size: clamp(1.12rem, 2.2vw, 1.48rem);
+  line-height: 1.55;
+  max-width: 28em;
+  color: rgba(255, 246, 234, .94);
+  margin-bottom: 28px;
+}
+.jr-hero-note {
+  margin-top: 16px;
+  font-size: .92rem;
+  color: rgba(255, 240, 220, .82);
+}
 
-  .jr-strip { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .jr-strip img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+/* buttons */
+.jr-btns { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.jr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 13px 32px;
+  border-radius: 36px 44px 34px 46px / 44px 36px 46px 34px;
+  background: radial-gradient(120% 160% at 30% 10%, #fff4db, #f8d493 52%, #eaa456);
+  color: #2c1403;
+  font: 700 1.08rem/1.2 var(--sans);
+  text-decoration: none;
+  border: 2px solid transparent;
+  box-shadow: 0 10px 30px rgba(20, 8, 1, .28);
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+.jr-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(20, 8, 1, .36);
+  filter: brightness(1.03);
+}
+.jr-btn.alt {
+  background: rgba(255, 248, 238, .12);
+  color: #fff6ea;
+  border-color: rgba(255, 246, 234, .75);
+  box-shadow: none;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.jr-btn.alt:hover {
+  background: rgba(255, 248, 238, .22);
+}
+.jr-btn-dark {
+  background: var(--brown);
+  color: var(--cream);
+  border-color: var(--brown);
+  box-shadow: 0 10px 26px rgba(76, 36, 5, .22);
+}
+.jr-btn-dark:hover {
+  background: #3d1c03;
+  box-shadow: 0 14px 32px rgba(76, 36, 5, .3);
+}
+.jr-btn-dark.alt {
+  background: var(--cream);
+  color: var(--brown);
+  border-color: rgba(76, 36, 5, .55);
+  box-shadow: none;
+}
+.jr-btn-dark.alt:hover {
+  background: #fff;
+  border-color: var(--brown);
+}
+.jr-btn svg { width: 19px; height: 19px; flex: none; }
 
-  details { border-bottom: 1px solid rgba(90,45,5,.3); }
-  summary { cursor: pointer; padding: 22px 0; font-weight: 700; font-size: clamp(1.4rem, 3vw, 2.1rem); list-style: none; min-height: 48px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; float: left; font-size: 2.2rem; line-height: 1; }
-  details[open] summary::after { content: "\2212"; }
-  details p { margin: 0; padding: 0 0 24px; font-size: clamp(1.2rem, 2.4vw, 1.6rem); max-width: 30em; }
+/* organic curved dividers */
+.jr-wave {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(26px, 3.8vw, 52px);
+  margin-top: -1px;
+  pointer-events: none;
+}
 
-  .jr-end { text-align: center; padding: 14vh 0; background: linear-gradient(var(--paper), #f1d9c6 40%, var(--blue)); }
-  .jr-end .jr-btns { justify-content: center; }
-  .jr-end .jr-p { margin-left: auto; margin-right: auto; }
-  .jr-area { font-size: 1.3rem; margin: 30px 0 0; }
-  .jr-share, .jr-a11y { display: inline-block; margin-top: 18px; color: var(--brown); font-size: 1.2rem; text-decoration: underline; padding: 8px 4px; }
-  .jr-sign { font-size: 1.6rem; margin: 30px 0 0; font-weight: 700; }
+/* bands & paper textures */
+.jr-band {
+  position: relative;
+  padding: clamp(60px, 7vw, 102px) 0;
+}
+.jr-band.paper {
+  background:
+    radial-gradient(ellipse 65% 45% at 92% 14%, rgba(235, 179, 134, .18), transparent 68%),
+    var(--paper) url(/signs/assets/paper.webp) 0 0 / 512px;
+}
+.jr-band.wash {
+  background:
+    radial-gradient(ellipse 60% 45% at 15% 15%, rgba(231, 150, 110, .32), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 88% 82%, rgba(154, 194, 228, .38), transparent 70%),
+    #f9efe2 url(/signs/assets/paper.webp) 0 0 / 512px;
+}
+.jr-band.peach {
+  background:
+    radial-gradient(ellipse 70% 50% at 82% 12%, rgba(235, 165, 120, .3), transparent 72%),
+    radial-gradient(ellipse 60% 50% at 14% 88%, rgba(246, 206, 166, .42), transparent 70%),
+    #f7e6d6 url(/signs/assets/paper.webp) 0 0 / 512px;
+}
+.jr-band.blue {
+  background:
+    radial-gradient(ellipse 70% 55% at 18% 18%, rgba(164, 202, 232, .42), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 86% 84%, rgba(239, 198, 162, .26), transparent 70%),
+    #edf4fa url(/signs/assets/paper.webp) 0 0 / 512px;
+}
+.jr-band.dark {
+  background:
+    radial-gradient(ellipse 75% 60% at 18% 18%, rgba(145, 76, 24, .52), transparent 68%),
+    radial-gradient(ellipse 65% 50% at 85% 88%, rgba(110, 56, 18, .32), transparent 66%),
+    var(--espresso);
+  color: #fff3e3;
+}
 
-  /* a slim call bar that stays on the phone */
+.jr-kicker {
+  font-size: .95rem;
+  letter-spacing: .05em;
+  color: var(--soft);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+.jr-band.dark .jr-kicker { color: var(--amber); }
 
-  .jr-hero-sub { font-size: clamp(1.4rem, 3.4vw, 2.3rem) !important; line-height: 1.45; max-width: 22em !important; }
-  .jr-tel { margin: 14px 0 0; font-size: 1.3rem; } .jr-tel a { color: #fff6ea; font-weight: 700; }
-  .jr-center { text-align: center; } .jr-center .jr-p { margin-left: auto; margin-right: auto; }
-  .jr-band.wash { background:
-      radial-gradient(ellipse 60% 40% at 15% 12%, rgba(231,150,110,.45), transparent 70%),
-      radial-gradient(ellipse 55% 45% at 90% 85%, rgba(150,190,225,.55), transparent 70%),
-      linear-gradient(#fdf3e6, #f6e6d4); }
-  .jr-pic.tall img { aspect-ratio: 3/4; object-position: 50% 30%; }
-  .jr-pic.wide img { aspect-ratio: 16/10; object-position: 50% 50%; }
-  .jr-voices .jr-voice { max-width: 880px; margin: 40px auto 56px; text-align: center; position: relative; }
-  .jr-mark { display: block; font-size: 6rem; line-height: .6; color: var(--rose); font-family: Georgia, serif; height: 3rem; }
-  .jr-voice blockquote { font-size: clamp(1.7rem, 4vw, 2.8rem) !important; line-height: 1.45 !important; font-weight: 600; }
-  .jr-voice figcaption { font-size: 1.2rem; margin-top: 18px; color: var(--soft); }
-  .jr-small { gap: 28px !important; }
-  .jr-small figure { background: #fffaf3 !important; padding: 34px 28px 26px !important; border-radius: 14px !important; box-shadow: 0 10px 30px rgba(120,60,10,.12); text-align: center; }
-  .jr-small blockquote { font-size: 1.35rem !important; line-height: 1.65 !important; }
-  .jr-small figcaption { font-weight: 700; font-size: 1.15rem !important; } .jr-small figcaption span { font-weight: 400; font-size: 1rem; color: var(--soft); }
-  .jr-gallery { background: linear-gradient(#fbf6ee, #efe3d3); padding: 12vh 0; }
-  .jr-gtitle { font-size: clamp(2rem, 5vw, 3.6rem); text-align: center; margin: 0 0 40px !important; }
-  .jr-frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; }
-  .jr-frames figure { margin: 0; text-align: center; }
-  .jr-frame { background: #fffdf8; padding: 5%; box-shadow: 0 14px 40px rgba(60,30,5,.28); }
-  .jr-frame img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
-  .jr-frames figcaption { margin-top: 14px; font-size: 1.1rem; color: var(--soft); direction: ltr; }
-  .jr-glink { text-align: center; margin: 36px 0 0; } .jr-glink a { color: var(--brown); font-size: 1.3rem; font-weight: 600; padding: 10px; }
-  @media (max-width: 760px) { .jr-frames { grid-template-columns: 1fr; gap: 28px; } }
+.jr h2.jr-big {
+  font-size: clamp(1.68rem, 3.4vw, 2.85rem);
+  line-height: 1.24;
+  font-weight: 500;
+  margin-bottom: 22px;
+}
+.jr-p {
+  font-size: clamp(1.06rem, 1.5vw, 1.26rem);
+  line-height: 1.72;
+  max-width: 34em;
+  margin-bottom: 16px;
+}
+.jr-p:last-child { margin-bottom: 0; }
+.jr-center { text-align: center; }
+.jr-center .jr-p { margin-inline: auto; }
 
-  .jr-band.dark .jr-kicker { color: #f3b48a; }
-  .jr-band.dark .jr-btn { background: #fff6ea; color: #3b1c03; }
-  .jr-split { align-items: stretch !important; }
-  .jr-pic { display: flex; align-self: stretch; }
-  .jr-pic img, .jr-pic.tall img, .jr-pic.wide img { aspect-ratio: auto !important; width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
-  .jr-split > div { align-self: center; }
-  @media (max-width: 760px) { .jr-pic img, .jr-pic.tall img, .jr-pic.wide img { height: auto; aspect-ratio: 4/3 !important; min-height: 0; } }
-  .jr-try { background: #17100a; padding: 8vh 0 4vh; text-align: center; }
-  .jr-trytitle { color: #f3e6d3; font-size: clamp(2rem, 5vw, 3.6rem); margin: 0 0 28px !important; padding: 0 16px; }
-  #jr-table { display: block; width: 100%; max-width: min(940px, max(560px, calc((100vh - 210px) * 1.16))); margin: 0 auto; border: 0; height: 900px; background: #17100a; }
-  .jr-bar { display: none; }
-  @media (max-width: 760px) {
-    .jr-bar { display: flex; position: fixed; bottom: 0; right: 0; left: 0; z-index: 50; gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: rgba(251,246,238,.97); box-shadow: 0 -4px 18px rgba(40,20,0,.2); }
-    .jr-bar a { flex: 1; min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 30px; font: 700 1.1rem var(--sans); text-decoration: none; background: #5a2d05; color: #fff3e2; }
-    .jr-bar a.alt { background: transparent; color: #5a2d05; border: 3px solid #5a2d05; }
-    .jr { padding-bottom: 76px; }
-    .jr-split, .jr-small, .jr-steps { grid-template-columns: 1fr; }
-    .jr-split.rev .jr-pic { order: 0; }
-    .jr-pic img { aspect-ratio: 4/3; }
-    .jr-band { padding: 10vh 0; }
+/* splits & warm organic image framing */
+.jr-split {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  gap: clamp(32px, 5vw, 68px);
+  align-items: center;
+}
+.jr-split.media-first {
+  grid-template-columns: .92fr 1.08fr;
+}
+
+.jr-photo-card {
+  position: relative;
+  margin: 0;
+  padding: 12px;
+  background: linear-gradient(145deg, rgba(255, 248, 238, .96), rgba(242, 229, 210, .92));
+  border-radius: 14px;
+  box-shadow: 0 22px 48px rgba(18, 7, 1, .36), 0 4px 12px rgba(18, 7, 1, .2);
+}
+.jr-photo-card img {
+  width: 100%;
+  aspect-ratio: 4/4.3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Gal portrait with soft watercolor splash (inspired by /signs/) */
+.jr-portrait-wrap {
+  position: relative;
+  margin: 0;
+  padding: 18px;
+}
+.jr-portrait-wrap .jr-splash {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 124%;
+  max-width: none;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  opacity: .72;
+  pointer-events: none;
+  z-index: 0;
+}
+.jr-portrait-frame {
+  position: relative;
+  z-index: 1;
+  background: #fffcf6;
+  padding: 12px;
+  border-radius: 16px;
+  box-shadow: 0 22px 46px rgba(74, 36, 6, .18), 0 4px 12px rgba(74, 36, 6, .08);
+  border: 1px solid rgba(90, 45, 5, .1);
+}
+.jr-portrait-frame img {
+  width: 100%;
+  aspect-ratio: 4/4.6;
+  object-fit: cover;
+  object-position: 38% 28%;
+  border-radius: 10px;
+}
+
+/* pull quote in dark band */
+.jr-quote {
+  font-family: var(--disp);
+  font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+  line-height: 1.38;
+  font-weight: 500;
+  margin: 26px 0;
+  padding: 6px 22px 6px 0;
+  border-right: 4px solid var(--amber);
+  color: #ffe8c2;
+  max-width: 28em;
+}
+
+/* interactive watercolor table + post-painting CTA */
+.jr-try {
+  position: relative;
+  background:
+    radial-gradient(ellipse 70% 42% at 50% 8%, rgba(122, 68, 28, .28), transparent 72%),
+    #17100a;
+  padding: clamp(52px, 6vw, 78px) 0 clamp(46px, 5vw, 68px);
+  text-align: center;
+  color: #f4e7d4;
+}
+.jr-try .jr-kicker { color: var(--amber); margin-bottom: 8px; }
+.jr-trytitle {
+  color: #faf0e1;
+  font-size: clamp(1.85rem, 4vw, 3rem);
+  line-height: 1.18;
+  margin-bottom: 10px;
+  padding: 0 16px;
+}
+.jr-trysub {
+  color: rgba(244, 231, 212, .8);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  margin: 0 auto 24px;
+  padding: 0 20px;
+  max-width: 30em;
+}
+#jr-table {
+  display: block;
+  width: 100%;
+  max-width: min(940px, max(560px, calc((100vh - 210px) * 1.16)));
+  margin: 0 auto;
+  border: 0;
+  height: 760px;
+  background: #17100a;
+}
+.jr-after-paint {
+  width: min(720px, 100% - 40px);
+  margin: 26px auto 0;
+  padding: 26px 24px 0;
+  border-top: 1px solid rgba(244, 231, 212, .16);
+}
+.jr-after-paint p {
+  font-family: var(--disp);
+  font-size: clamp(1.12rem, 2vw, 1.4rem);
+  line-height: 1.5;
+  color: #f8ecdc;
+  margin: 0 auto 18px;
+  max-width: 28em;
+}
+.jr-after-paint .jr-btns { justify-content: center; }
+
+/* testimonials (FIXED quote mark, zero overlap) */
+.jr-voices .jr-voice {
+  max-width: 820px;
+  margin: 28px auto 34px;
+  padding: clamp(26px, 3.6vw, 42px);
+  background: rgba(255, 251, 245, .86);
+  border: 1px solid rgba(90, 45, 5, .1);
+  border-radius: 20px;
+  box-shadow: 0 14px 36px rgba(96, 48, 12, .1);
+  text-align: center;
+}
+.jr-qmark {
+  display: block;
+  width: 34px;
+  height: 26px;
+  margin: 0 auto 14px;
+  color: var(--rose);
+  opacity: .72;
+}
+.jr-voice blockquote {
+  font-family: var(--disp);
+  font-size: clamp(1.24rem, 2.4vw, 1.72rem);
+  line-height: 1.52;
+  font-weight: 500;
+  color: var(--brown);
+}
+.jr-voice figcaption {
+  margin-top: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--soft);
+}
+.jr-small {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.jr-small figure {
+  margin: 0;
+  background: rgba(255, 251, 245, .88);
+  border: 1px solid rgba(90, 45, 5, .09);
+  padding: 28px 24px 24px;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(96, 48, 12, .08);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.jr-small .jr-qmark { width: 26px; height: 20px; margin-bottom: 12px; }
+.jr-small blockquote {
+  font-size: clamp(1.06rem, 1.4vw, 1.2rem);
+  line-height: 1.62;
+  color: var(--ink);
+}
+.jr-small figcaption {
+  margin-top: 16px;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--brown);
+}
+.jr-small figcaption span {
+  display: block;
+  font-weight: 400;
+  font-size: .9rem;
+  color: var(--soft);
+  margin-top: 2px;
+}
+
+/* facts about Gal */
+.jr-facts { list-style: none; padding: 0; margin: 22px 0 0; }
+.jr-facts li {
+  padding: 9px 26px 9px 0;
+  position: relative;
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  line-height: 1.58;
+}
+.jr-facts li::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 19px;
+  width: 12px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--rose);
+}
+.jr-facts-note {
+  margin-top: 16px;
+  font-size: .98rem;
+  color: var(--soft);
+}
+
+/* steps */
+.jr-steps {
+  list-style: none;
+  padding: 0;
+  margin: 30px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.jr-steps li {
+  background: rgba(255, 252, 247, .82);
+  border: 1px solid rgba(76, 36, 5, .1);
+  border-radius: 18px;
+  padding: 24px 22px;
+  box-shadow: 0 10px 26px rgba(42, 68, 92, .08);
+  font-size: 1.04rem;
+  line-height: 1.58;
+}
+.jr-steps .n {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #f7dac0, #e8aa7b);
+  color: var(--brown);
+  font: 700 1.25rem var(--disp);
+  margin-bottom: 12px;
+}
+.jr-steps b {
+  display: block;
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: 1.28rem;
+  line-height: 1.28;
+  margin-bottom: 6px;
+  color: var(--brown);
+}
+
+/* gallery with museum wood frames (matching /signs/) */
+.jr-gallery {
+  background:
+    radial-gradient(ellipse 65% 50% at 50% 0%, rgba(235, 198, 162, .22), transparent 70%),
+    #f5ecdf url(/signs/assets/paper.webp) 0 0 / 512px;
+  padding: clamp(56px, 6.5vw, 90px) 0;
+}
+.jr-gtitle {
+  font-size: clamp(1.7rem, 3.6vw, 2.75rem);
+  text-align: center;
+  margin-bottom: 34px;
+}
+.jr-frames {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 3vw, 36px);
+}
+.jr-frames figure { margin: 0; text-align: center; }
+.jr-frame {
+  position: relative;
+  padding: 12px;
+  background:
+    repeating-linear-gradient(12deg, rgba(18, 8, 2, .08) 0 2px, rgba(255, 232, 198, .03) 2px 5px),
+    linear-gradient(135deg, #6a4129 0%, #4e2c1a 50%, #321a0d 100%);
+  border-radius: 3px;
+  box-shadow:
+    0 22px 42px -12px rgba(45, 22, 6, .42),
+    0 6px 14px -4px rgba(32, 16, 4, .28),
+    inset 1px 1px 0 rgba(255, 236, 206, .2);
+}
+.jr-mat {
+  background: linear-gradient(135deg, #fbf6eb, #eee4d2);
+  padding: 12px;
+  box-shadow: inset 1.5px 1.5px 4px rgba(24, 12, 4, .34);
+}
+.jr-mat img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  box-shadow: 0 0 3px rgba(0, 0, 0, .28);
+}
+.jr-frames figcaption {
+  margin-top: 12px;
+  font-size: .98rem;
+  color: var(--soft);
+  direction: ltr;
+  font-weight: 600;
+}
+.jr-swipe-hint {
+  display: none;
+  text-align: center;
+  font-size: .88rem;
+  color: var(--soft);
+  margin-top: 12px;
+}
+.jr-glink { text-align: center; margin-top: 28px; }
+.jr-glink a {
+  display: inline-block;
+  color: var(--brown);
+  font-size: 1.08rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid rgba(90, 45, 5, .38);
+  padding-bottom: 3px;
+  transition: border-color .2s;
+}
+.jr-glink a:hover { border-color: var(--brown); }
+
+/* practical summary cards before FAQ */
+.jr-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 26px 0 44px;
+}
+.jr-info-card {
+  background: rgba(255, 251, 245, .92);
+  border: 1px solid rgba(90, 45, 5, .13);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 8px 22px rgba(76, 36, 5, .06);
+}
+.jr-info-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.jr-info-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(217, 141, 95, .2);
+  color: var(--brown);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.jr-info-ico svg { width: 18px; height: 18px; }
+.jr-info-card h3 {
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--brown);
+}
+.jr-info-card p {
+  font-size: .98rem;
+  line-height: 1.58;
+  color: var(--ink);
+}
+
+/* FAQ accordion */
+.jr-faq-wrap { margin-top: 18px; }
+.jr-faq details {
+  border-bottom: 1px solid rgba(90, 45, 5, .2);
+}
+.jr-faq details:first-of-type {
+  border-top: 1px solid rgba(90, 45, 5, .2);
+}
+.jr-faq summary {
+  cursor: pointer;
+  padding: 18px 4px;
+  font-family: var(--disp);
+  font-weight: 500;
+  font-size: clamp(1.08rem, 1.9vw, 1.34rem);
+  line-height: 1.4;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 54px;
+  color: var(--brown);
+}
+.jr-faq summary::-webkit-details-marker { display: none; }
+.jr-faq-plus {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(217, 141, 95, .18);
+  color: var(--brown);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: transform .24s ease, background .24s ease;
+}
+.jr-faq-plus svg { width: 15px; height: 15px; }
+.jr-faq details[open] .jr-faq-plus {
+  transform: rotate(45deg);
+  background: rgba(217, 141, 95, .34);
+}
+.jr-faq details p {
+  margin: 0;
+  padding: 0 4px 20px 32px;
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  line-height: 1.68;
+  max-width: 38em;
+  color: var(--ink);
+}
+
+/* closing CTA */
+.jr-end {
+  text-align: center;
+  padding: clamp(64px, 8vw, 108px) 0 42px;
+  background:
+    radial-gradient(ellipse 65% 50% at 20% 15%, rgba(242, 185, 140, .38), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(173, 206, 232, .42), transparent 72%),
+    #f6ece0 url(/signs/assets/paper.webp) 0 0 / 512px;
+}
+.jr-end .jr-btns { justify-content: center; margin-top: 24px; }
+.jr-end .jr-p { margin-inline: auto; }
+.jr-area {
+  font-size: 1rem;
+  color: var(--soft);
+  margin: 24px auto 0;
+  line-height: 1.6;
+}
+.jr-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--brown);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(76, 36, 5, .42);
+  padding: 4px 2px;
+}
+.jr-share:hover { border-color: var(--brown); }
+.jr-sign {
+  margin: 28px 0 0;
+  color: var(--brown);
+}
+.jr-sign strong {
+  display: block;
+  font-family: var(--hand);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.2vw, 2.4rem);
+  line-height: 1.15;
+}
+.jr-sign span {
+  display: block;
+  font-size: .98rem;
+  color: var(--soft);
+  margin-top: 2px;
+}
+
+/* clean landing footer (like /signs/) */
+.jr-footer {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(76, 36, 5, .14);
+  font-size: .88rem;
+  color: var(--soft);
+}
+.jr-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  margin-bottom: 10px;
+}
+.jr-footer nav a {
+  text-decoration: none;
+  color: var(--soft);
+  border-bottom: 1px solid rgba(117, 74, 36, .28);
+  padding-bottom: 1px;
+}
+.jr-footer nav a:hover { color: var(--brown); border-color: var(--brown); }
+.jr-footer-meta {
+  font-size: .84rem;
+  opacity: .88;
+}
+.jr-footer-meta a { text-decoration: none; font-weight: 600; }
+
+/* sticky mobile bar (FIXED: frosted opaque cream surface + top hairline + opaque buttons) */
+.jr-bar { display: none; }
+
+@media (max-width: 760px) {
+  body { font-size: 18px; line-height: 1.6; }
+  .jr-in { width: min(100% - 32px, 600px); }
+  .jr-top { padding: 12px 0; }
+  .jr-top-in { width: calc(100% - 32px); }
+  .jr-brand span { display: none; }
+  .jr-top-tel { display: none; }
+
+  .jr-hero { min-height: min(82svh, 640px); }
+  .jr-hero .jr-in { padding-top: 86px; padding-bottom: 44px; }
+  .jr-hero h1 { font-size: clamp(2rem, 8.8vw, 2.75rem); margin-bottom: 14px; }
+  .jr-hero-sub { font-size: 1.08rem; margin-bottom: 22px; }
+  .jr-btn { min-height: 50px; padding: 11px 24px; font-size: 1.02rem; }
+
+  .jr-band { padding: 48px 0; }
+  .jr h2.jr-big { font-size: clamp(1.5rem, 6.2vw, 1.9rem); margin-bottom: 16px; }
+  .jr-p { font-size: 1.02rem; line-height: 1.62; margin-bottom: 12px; }
+
+  .jr-split, .jr-split.media-first { grid-template-columns: 1fr; gap: 24px; }
+  .jr-photo-card { padding: 9px; }
+  .jr-photo-card img { aspect-ratio: 4/3; }
+  .jr-portrait-wrap { padding: 10px 6px; max-width: 340px; margin-inline: auto; }
+  .jr-portrait-wrap .jr-splash { width: 112%; }
+  .jr-portrait-frame img { aspect-ratio: 4/3.6; }
+
+  .jr-try { padding: 42px 0 38px; }
+  .jr-trytitle { font-size: 1.85rem; }
+  .jr-trysub { margin-bottom: 16px; font-size: .98rem; }
+  .jr-after-paint { margin-top: 18px; padding: 20px 14px 0; }
+
+  .jr-voices .jr-voice { padding: 24px 20px; margin: 18px auto 18px; }
+  .jr-small { grid-template-columns: 1fr; gap: 14px; }
+  .jr-small figure { padding: 22px 18px 20px; }
+
+  .jr-steps { grid-template-columns: 1fr; gap: 12px; margin-top: 22px; }
+  .jr-steps li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 14px;
+    align-items: start;
+    padding: 16px 18px;
   }
-  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) { .jr-fixed { background-attachment: fixed; } }
+  .jr-steps .n { width: 38px; height: 38px; font-size: 1.1rem; margin: 2px 0 0; }
+  .jr-steps b { font-size: 1.15rem; margin-bottom: 3px; }
 
-  /* gentle reveal, only when scripting is on and motion is welcome */
-  .jr-js .jr-bar { transform: translateY(110%); transition: transform .4s ease; }
-  .jr-js .jr-bar.on { transform: none; }
-  .jr-js .rv { opacity: 0; transform: translateY(26px); transition: opacity 1.1s ease, transform 1.1s ease; }
-  .jr-js .rv.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .jr-js .rv { opacity: 1; transform: none; transition: none; } }
+  .jr-gallery { padding: 46px 0; }
+  .jr-gtitle { margin-bottom: 22px; }
+  .jr-frames {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 2px 12px;
+    scrollbar-width: none;
+  }
+  .jr-frames::-webkit-scrollbar { display: none; }
+  .jr-frames figure { flex: 0 0 74%; scroll-snap-align: center; }
+  .jr-frame { padding: 9px; }
+  .jr-mat { padding: 9px; }
+  .jr-swipe-hint { display: block; }
+  .jr-glink { margin-top: 18px; }
+
+  .jr-info-grid { grid-template-columns: 1fr; gap: 12px; margin: 20px 0 32px; }
+  .jr-info-card { padding: 16px 18px; }
+
+  .jr-faq summary { padding: 14px 2px; font-size: 1.06rem; }
+  .jr-faq details p { padding: 0 2px 16px 12px; font-size: .98rem; }
+
+  .jr-end { padding: 50px 0 34px; }
+  .jr-footer { margin-top: 28px; padding-top: 18px; }
+
+  .jr { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+  .jr-bar {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    z-index: 60;
+    gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(250, 244, 234, .97);
+    backdrop-filter: blur(16px) saturate(1.15);
+    -webkit-backdrop-filter: blur(16px) saturate(1.15);
+    border-top: 1px solid rgba(76, 36, 5, .14);
+    box-shadow: 0 -8px 26px rgba(34, 15, 3, .14);
+  }
+  .jr-bar a {
+    flex: 1;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 999px;
+    font: 700 1.02rem var(--sans);
+    text-decoration: none;
+    background: var(--brown);
+    color: var(--cream);
+    border: 2px solid var(--brown);
+  }
+  .jr-bar a.alt {
+    background: var(--cream);
+    color: var(--brown);
+    border: 2px solid var(--brown);
+  }
+  .jr-bar svg { width: 17px; height: 17px; flex: none; }
+}
+
+/* fast, responsive scroll reveal so fast scrolling never shows blank bands */
+.jr-js .jr-bar { transform: translateY(115%); transition: transform .32s ease; }
+.jr-js .jr-bar.on { transform: none; }
+.jr-js .rv {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .55s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1);
+}
+.jr-js .rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .jr-js .rv { opacity: 1; transform: none; transition: none; }
+  .jr-js .jr-bar { transition: none; }
+}
 </style>
+</head>
+<body id="top" data-whatsapp="{{ site.whatsappNumber }}">
+<a class="skip-link" href="#main-content">דילוג לתוכן הראשי</a>
 
 <div class="jr" id="jr">
+
+  <nav class="jr-top" aria-label="ניווט עליון">
+    <div class="jr-top-in">
+      <a class="jr-brand" href="/he/">
+        <strong>גל דִּיסֵנִי</strong>
+        <span>תרפיה באמנות</span>
+      </a>
+      <div class="jr-top-links">
+        <a href="/he/">לאתר הסטודיו</a>
+        <a class="jr-top-tel" href="tel:{{ site.businessPhoneLink }}" data-track="phone" data-loc="top">{{ site.businessPhone }}</a>
+      </div>
+    </div>
+  </nav>
 
   <header class="jr-hero">
     <img src="/images/color/hands-painting.jpg" alt="הידיים של גל מציירות דיוקן בצבעי מים">
     <div class="jr-in">
+      <p class="jr-hero-kicker">מפגשים פרטניים של תרפיה באמנות</p>
       <h1>לא צריך לדעת לצייר.<br>רק לתת לצבע לדבר.</h1>
       <p class="jr-hero-sub">להעיר מחדש את ניצוץ היצירה.<br>מפגשים פרטניים של תרפיה באמנות, אצלי בסטודיו או אצלך בבית.</p>
       <div class="jr-btns">
-        <a class="jr-btn" href="https://wa.me/972546887030?text=%D7%94%D7%99%D7%99%20%D7%92%D7%9C%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%A2%D7%9E%D7%95%D7%93%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%A4%D7%92%D7%A9%D7%99%20%D7%94%D7%A6%D7%99%D7%95%D7%A8.">וואטסאפ: 054-6887030</a>
-        <a class="jr-btn alt" href="tel:+972546887030">התקשרו</a>
+        <a class="jr-btn" href="https://wa.me/{{ site.whatsappNumber }}?text={{ waMsg | urlencode }}" target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-loc="hero">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+          <span>וואטסאפ: {{ site.businessPhone }}</span>
+        </a>
+        <a class="jr-btn alt" href="tel:{{ site.businessPhoneLink }}" data-track="phone" data-loc="hero">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+          <span>התקשרו</span>
+        </a>
       </div>
+      <p class="jr-hero-note">פרדס חנה-כרכור, זכרון יעקב, חדרה והסביבה · שיחת היכרות קצרה ללא התחייבות</p>
     </div>
-    <div class="jr-cue" aria-hidden="true">&#8595;</div>
   </header>
 
-  <section class="jr-band dark" aria-labelledby="h-family">
-    <div class="jr-in jr-split">
-      <div>
-        <p class="jr-kicker rv">למי שמלווה מישהו שהוא אוהב</p>
-        <h2 class="jr-big rv" id="h-family">האם חשבתם להעצים את חווית הנינוחות, הרוגע והמשמעות עבורכם.ן או יקיריכם.ן?</h2>
-        <p class="jr-p rv">אולי הזיכרון כבר לא מה שהיה. וחדוות היצירה עם הצבעים, והמפגש מלב אל לב, יפתחו משהו שנשמר בזיכרון הרגשי.</p>
-        <p class="jr-p rv">אני יודע כמה זה לא קל למשפחה להכיל מצב כזה, ואשמח לעזור: לתת לבן או בת המשפחה שלכם עוד רגעים טובים בבית.</p>
-      </div>
-      <figure class="jr-pic rv"><img src="/images/color/fb-post.jpg" alt="אישה מבוגרת מציירת בצבעים על בד, פניה מטושטשים לשמירה על פרטיותה" style="object-position:40% 35%"></figure>
-    </div>
-  </section>
+  <main id="main-content">
 
-  <section class="jr-band wash" aria-labelledby="h-hug">
-    <div class="jr-in jr-center">
-      <h2 class="jr-big rv" id="h-hug">קשישה הנושקת לגיל 90, שאחרי 40 שנה שלא ציירה, חיבקה אותי בסוף המפגש.</h2>
-      <p class="jr-p rv">זה קרה אחרי שהצלחנו להעיר בה מחדש את הניצוץ ההוא של פעם. הניצוץ שהביא אותה בעבר ליצור עשרות ציורים שתלויים עד היום בביתה.</p>
-      <p class="jr-p rv">החיבוק הזה העמיק בי את תחושת המלאות. את הידיעה שאני מצליח להביא את המתנות שלי בעיקר למקומות שבהם תחושת התקיעות משתלטת.</p>
-    </div>
-  </section>
-
-  <section class="jr-try" aria-labelledby="h-try">
-    <h2 class="jr-trytitle" id="h-try">אין דרך לטעות</h2>
-    <iframe id="jr-table" src="/images/watercolor/index.html" title="שולחן צבעי מים: אפשר לצייר כאן באצבע או בעכבר" loading="lazy" scrolling="no"></iframe>
-  </section>
-  <script>
-    /* the table inside the frame decides how tall it is */
-    (function () {
-      var frame = document.getElementById('jr-table'), watched = null;
-      function fit() { var b = frame.contentDocument && frame.contentDocument.body; if (b && b.scrollHeight > 200) frame.style.height = b.scrollHeight + 'px'; }
-      function watch() {
-        var b = frame.contentDocument && frame.contentDocument.body;
-        if (!b || b === watched) return;
-        watched = b; fit();
-        if (window.ResizeObserver) new ResizeObserver(fit).observe(b);
-      }
-      frame.addEventListener('load', watch); watch();
-    })();
-  </script>
-
-  <section class="jr-band peach jr-voices" aria-labelledby="h-voices">
-    <div class="jr-in">
-      <h2 class="jr-big rv jr-center" id="h-voices">מה אומרים על הליווי</h2>
-      <figure class="jr-voice rv">
-        <span class="jr-mark" aria-hidden="true">&#8222;</span>
-        <blockquote>גל יצר קשר עדין ומותאם לקצב שלה. היא נהנתה מאוד מהתהליך ואף הופתעה מהיצירתיות שיצאה ממנה. שמחים מאוד להמליץ עליו.</blockquote>
-        <figcaption>משפחתה של לקוחה, בת 90</figcaption>
-      </figure>
-      <div class="jr-small rv">
-        <figure>
-          <span class="jr-mark" aria-hidden="true">&#8222;</span>
-          <blockquote>גל סבלני, קשוב ומכבד, ומצליח לעורר אנשים עם ירידה קוגניטיבית להשתתף בפעילות יצירתית.</blockquote>
-          <figcaption>עפרה עירון<br><span>מנהלת היחידה לתשושי נפש, מרכז היום רגש לרווחת הגיל השלישי</span></figcaption>
-        </figure>
-        <figure>
-          <span class="jr-mark" aria-hidden="true">&#8222;</span>
-          <blockquote>גל משדר חום, סבלנות וסובלנות ומאיר פנים.</blockquote>
-          <figcaption>יהודית<br><span>ליווי פרטי עבור בעלה</span></figcaption>
+    <section class="jr-band dark" aria-labelledby="h-family">
+      <div class="jr-in jr-split">
+        <div>
+          <p class="jr-kicker rv">למי שמלווה מישהו שהוא אוהב</p>
+          <h2 class="jr-big rv" id="h-family">האם חשבתם להעצים את חוויית הנינוחות, הרוגע והמשמעות עבורכם או עבור היקירים שלכם?</h2>
+          <p class="jr-p rv">אולי הזיכרון כבר לא מה שהיה. וחדוות היצירה עם הצבעים, והמפגש מלב אל לב, יפתחו משהו שנשמר בזיכרון הרגשי.</p>
+          <p class="jr-p rv">אני יודע כמה זה לא קל למשפחה להכיל מצב כזה, ואשמח לעזור: לתת לבן או בת המשפחה שלכם עוד רגעים טובים בבית.</p>
+        </div>
+        <figure class="jr-photo-card rv">
+          <img src="/images/color/fb-post.jpg" alt="אישה מבוגרת מציירת בצבעים על בד, פניה מטושטשים לשמירה על פרטיותה" style="object-position:40% 35%">
         </figure>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="jr-band paper" aria-labelledby="h-me">
-    <div class="jr-in jr-split">
-      <figure class="jr-pic tall rv"><img src="/images/color/gal-portrait.jpg" alt="גל דיסגני יושב בסטודיו ליד ציורי צבעי מים שלו" style="object-position:35% 30%"></figure>
-      <div>
-        <p class="jr-kicker rv">מי אני</p>
-        <h2 class="jr-big rv" id="h-me">אני גל. קודם כל אדם רגיש שאוהב להקשיב ולהתחבר.</h2>
-        <ul class="jr-facts rv">
-          <li>חי ונושם אמנות מגיל קטן, ומצייר ומנחה סדנאות ציור מאז 2019.</li>
-          <li>שנתיים עבדתי כל יום עם קשישים בספקטרום הדמנטי.</li>
-          <li>מלווה גם אנשים במצבי משבר נפשי בבתים מאזנים.</li>
-          <li>סיימתי לימודי תרפיה באמנות (C.A.T) במכללת כרכור, 2025.</li>
-        </ul>
-        <p class="jr-p rv" style="margin-top:20px;font-size:1.2rem">המלצות נוספות מהבתים המאזנים אפשר לקבל לפי בקשה.</p>
+    <svg class="jr-wave" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true" style="background:#2c1506">
+      <path fill="#f9efe2" d="M0,18 C340,56 760,-6 1440,28 L1440,54 L0,54 Z"/>
+    </svg>
+
+    <section class="jr-band wash" aria-labelledby="h-hug">
+      <div class="jr-in jr-narrow jr-center">
+        <h2 class="jr-big rv" id="h-hug">קשישה הנושקת לגיל 90, שאחרי 40 שנה שלא ציירה, חיבקה אותי בסוף המפגש.</h2>
+        <p class="jr-p rv">זה קרה אחרי שהצלחנו להעיר בה מחדש את הניצוץ ההוא של פעם. הניצוץ שהביא אותה בעבר ליצור עשרות ציורים שתלויים עד היום בביתה.</p>
+        <p class="jr-p rv">החיבוק הזה העמיק בי את תחושת המלאות. את הידיעה שאני מצליח להביא את המתנות שלי בעיקר למקומות שבהם תחושת התקיעות משתלטת.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="jr-band dark" aria-labelledby="h-one">
-    <div class="jr-in">
-      <p class="jr-kicker rv">למה אחד על אחד</p>
-      <h2 class="jr-big rv" id="h-one">שם הבנתי שהקסם האמיתי, בשבילי, קורה באחד על אחד.</h2>
-      <p class="jr-p rv">במפגש אישי יש מקום להקשבה מלאה, לעומק, ולרגעים משמעותיים שקשה מאוד להגיע אליהם בקבוצה.</p>
-      <p class="jr-quote rv">פעם, באמצע מפגש, קשיש עם דמנציה אמר לי: "ממש שימחת אותי היום".</p>
-      <p class="jr-p rv">זו הרוח במפרשים שלי. וזה מה שגורם לי לרצות עוד ועוד מפגשים כאלה.</p>
-    </div>
-  </section>
+    <svg class="jr-wave" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true" style="background:#f9efe2">
+      <path fill="#17100a" d="M0,26 C420,-4 960,54 1440,16 L1440,54 L0,54 Z"/>
+    </svg>
 
-  <section class="jr-band blue" aria-labelledby="h-how">
-    <div class="jr-in">
-      <p class="jr-kicker rv">איך זה נראה</p>
-      <h2 class="jr-big rv" id="h-how">כל מפגש מתחיל בדמיון מודרך, שמגיע ברגע, בלי שום תכנון מראש.</h2>
-      <p class="jr-p rv">מתוכו אנחנו יוצאים ליצירה עם צבעי מים ועוד טכניקות שכיף לחקור יחד. יש מקום לשיחה, לציור, למשחק, לפעילות קוגניטיבית, ואפילו לשירה עם שירונים. כל מה שנותן לגוף להיזכר, לנוח ולהרגיש יותר בבית.</p>
-      <ol class="jr-steps">
-        <li class="rv"><span class="n" aria-hidden="true">1</span><b>נפגשים</b>אצלי בסטודיו או אצלך בבית, עם כל חומרי היצירה.</li>
-        <li class="rv"><span class="n" aria-hidden="true">2</span><b>מתחילים מדמיון</b>רגע של שקט, ומשם הדרך נפתחת.</li>
-        <li class="rv"><span class="n" aria-hidden="true">3</span><b>נותנים לצבע לדבר</b>מים, צבע ונייר. אין נכון ואין לא נכון.</li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="jr-gallery" aria-labelledby="h-gal">
-    <div class="jr-in">
-      <h2 class="jr-gtitle rv" id="h-gal">מעבודותיי</h2>
-      <div class="jr-frames">
-        <figure class="rv"><div class="jr-frame"><img src="/images/color/dragon-bloom.webp" alt="ציור: Dragon Bloom"></div><figcaption>Dragon Bloom</figcaption></figure>
-        <figure class="rv"><div class="jr-frame"><img src="/images/color/protector.webp" alt="ציור: The Protector Of Earth"></div><figcaption>The Protector Of Earth</figcaption></figure>
-        <figure class="rv"><div class="jr-frame"><img src="/images/color/harmonized.webp" alt="ציור: Harmonized Electric Earth"></div><figcaption>Harmonized Electric Earth</figcaption></figure>
+    <section class="jr-try" aria-labelledby="h-try">
+      <p class="jr-kicker">שולחן צבעי המים</p>
+      <h2 class="jr-trytitle" id="h-try">אין דרך לטעות</h2>
+      <p class="jr-trysub">בחרו צבע בקופסה וגעו בדף. רגע קטן של שקט ומכחול.</p>
+      <iframe id="jr-table" src="/images/watercolor/index.html" title="שולחן צבעי מים: אפשר לצייר כאן באצבע או בעכבר" loading="lazy" scrolling="no"></iframe>
+      <div class="jr-after-paint rv">
+        <p>אהבתם את התחושה של המכחול? אפשר להמשיך יחד בסטודיו או אצלכם בבית.</p>
+        <div class="jr-btns">
+          <a class="jr-btn" href="https://wa.me/{{ site.whatsappNumber }}?text={{ waAfterPaintMsg | urlencode }}" target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-loc="watercolor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+            <span>לשיחת היכרות בוואטסאפ</span>
+          </a>
+          <a class="jr-btn alt" href="tel:{{ site.businessPhoneLink }}" data-track="phone" data-loc="watercolor">התקשרו: {{ site.businessPhone }}</a>
+        </div>
       </div>
-      <p class="jr-glink rv"><a href="/he/#gallery">לגלריה המלאה באתר</a></p>
-    </div>
-  </section>
+    </section>
 
-  <section class="jr-band paper" aria-labelledby="h-faq">
-    <div class="jr-in">
-      <p class="jr-kicker rv">שאלות</p>
-      <h2 class="jr-big rv" id="h-faq">מה כדאי לדעת</h2>
-      <details class="rv"><summary>איפה נפגשים?</summary><p>אצלי בסטודיו או אצלך בבית. אני פועל באזור: חדרה, פרדס חנה-כרכור, זכרון יעקב, בנימינה-גבעת עדה, עמק חפר, אור עקיבא, כפר הרא"ה והמועצה האזורית מנשה.</p></details>
-      <details class="rv"><summary>כמה זה עולה?</summary><p>מפגש של שעה, כל חומרי היצירה עלי.<br>אצלי בסטודיו: 300 ₪.<br>אצלכם בבית: 350 ₪.<br>ביישובים מרוחקים יותר, כמו זכרון יעקב: 375 ₪.</p></details>
-      <details class="rv"><summary>למי זה מתאים?</summary><p>המפגשים מותאמים לבוגרים וקשישים, כולל מי שהזיכרון כבר לא מה שהיה.</p></details>
-      <details class="rv"><summary>צריך לדעת לצייר?</summary><p>ממש לא. לא צריך ניסיון. אין מבחנים ואין ציפיות להצליח.</p></details>
-      <details class="rv"><summary>מתי הכי טוב להיפגש?</summary><p>בדמנציה יש שעות טובות יותר ופחות. שעות אחר הצהריים והערב קשות יותר לרבים. נבחר יחד את החלון הנוח ביותר עבורכם.</p></details>
-      <details class="rv"><summary>צריך להיות נוכחים בזמן המפגש?</summary><p>לבחירתכם. שתי הדרכים לגמרי בסדר.</p></details>
-      <details class="rv"><summary>מה כדאי להכין בבית?</summary><p>פינה שקטה ושולחן לשבת יחד. כדאי להנמיך טלוויזיה ורדיו ולצמצם מעברים בחדר בזמן המפגש. את חומרי היצירה אני מביא.</p></details>
-      <details class="rv"><summary>האם זה טיפול?</summary><p>זה ליווי והדרכה יצירתית, לא טיפול קליני רשמי.</p></details>
-      <details class="rv"><summary>אני עובד.ת סוציאלי.ת, אפשר לשלב?</summary><p>בשמחה. אשמח להכיר עובדות ועובדים שמחפשים ליווי לביקורי בית. אפשר לכתוב לי, ואשלח גם קורות חיים והמלצות.</p></details>
-    </div>
-  </section>
+    <svg class="jr-wave" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true" style="background:#17100a">
+      <path fill="#f7e6d6" d="M0,14 C360,52 1040,0 1440,34 L1440,54 L0,54 Z"/>
+    </svg>
 
-  <section class="jr-end" aria-labelledby="h-end">
-    <div class="jr-in">
-      <h2 class="jr-big rv" id="h-end">מוזמנים לכתוב לי, להתקשר, או להעביר באהבה למי שזה עשוי להתאים לו.</h2>
-      <p class="jr-p rv">אין כאן טופס למלא. רק שיחת היכרות קצרה, בלי שום התחייבות.</p>
-      <div class="jr-btns rv">
-        <a class="jr-btn" href="https://wa.me/972546887030?text=%D7%94%D7%99%D7%99%20%D7%92%D7%9C%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%A2%D7%9E%D7%95%D7%93%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%A4%D7%92%D7%A9%D7%99%20%D7%94%D7%A6%D7%99%D7%95%D7%A8.">וואטסאפ: 054-6887030</a>
-        <a class="jr-btn alt" href="tel:+972546887030">התקשרו</a>
+    <section class="jr-band peach jr-voices" aria-labelledby="h-voices">
+      <div class="jr-in">
+        <p class="jr-kicker jr-center rv">קולות מהשטח</p>
+        <h2 class="jr-big rv jr-center" id="h-voices">מה אומרים על הליווי</h2>
+        <figure class="jr-voice rv">
+          <svg class="jr-qmark" viewBox="0 0 36 28" fill="currentColor" aria-hidden="true"><path d="M14.8 14.4c0 6.6-4.2 11.4-11.2 13.2L2 24.4c4.4-1.4 6.6-4 7-7.4H4.2C1.9 17 0 15.1 0 12.8V4.2C0 1.9 1.9 0 4.2 0h6.4c2.3 0 4.2 1.9 4.2 4.2v10.2Zm21.2 0c0 6.6-4.2 11.4-11.2 13.2l-1.6-3.2c4.4-1.4 6.6-4 7-7.4h-4.8c-2.3 0-4.2-1.9-4.2-4.2V4.2C21.2 1.9 23.1 0 25.4 0h6.4C34.1 0 36 1.9 36 4.2v10.2Z"/></svg>
+          <blockquote>גל יצר קשר עדין ומותאם לקצב שלה. היא נהנתה מאוד מהתהליך ואף הופתעה מהיצירתיות שיצאה ממנה. שמחים מאוד להמליץ עליו.</blockquote>
+          <figcaption>משפחתה של לקוחה, בת 90</figcaption>
+        </figure>
+        <div class="jr-small rv">
+          <figure>
+            <div>
+              <svg class="jr-qmark" viewBox="0 0 36 28" fill="currentColor" aria-hidden="true"><path d="M14.8 14.4c0 6.6-4.2 11.4-11.2 13.2L2 24.4c4.4-1.4 6.6-4 7-7.4H4.2C1.9 17 0 15.1 0 12.8V4.2C0 1.9 1.9 0 4.2 0h6.4c2.3 0 4.2 1.9 4.2 4.2v10.2Zm21.2 0c0 6.6-4.2 11.4-11.2 13.2l-1.6-3.2c4.4-1.4 6.6-4 7-7.4h-4.8c-2.3 0-4.2-1.9-4.2-4.2V4.2C21.2 1.9 23.1 0 25.4 0h6.4C34.1 0 36 1.9 36 4.2v10.2Z"/></svg>
+              <blockquote>גל סבלני, קשוב ומכבד, ומצליח לעורר אנשים עם ירידה קוגניטיבית להשתתף בפעילות יצירתית.</blockquote>
+            </div>
+            <figcaption>עפרה עירון<span>מנהלת היחידה לתשושי נפש, מרכז היום רגש לרווחת הגיל השלישי</span></figcaption>
+          </figure>
+          <figure>
+            <div>
+              <svg class="jr-qmark" viewBox="0 0 36 28" fill="currentColor" aria-hidden="true"><path d="M14.8 14.4c0 6.6-4.2 11.4-11.2 13.2L2 24.4c4.4-1.4 6.6-4 7-7.4H4.2C1.9 17 0 15.1 0 12.8V4.2C0 1.9 1.9 0 4.2 0h6.4c2.3 0 4.2 1.9 4.2 4.2v10.2Zm21.2 0c0 6.6-4.2 11.4-11.2 13.2l-1.6-3.2c4.4-1.4 6.6-4 7-7.4h-4.8c-2.3 0-4.2-1.9-4.2-4.2V4.2C21.2 1.9 23.1 0 25.4 0h6.4C34.1 0 36 1.9 36 4.2v10.2Z"/></svg>
+              <blockquote>גל משדר חום, סבלנות וסובלנות ומאיר פנים.</blockquote>
+            </div>
+            <figcaption>יהודית<span>ליווי פרטי עבור בעלה</span></figcaption>
+          </figure>
+        </div>
       </div>
-      <p class="jr-area rv"><span style="display:block">מפגשים פרטניים של תרפיה באמנות, אצלי בסטודיו או אצלך בבית</span><span style="display:block">(פרדס חנה-כרכור, זכרון יעקב, חדרה והסביבה)</span></p>
-      <a class="jr-share" href="https://wa.me/?text=%D7%9E%D7%A4%D7%92%D7%A9%D7%99%20%D7%A6%D7%91%D7%A2%D7%99%20%D7%9E%D7%99%D7%9D%20%D7%90%D7%99%D7%A9%D7%99%D7%99%D7%9D%20https%3A%2F%2Fdisegni.studio%2Fhe%2Fworkshops%2F1-on-1-sessions%2F">העבירו הלאה בוואטסאפ</a>
-      <p class="jr-sign">גל דִּיסֵנִי<br><span style="font-weight:400">תרפיה באמנות</span></p>
-      <a class="jr-a11y" href="/he/accessibility/">הצהרת נגישות</a>
-    </div>
-  </section>
+    </section>
 
-  <div class="jr-bar">
-    <a href="https://wa.me/972546887030?text=%D7%94%D7%99%D7%99%20%D7%92%D7%9C%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%A2%D7%9E%D7%95%D7%93%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%A4%D7%92%D7%A9%D7%99%20%D7%94%D7%A6%D7%99%D7%95%D7%A8.">וואטסאפ</a>
-    <a class="alt" href="tel:+972546887030">התקשרו</a>
+    <section class="jr-band paper" aria-labelledby="h-me">
+      <div class="jr-in jr-split media-first">
+        <figure class="jr-portrait-wrap rv">
+          <img class="jr-splash" src="/signs/assets/sp-warm.webp" alt="" aria-hidden="true" loading="lazy">
+          <div class="jr-portrait-frame">
+            <img src="/images/color/gal-portrait.jpg" alt="גל דִּיסֵנִי יושב בסטודיו ליד ציורי צבעי מים שלו" loading="lazy">
+          </div>
+        </figure>
+        <div>
+          <p class="jr-kicker rv">מי אני</p>
+          <h2 class="jr-big rv" id="h-me">אני גל. קודם כל אדם רגיש שאוהב להקשיב ולהתחבר.</h2>
+          <ul class="jr-facts rv">
+            <li>חי ונושם אמנות מגיל קטן, ומצייר ומנחה סדנאות ציור מאז 2019.</li>
+            <li>שנתיים עבדתי כל יום עם קשישים בספקטרום הדמנטי.</li>
+            <li>מלווה גם אנשים במצבי משבר נפשי בבתים מאזנים.</li>
+            <li>סיימתי לימודי תרפיה באמנות (C.A.T) במכללת כרכור, 2025.</li>
+          </ul>
+          <p class="jr-facts-note rv">המלצות נוספות מהבתים המאזנים אפשר לקבל לפי בקשה.</p>
+        </div>
+      </div>
+    </section>
+
+    <svg class="jr-wave" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true" style="background:#faf4ea">
+      <path fill="#2c1506" d="M0,32 C380,-4 1020,52 1440,14 L1440,54 L0,54 Z"/>
+    </svg>
+
+    <section class="jr-band dark" aria-labelledby="h-one">
+      <div class="jr-in jr-narrow">
+        <p class="jr-kicker rv">למה אחד על אחד</p>
+        <h2 class="jr-big rv" id="h-one">שם הבנתי שהקסם האמיתי, בשבילי, קורה באחד על אחד.</h2>
+        <p class="jr-p rv">במפגש אישי יש מקום להקשבה מלאה, לעומק, ולרגעים משמעותיים שקשה מאוד להגיע אליהם בקבוצה.</p>
+        <p class="jr-quote rv">פעם, באמצע מפגש, קשיש עם דמנציה אמר לי: "ממש שימחת אותי היום".</p>
+        <p class="jr-p rv">זו הרוח במפרשים שלי. וזה מה שגורם לי לרצות עוד ועוד מפגשים כאלה.</p>
+      </div>
+    </section>
+
+    <svg class="jr-wave" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true" style="background:#2c1506">
+      <path fill="#edf4fa" d="M0,18 C460,54 960,0 1440,28 L1440,54 L0,54 Z"/>
+    </svg>
+
+    <section class="jr-band blue" aria-labelledby="h-how">
+      <div class="jr-in">
+        <p class="jr-kicker rv">איך זה נראה</p>
+        <h2 class="jr-big rv" id="h-how">כל מפגש מתחיל בדמיון מודרך, שמגיע ברגע, בלי שום תכנון מראש.</h2>
+        <p class="jr-p rv">מתוכו אנחנו יוצאים ליצירה עם צבעי מים ועוד טכניקות שכיף לחקור יחד. יש מקום לשיחה, לציור, למשחק, לפעילות קוגניטיבית, ואפילו לשירה עם שירונים. כל מה שנותן לגוף להיזכר, לנוח ולהרגיש יותר בבית.</p>
+        <ol class="jr-steps">
+          <li class="rv"><span class="n" aria-hidden="true">1</span><div><b>נפגשים</b>אצלי בסטודיו או אצלך בבית, עם כל חומרי היצירה.</div></li>
+          <li class="rv"><span class="n" aria-hidden="true">2</span><div><b>מתחילים מדמיון</b>רגע של שקט, ומשם הדרך נפתחת.</div></li>
+          <li class="rv"><span class="n" aria-hidden="true">3</span><div><b>נותנים לצבע לדבר</b>מים, צבע ונייר. אין נכון ואין לא נכון.</div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="jr-gallery" aria-labelledby="h-gal">
+      <div class="jr-in">
+        <h2 class="jr-gtitle rv" id="h-gal">מעבודותיי</h2>
+        <div class="jr-frames">
+          <figure class="rv"><div class="jr-frame"><div class="jr-mat"><img src="/images/color/dragon-bloom.webp" alt="ציור: Dragon Bloom"></div></div><figcaption>Dragon Bloom</figcaption></figure>
+          <figure class="rv"><div class="jr-frame"><div class="jr-mat"><img src="/images/color/protector.webp" alt="ציור: The Protector Of Earth"></div></div><figcaption>The Protector Of Earth</figcaption></figure>
+          <figure class="rv"><div class="jr-frame"><div class="jr-mat"><img src="/images/color/harmonized.webp" alt="ציור: Harmonized Electric Earth"></div></div><figcaption>Harmonized Electric Earth</figcaption></figure>
+        </div>
+        <p class="jr-swipe-hint">החליקו הצידה לצפייה בכל הציורים</p>
+        <p class="jr-glink rv"><a href="/he/#gallery">לגלריה המלאה באתר</a></p>
+      </div>
+    </section>
+
+    <section class="jr-band paper jr-faq" aria-labelledby="h-faq">
+      <div class="jr-in">
+        <p class="jr-kicker rv">פרטים מעשיים ושאלות נפוצות</p>
+        <h2 class="jr-big rv" id="h-faq">מה כדאי לדעת</h2>
+
+        <div class="jr-info-grid rv" aria-label="פרטים מעשיים בקצרה">
+          <div class="jr-info-card">
+            <div class="jr-info-head">
+              <span class="jr-info-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <h3>משך המפגש וחומרים</h3>
+            </div>
+            <p>מפגש אישי של שעה מלאה. כל חומרי היצירה עלי.</p>
+          </div>
+          <div class="jr-info-card">
+            <div class="jr-info-head">
+              <span class="jr-info-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg></span>
+              <h3>בסטודיו או אצלכם בבית</h3>
+            </div>
+            <p>אצלי בסטודיו או בביקור בית נוח ורגוע בסביבה המוכרת.</p>
+          </div>
+          <div class="jr-info-card">
+            <div class="jr-info-head">
+              <span class="jr-info-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+              <h3>עלות המפגש</h3>
+            </div>
+            <p>300 ₪ בסטודיו · 350 ₪ אצלכם בבית · 375 ₪ ביישובים מרוחקים יותר (כמו זכרון יעקב).</p>
+          </div>
+          <div class="jr-info-card">
+            <div class="jr-info-head">
+              <span class="jr-info-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2"/></svg></span>
+              <h3>אזור פעילות</h3>
+            </div>
+            <p>פרדס חנה-כרכור, זכרון יעקב, חדרה, בנימינה-גבעת עדה, עמק חפר, אור עקיבא, כפר הרא"ה והמועצה האזורית מנשה.</p>
+          </div>
+        </div>
+
+        <div class="jr-faq-wrap">
+          <details class="rv"><summary><span>איפה נפגשים?</span><span class="jr-faq-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span></summary><p>אצלי בסטודיו או אצלך בבית. אני פועל באזור: חדרה, פרדס חנה-כרכור, זכרון יעקב, בנימינה-גבעת עדה, עמק חפר, אור עקיבא, כפר הרא"ה והמועצה האזורית מנשה.</p></details>
+          <details class="rv"><summary><span>כמה זה עולה?</span><span class="jr-faq-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span></summary><p>מפגש של שעה, כל חומרי היצירה עלי.<br>אצלי בסטודיו: 300 ₪.<br>אצלכם בבית: 350 ₪.<br>ביישובים מרוחקים יותר, כמו זכרון יעקב: 375 ₪.</p></details>
+          <details class="rv"><summary><span>למי זה מתאים?</span><span class="jr-faq-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span></summary><p>המפגשים מותאמים לבוגרים וקשישים, כולל מי שהזיכרון כבר לא מה שהיה.</p></details>
+          <details class="rv"><summary><span>צריך לדעת לצייר?</span><span class="jr-faq-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span></summary><p>ממש לא. לא צריך ניסיון. אין מבחנים ואין ציפיות להצליח.</p></details>
+          <details class="rv"><summary><span>מתי הכי טוב להיפגש?</span><span class="jr-faq-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span></summary><p>בדמנציה יש שעות טובות יותר ופחות. שעות אחר הצהריים והערב קשות יותר לרבים. נבחר יחד את החלון הנוח ביותר עבורכם.</p></details>
+          <details class="rv"><summary><span>צריך להיות נוכחים בזמן המפגש?</span><span class="jr-faq-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span></summary><p>לבחירתכם. שתי הדרכים לגמרי בסדר.</p></details>
+          <details class="rv"><summary><span>מה כדאי להכין בבית?</span><span class="jr-faq-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span></summary><p>פינה שקטה ושולחן לשבת יחד. כדאי להנמיך טלוויזיה ורדיו ולצמצם מעברים בחדר בזמן המפגש. את חומרי היצירה אני מביא.</p></details>
+          <details class="rv"><summary><span>האם זה טיפול?</span><span class="jr-faq-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span></summary><p>זה ליווי והדרכה יצירתית, לא טיפול קליני רשמי.</p></details>
+          <details class="rv"><summary><span>לעובדות ועובדים סוציאליים, אפשר לשלב?</span><span class="jr-faq-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span></summary><p>בשמחה. אשמח להכיר עובדות ועובדים שמחפשים ליווי לביקורי בית. אפשר לכתוב לי, ואשלח גם קורות חיים והמלצות.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="jr-end" aria-labelledby="h-end">
+      <div class="jr-in jr-narrow">
+        <h2 class="jr-big rv" id="h-end">מוזמנים לכתוב לי, להתקשר, או להעביר באהבה למי שזה עשוי להתאים לו.</h2>
+        <p class="jr-p rv">אין כאן טופס למלא. רק שיחת היכרות קצרה, בלי שום התחייבות.</p>
+        <div class="jr-btns rv">
+          <a class="jr-btn jr-btn-dark" href="https://wa.me/{{ site.whatsappNumber }}?text={{ waMsg | urlencode }}" target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-loc="closing">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+            <span>וואטסאפ: {{ site.businessPhone }}</span>
+          </a>
+          <a class="jr-btn jr-btn-dark alt" href="tel:{{ site.businessPhoneLink }}" data-track="phone" data-loc="closing">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            <span>התקשרו</span>
+          </a>
+        </div>
+        <p class="jr-area rv">מפגשים פרטניים של תרפיה באמנות, אצלי בסטודיו או אצלך בבית<br>(פרדס חנה-כרכור, זכרון יעקב, חדרה והסביבה)</p>
+        <a class="jr-share" href="https://wa.me/?text={{ shareMsg | urlencode }}" target="_blank" rel="noopener noreferrer" data-track="share" data-loc="closing">העבירו הלאה בוואטסאפ</a>
+        <p class="jr-sign"><strong>גל דִּיסֵנִי</strong><span>תרפיה באמנות</span></p>
+
+        <footer class="jr-footer">
+          <nav aria-label="קישורים בתחתית העמוד">
+            <a href="/he/">לאתר הראשי</a>
+            <a href="/he/privacy/">מדיניות פרטיות</a>
+            <a href="/he/accessibility/">הצהרת נגישות</a>
+            <a href="/he/contact/">יצירת קשר</a>
+          </nav>
+          <p class="jr-footer-meta"><a href="tel:{{ site.businessPhoneLink }}" dir="ltr">{{ site.businessPhone }}</a> · © {{ currentYear }} גל דִּיסֵנִי</p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="jr-bar" role="region" aria-label="יצירת קשר מהירה">
+    <a href="https://wa.me/{{ site.whatsappNumber }}?text={{ waMsg | urlencode }}" target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-loc="sticky">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+      <span>וואטסאפ</span>
+    </a>
+    <a class="alt" href="tel:{{ site.businessPhoneLink }}" data-track="phone" data-loc="sticky">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+      <span>התקשרו</span>
+    </a>
   </div>
+
 </div>
 
 <script>
+/* auto-size watercolor table safely via rAF to prevent ResizeObserver loop warnings */
+(function () {
+  var frame = document.getElementById('jr-table');
+  if (!frame) return;
+  var ro = null, rafId = 0, lastH = 0;
+
+  function applyHeight() {
+    rafId = 0;
+    try {
+      var doc = frame.contentDocument;
+      if (!doc || !doc.body) return;
+      var target = doc.querySelector('.wrap') || doc.body;
+      var rectH = Math.ceil(target.getBoundingClientRect().height);
+      var h = rectH > 200 ? rectH : doc.body.scrollHeight;
+      if (h > 200 && Math.abs(h - lastH) > 2) {
+        lastH = h;
+        frame.style.height = h + 'px';
+      }
+    } catch (e) {}
+  }
+
+  function scheduleFit() {
+    if (!rafId) rafId = window.requestAnimationFrame(applyHeight);
+  }
+
+  function watch() {
+    try {
+      var doc = frame.contentDocument;
+      if (!doc || !doc.body) return;
+      var target = doc.querySelector('.wrap') || doc.body;
+      scheduleFit();
+      if (ro) { ro.disconnect(); ro = null; }
+      if (window.ResizeObserver) {
+        ro = new ResizeObserver(scheduleFit);
+        ro.observe(target);
+      }
+    } catch (e) {}
+  }
+
+  frame.addEventListener('load', watch);
+  window.addEventListener('resize', scheduleFit, { passive: true });
+  watch();
+})();
+
+/* fast, resilient scroll reveal + mobile sticky bar + conversion tracking */
 (function () {
   var root = document.getElementById('jr');
+  if (!root) return;
+
+  root.querySelectorAll('[data-track]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var kind = el.getAttribute('data-track');
+      var loc = el.getAttribute('data-loc') || 'page';
+      if (typeof gtag === 'function') {
+        gtag('event', kind + '_click', {
+          event_category: '1on1_landing',
+          event_label: loc,
+          page_path: '/he/workshops/1-on-1-sessions/'
+        });
+      }
+      if (typeof fbq === 'function' && (kind === 'whatsapp' || kind === 'phone')) {
+        fbq('track', 'Contact', { content_name: '1on1_' + kind, location: loc });
+      }
+    });
+  });
+
+  var bar = root.querySelector('.jr-bar');
+  var hero = root.querySelector('.jr-hero');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) return;
+
   root.classList.add('jr-js');
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
-  }, { threshold: 0.15 });
-  root.querySelectorAll('.rv').forEach(function (e) { io.observe(e); });
-  var bar = root.querySelector('.jr-bar'), hero = root.querySelector('.jr-hero');
-  new IntersectionObserver(function (es) { bar.classList.toggle('on', !es[0].isIntersecting); }).observe(hero);
+  var items = Array.prototype.slice.call(root.querySelectorAll('.rv'));
+
+  function revealVisible() {
+    var limit = window.innerHeight + 80;
+    for (var i = items.length - 1; i >= 0; i--) {
+      if (items[i].getBoundingClientRect().top <= limit) {
+        items[i].classList.add('in');
+        io.unobserve(items[i]);
+        items.splice(i, 1);
+      }
+    }
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+        var idx = items.indexOf(entry.target);
+        if (idx !== -1) items.splice(idx, 1);
+      }
+    });
+  }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
+
+  items.forEach(function (el) { io.observe(el); });
+  revealVisible();
+
+  var scrollTimer = 0;
+  window.addEventListener('scroll', function () {
+    if (!items.length || scrollTimer) return;
+    scrollTimer = window.requestAnimationFrame(function () {
+      scrollTimer = 0;
+      revealVisible();
+    });
+  }, { passive: true });
+
+  if (bar && hero) {
+    new IntersectionObserver(function (entries) {
+      bar.classList.toggle('on', !entries[0].isIntersecting);
+    }, { threshold: 0.05 }).observe(hero);
+  }
 })();
 </script>
+</body>
+</html>
