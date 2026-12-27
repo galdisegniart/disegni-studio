@@ -1263,9 +1263,78 @@ body { background: var(--paper) url(/images/1on1/paper.webp) 0 0 / 384px; }
   .jr .jr-hero img.jr-hero-photo, .jr .jr-hero img.jr-hero-wash { animation: none; }
 }
 .jr .jr-me-lead { font-size: 1.25rem; line-height: 1.6; margin: 0 0 18px; }
-.jr .jr-visit .jr-soft-img { -webkit-mask-image: url(/images/1on1/mask-calm.webp); mask-image: url(/images/1on1/mask-calm.webp); }
+.jr .jr-step-1 .jr-soft-img { -webkit-mask: url(/images/1on1/mask-step-1.webp) center / 100% 100% no-repeat; mask: url(/images/1on1/mask-step-1.webp) center / 100% 100% no-repeat; }
+.jr .jr-step-2 .jr-soft-img { -webkit-mask: url(/images/1on1/mask-step-2.webp) center / 100% 100% no-repeat; mask: url(/images/1on1/mask-step-2.webp) center / 100% 100% no-repeat; }
+.jr .jr-step-3 .jr-soft-img { -webkit-mask: url(/images/1on1/mask-step-3.webp) center / 100% 100% no-repeat; mask: url(/images/1on1/mask-step-3.webp) center / 100% 100% no-repeat; }
+.jr .jr-visit .jr-bloom-pigment { width: 112%; }
 .jr .jr-story-quote { padding-inline: 0; }
 .jr .jr-story-quote::before { display: none; }
+/* ===== draft 5: each part has its own tone, joined by soft watercolor edges; calmer type ===== */
+.jr .jr-tone { background: url(/images/1on1/paper.webp) 0 0 / 384px, var(--tone); }
+.jr .t-cream { --tone: #faf7f2; }
+.jr .t-peach { --tone: #f5e4d6; }
+.jr .t-sage { --tone: #dfebe3; }
+.jr .t-sky { --tone: #dde9ee; }
+.jr .t-sand { --tone: #f3e8d0; }
+.jr-edge { position: absolute; inset-inline: 0; bottom: 100%; height: 62px; margin-bottom: -1px; pointer-events: none; z-index: 2;
+  background: url(/images/1on1/paper.webp) 0 0 / 384px, var(--tone);
+  -webkit-mask: url(/images/1on1/edge-a.webp) repeat-x 0 bottom / 1500px 100%; mask: url(/images/1on1/edge-a.webp) repeat-x 0 bottom / 1500px 100%; }
+.jr-edge.e-b { -webkit-mask-image: url(/images/1on1/edge-b.webp); mask-image: url(/images/1on1/edge-b.webp); -webkit-mask-position: 420px bottom; mask-position: 420px bottom; }
+
+body { font-size: clamp(17px, .5vw + 13.6px, 19px); line-height: 1.68; }
+.jr .jr-band, .jr .jr-gallery { padding: clamp(30px, 3.6vw, 52px) 0 clamp(70px, 7vw, 100px); }
+.jr h2.jr-big { font-size: clamp(1.45rem, 2.3vw, 2rem); line-height: 1.34; margin-bottom: 16px; }
+.jr .jr-p { font-size: clamp(1.02rem, 1.1vw, 1.14rem); line-height: 1.7; }
+.jr .jr-center .jr-p { max-width: 31em; }
+.jr .jr-kicker { padding-bottom: 11px; margin-bottom: 10px; background-size: 100% 9px; }
+.jr .jr-hero { min-height: min(84svh, 700px); padding: 80px 0 70px; }
+.jr .jr-hero-kicker { font-size: clamp(1.08rem, 1.7vw, 1.4rem); }
+.jr .jr-hero h1 { font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.2; }
+.jr .jr-hero-sub { font-size: clamp(1.05rem, 1.4vw, 1.22rem); max-width: 22em; text-wrap: balance; }
+.jr .jr-hero-note { font-size: .96rem; }
+.jr-hero-note span { display: block; }
+.jr .jr-try { margin: 0; padding: clamp(30px, 3.6vw, 52px) 0 clamp(70px, 7vw, 100px); }
+.jr .jr-trytitle, .jr .jr-gtitle { font-size: clamp(1.55rem, 2.6vw, 2.2rem); }
+.jr .jr-trysub { font-size: 1.05rem; margin-bottom: 20px; }
+.jr .jr-after-paint p { font-size: clamp(1.05rem, 1.4vw, 1.2rem); }
+.jr .jr-voice { margin-block: 8px 12px; padding-block: 28px; }
+.jr .jr-voice blockquote { font-size: clamp(1.1rem, 1.6vw, 1.3rem); max-width: 28em; margin-inline: auto; text-wrap: balance; }
+.jr .jr-small blockquote { font-size: 1.05rem; text-wrap: pretty; }
+.jr .jr-me-lead { font-size: 1.12rem; text-wrap: balance; }
+.jr .jr-facts li { font-size: 1.03rem; padding-block: 6px; }
+.jr .jr-facts li::before { top: 17px; }
+.jr .jr-story-quote { margin: 20px 0 18px; }
+.jr .jr-story-quote blockquote { font-size: clamp(1.75rem, 3vw, 2.45rem); }
+.jr .jr-visit { margin-top: clamp(22px, 3vw, 36px); gap: clamp(26px, 3.4vw, 46px); }
+.jr .jr-visit li { max-width: 900px; margin-inline: auto; width: 100%; }
+.jr .jr-visit b { font-size: clamp(1.85rem, 3vw, 2.5rem); }
+.jr .jr-visit p { font-size: clamp(1.04rem, 1.3vw, 1.18rem); }
+.jr .jr-frames { max-width: 940px; margin-inline: auto; }
+.jr .jr-ledger { margin: 16px 0 28px; }
+.jr .jr-faq summary { font-size: clamp(1.02rem, 1.4vw, 1.14rem); padding-block: 13px; }
+.jr .jr-end { padding: clamp(30px, 3.6vw, 52px) 0 40px; }
+.jr .jr-end h2.jr-big { max-width: 22em; margin-inline: auto; }
+.jr .jr-sign { margin-top: 20px; }
+.jr .jr-footer { margin-top: 28px; }
+
+.jr .jr-story-veil { display: none; }
+.jr .jr-try::after { width: min(44vw, 440px); opacity: .42; right: max(-12vw, calc(50% - 790px)); bottom: -30px; }
+.jr .jr-after-paint { position: relative; }
+
+@media (max-width: 860px) {
+  .jr .jr-hero { min-height: 0; padding: 66px 0 62px; }
+  .jr-hero-art { width: min(88%, 460px); }
+}
+@media (max-width: 760px) {
+  body { font-size: 17px; line-height: 1.64; }
+  .jr-edge { height: 40px; -webkit-mask-size: 900px 100%; mask-size: 900px 100%; }
+  .jr .jr-band, .jr .jr-gallery, .jr .jr-try { padding: 22px 0 58px; }
+  .jr .jr-end { padding: 22px 0 32px; }
+  .jr .jr-hero h1 { font-size: clamp(1.75rem, 8vw, 2.4rem); }
+  .jr .jr-hero-kicker { font-size: 1.05rem; }
+  .jr h2.jr-big { font-size: clamp(1.32rem, 5.8vw, 1.6rem); }
+  .jr .jr-p { font-size: 1rem; }
+}
 </style>
 </head>
 <body id="top" data-whatsapp="{{ site.whatsappNumber }}">
@@ -1306,13 +1375,14 @@ body { background: var(--paper) url(/images/1on1/paper.webp) 0 0 / 384px; }
           <span>התקשרו</span>
         </a>
       </div>
-      <p class="jr-hero-note">פרדס חנה-כרכור, זכרון יעקב, חדרה והסביבה · שיחת היכרות קצרה ללא התחייבות</p>
+      <p class="jr-hero-note"><span>פרדס חנה-כרכור, זכרון יעקב, חדרה והסביבה</span><span>שיחת היכרות קצרה ללא התחייבות</span></p>
     </div>
   </header>
 
   <main id="main-content">
 
-    <section class="jr-band surf-paper" aria-labelledby="h-family">
+    <section class="jr-tone t-peach jr-band surf-paper" aria-labelledby="h-family">
+      <i class="jr-edge e-a" aria-hidden="true"></i>
       <div class="jr-in jr-split">
         <div>
           <p class="jr-kicker rv">למי שמלווה מישהו שהוא אוהב</p>
@@ -1327,7 +1397,8 @@ body { background: var(--paper) url(/images/1on1/paper.webp) 0 0 / 384px; }
       </div>
     </section>
 
-    <section class="jr-band surf-sage" aria-labelledby="h-hug">
+    <section class="jr-tone t-sage jr-band surf-sage" aria-labelledby="h-hug">
+      <i class="jr-edge e-b" aria-hidden="true"></i>
       <img class="jr-story-veil" src="/images/1on1/wash-warm.webp" alt="" aria-hidden="true">
       <div class="jr-in jr-narrow jr-center">
         <h2 class="jr-big rv" id="h-hug">קשישה הנושקת לגיל 90, שאחרי 40 שנה שלא ציירה, חיבקה אותי בסוף המפגש.</h2>
@@ -1336,7 +1407,8 @@ body { background: var(--paper) url(/images/1on1/paper.webp) 0 0 / 384px; }
       </div>
     </section>
 
-    <section class="jr-try" aria-labelledby="h-try">
+    <section class="jr-tone t-cream jr-try" aria-labelledby="h-try">
+      <i class="jr-edge e-a" aria-hidden="true"></i>
       <p class="jr-kicker">שולחן צבעי המים</p>
       <h2 class="jr-trytitle" id="h-try">אין דרך לטעות</h2>
       <p class="jr-trysub">בחרו צבע בקופסה וגעו בדף. רגע קטן של שקט ומכחול.</p>
@@ -1355,7 +1427,8 @@ body { background: var(--paper) url(/images/1on1/paper.webp) 0 0 / 384px; }
       </div>
     </section>
 
-    <section class="jr-band surf-linen" aria-labelledby="h-voices">
+    <section class="jr-tone t-sky jr-band surf-linen" aria-labelledby="h-voices">
+      <i class="jr-edge e-b" aria-hidden="true"></i>
       <div class="jr-in">
         <p class="jr-kicker jr-center rv">קולות מהשטח</p>
         <h2 class="jr-big rv jr-center" style="--d:70ms" id="h-voices">מה אומרים על הליווי</h2>
@@ -1383,7 +1456,8 @@ body { background: var(--paper) url(/images/1on1/paper.webp) 0 0 / 384px; }
       </div>
     </section>
 
-    <section class="jr-band surf-paper" aria-labelledby="h-me">
+    <section class="jr-tone t-sand jr-band surf-paper" aria-labelledby="h-me">
+      <i class="jr-edge e-a" aria-hidden="true"></i>
       <div class="jr-in jr-split media-first">
         <figure class="jr-portrait-art jr-bloom-wrap rv">
           <img class="jr-bloom-pigment" src="/images/1on1/wash-warm.webp" alt="" aria-hidden="true" style="--rot:-10deg;--op:.68;">
@@ -1408,7 +1482,8 @@ body { background: var(--paper) url(/images/1on1/paper.webp) 0 0 / 384px; }
       </div>
     </section>
 
-    <section class="jr-band surf-mineral" aria-labelledby="h-one">
+    <section class="jr-tone t-cream jr-band surf-mineral" aria-labelledby="h-one">
+      <i class="jr-edge e-b" aria-hidden="true"></i>
       <div class="jr-grain" aria-hidden="true"></div>
       <div class="jr-in jr-narrow">
         <p class="jr-kicker rv">למה אחד על אחד</p>
@@ -1422,29 +1497,31 @@ body { background: var(--paper) url(/images/1on1/paper.webp) 0 0 / 384px; }
       </div>
     </section>
 
-    <section class="jr-band surf-sky" aria-labelledby="h-how" id="sec-steps">
+    <section class="jr-tone t-sage jr-band surf-sky" aria-labelledby="h-how" id="sec-steps">
+      <i class="jr-edge e-a" aria-hidden="true"></i>
       <div class="jr-in">
         <p class="jr-kicker rv">איך זה נראה</p>
         <h2 class="jr-big rv" style="--d:70ms" id="h-how">כל מפגש מתחיל בדמיון מודרך, שמגיע ברגע, בלי שום תכנון מראש.</h2>
         <p class="jr-p rv" style="--d:130ms">מתוכו אנחנו יוצאים ליצירה עם צבעי מים ועוד טכניקות שכיף לחקור יחד. יש מקום לשיחה, לציור, למשחק, לפעילות קוגניטיבית, ואפילו לשירה עם שירונים. כל מה שנותן לגוף להיזכר, לנוח ולהרגיש יותר בבית.</p>
         <ol class="jr-visit">
           <li class="rv">
-            <figure class="jr-soft jr-soft-a"><img class="jr-soft-img" src="/images/1on1/step-meet.webp" width="1400" height="803" alt="שולחן היצירה בסטודיו עם שני כיסאות, נייר וצבעים"></figure>
+            <figure class="jr-soft jr-step-1 jr-bloom-wrap rv"><img class="jr-bloom-pigment" src="/images/1on1/wash-teal.webp" alt="" aria-hidden="true" style="--rot:8deg;--op:.6;"><img class="jr-soft-img" src="/images/1on1/step-meet.webp" width="1400" height="803" alt="שולחן היצירה בסטודיו עם שני כיסאות, נייר וצבעים"></figure>
             <div><b>נפגשים</b><p>אצלי בסטודיו או אצלך בבית, עם כל חומרי היצירה.</p></div>
           </li>
           <li class="rv">
-            <figure class="jr-soft jr-soft-b"><img class="jr-soft-img" src="/images/1on1/step-imagine.webp" width="960" height="667" alt="ציור פסטל של צורות זורמות וצבעוניות"></figure>
+            <figure class="jr-soft jr-step-2 jr-bloom-wrap rv"><img class="jr-bloom-pigment" src="/images/1on1/wash-warm.webp" alt="" aria-hidden="true" style="--rot:-14deg;--op:.6;"><img class="jr-soft-img" src="/images/1on1/step-imagine.webp" width="960" height="667" alt="ציור פסטל של צורות זורמות וצבעוניות"></figure>
             <div><b>מתחילים מדמיון</b><p>רגע של שקט, ומשם הדרך נפתחת.</p></div>
           </li>
           <li class="rv">
-            <figure class="jr-soft jr-soft-a"><img class="jr-soft-img" src="/images/1on1/step-paint.webp" width="1400" height="933" alt="ידיים מציירות דיוקן בצבעי מים"></figure>
+            <figure class="jr-soft jr-step-3 jr-bloom-wrap rv"><img class="jr-bloom-pigment" src="/images/1on1/wash-teal.webp" alt="" aria-hidden="true" style="--rot:168deg;--op:.6;"><img class="jr-soft-img" src="/images/1on1/step-paint.webp" width="1400" height="933" alt="ידיים מציירות דיוקן בצבעי מים"></figure>
             <div><b>נותנים לצבע לדבר</b><p>מים, צבע ונייר. אין נכון ואין לא נכון.</p></div>
           </li>
         </ol>
       </div>
     </section>
 
-    <section class="jr-gallery surf-linen" aria-labelledby="h-gal">
+    <section class="jr-tone t-sand jr-gallery surf-linen" aria-labelledby="h-gal">
+      <i class="jr-edge e-b" aria-hidden="true"></i>
       <div class="jr-in">
         <h2 class="jr-gtitle rv" id="h-gal">מעבודותיי</h2>
         <p class="jr-gsub rv" style="--d:60ms">ציורים מקוריים בעבודת יד מהסטודיו</p>
@@ -1458,7 +1535,8 @@ body { background: var(--paper) url(/images/1on1/paper.webp) 0 0 / 384px; }
       </div>
     </section>
 
-    <section class="jr-band surf-paper jr-faq" aria-labelledby="h-faq">
+    <section class="jr-tone t-cream jr-band surf-paper jr-faq" aria-labelledby="h-faq">
+      <i class="jr-edge e-a" aria-hidden="true"></i>
       <div class="jr-in">
         <p class="jr-kicker rv">פרטים ושאלות נפוצות</p>
         <h2 class="jr-big rv" style="--d:60ms" id="h-faq">מה כדאי לדעת</h2>
@@ -1508,7 +1586,8 @@ body { background: var(--paper) url(/images/1on1/paper.webp) 0 0 / 384px; }
       </div>
     </section>
 
-    <section class="jr-end surf-sage" aria-labelledby="h-end">
+    <section class="jr-tone t-sky jr-end surf-sage" aria-labelledby="h-end">
+      <i class="jr-edge e-b" aria-hidden="true"></i>
       <div class="jr-in jr-narrow">
         <h2 class="jr-big rv" id="h-end">מוזמנים לכתוב לי, להתקשר, או להעביר באהבה למי שזה עשוי להתאים לו.</h2>
         <p class="jr-p rv" style="--d:70ms">אין כאן טופס למלא. רק שיחת היכרות קצרה, בלי שום התחייבות.</p>
