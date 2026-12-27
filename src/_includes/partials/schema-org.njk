@@ -1,5 +1,6 @@
 {#- Who Gal is and what the studio is, on every page. Wording comes from the
-    site's own About page. Keep the art and the art therapy side by side. -#}
+    site's own About page. Art therapy sessions are a
+    service on offer, never a job title. -#}
 {%- set isEn = locale == "en" -%}
 {%- set plainName = "Gal Disegni" if isEn else site.businessLegalName -%}
 {%- set otherNames = [site.businessLegalName, site.brand] if isEn else [site.brand, "Gal Disegni"] -%}
@@ -16,7 +17,7 @@
       "url": "{{ site.siteUrl }}{{ locale | localePrefix }}/about/",
       "image": "{{ site.siteUrl }}/images/disegni-profile.webp",
       "description": {{ about.bioLead | dump | safe }},
-      "jobTitle": {{ (["Visual Artist", "Creative Arts Therapist (C.A.T)"] if isEn else ["אמן ויוצר חזותי", "מטפל בתרפיה באמנות (C.A.T)"]) | dump | safe }},
+      "jobTitle": {{ ("Visual Artist" if isEn else "אמן ויוצר חזותי") | dump | safe }},
       "knowsAbout": {{ (["Original art", "Commissioned portraits", "Soul Painting", "Creative Arts Therapy", "Art workshops"] if isEn else ["אמנות מקורית", "פורטרטים בהזמנה", "ציור נשמתי", "תרפיה באמנות", "סדנאות אמנות"]) | dump | safe }},
       "worksFor": { "@id": "{{ site.siteUrl }}/#business" },
       "sameAs": [{% for s in site.socials %}"{{ s.href }}"{% if not loop.last %}, {% endif %}{% endfor %}]
