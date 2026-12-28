@@ -3,11 +3,38 @@ const localize = require("./src/_lib/localize.js");
 const buildShopCategories = require("./src/_lib/buildShopCategories.js");
 const artworksLoader = require("./src/_data/artworks.js");
 const apparelItemsLoader = require("./src/_data/apparelItems.js");
+const gitDate = require("./src/_lib/gitDate.js");
+const localHref = require("./src/_lib/localHref.js");
+const fs = require("fs");
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addWatchTarget("css");
   eleventyConfig.addWatchTarget("js");
   eleventyConfig.addPassthroughCopy({ "src/images/uploads": "images/uploads" });
+
+  eleventyConfig.addFilter("localHref", localHref);
+  // Links typed in the CMS or templates without a language stay in Hebrew on
+  // Hebrew pages. The language toggle (hreflang) is the one link that crosses.
+  eleventyConfig.addTransform("hebrewLinks", function (html) {
+    if (!this.page.url || !this.page.url.startsWith("/he/")) return html;
+    return html.replace(/<a\b[^>]*>/g, (tag) =>
+      tag.includes("hreflang=")
+        ? tag
+        : tag.replace(/(\shref=")([^"]*)/, (m, attr, href) => attr + localHref(href, "he"))
+    );
+  });
+
+  eleventyConfig.addFilter("firstAdded", gitDate.firstAdded);
+  // The files that hold a page's own content: its CMS entry for catalog and
+  // workshop pages, otherwise the template plus the CMS page it reads.
+  eleventyConfig.addFilter("pageLastChanged", function (p) {
+    const entry = p.data.entry || {};
+    if (entry.artwork) return gitDate.lastChanged(["src/content/artworks/" + entry.artwork.slug + ".json"]);
+    if (entry.item) return gitDate.lastChanged(["src/content/apparel/" + entry.item.slug + ".json"]);
+    if (entry.w) return gitDate.lastChanged(["src/content/workshops/" + entry.w.slug + ".json"]);
+    const cmsPage = fs.readFileSync(p.inputPath, "utf8").match(/\bpages\.(\w+)/);
+    return gitDate.lastChanged([p.inputPath].concat(cmsPage ? "src/content/pages/" + cmsPage[1] + ".json" : []));
+  });
 
   eleventyConfig.addFilter("arraySlice", function (arr, start, end) {
     return arr.slice(start, end);
@@ -68,6 +95,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("signParas", function (str) {
     return String(str == null ? "" : str).split(/\r?\n\s*\r?\n/).map((p) => p.trim()).filter(Boolean);
   });
+
+  eleventyConfig.addFilter("digitsOnly", (str) => String(str == null ? "" : str).replace(/\D/g, ""));
 
   eleventyConfig.addFilter("numberFormat", function (n) {
     return Number(n).toLocaleString("en-US");

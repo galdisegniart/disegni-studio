@@ -12,8 +12,8 @@ scripts:
   - /js/product-gallery.js
   - /js/artwork-zoom.js
 eleventyComputed:
-  title: "{{ entry.artwork.name }} - {{ 'Original Art Print' if entry.locale == 'en' else 'הדפס אמנותי מקורי' }} | גל דִּיסֵנִי"
-  description: "{{ entry.artwork.name }}, {{ entry.artwork.description }}"
+  title: "{{ entry.artwork.name | safe }} - {{ 'Original Art Print' if entry.locale == 'en' else 'הדפס אמנותי מקורי' }} | {{ (site | localize(entry.locale)).brand | safe }}"
+  description: "{{ entry.artwork.name | safe }}, {{ entry.artwork.description | safe }}"
   ogImage: "{{ entry.artwork.image }}"
   locale: "{{ entry.locale }}"
   activeNav: "{{ 'Prints' if entry.locale == 'en' else 'הדפסים' }}"
@@ -40,11 +40,11 @@ eleventyComputed:
 {
   "@context": "https://schema.org",
   "@type": "Product",
-  "name": {{ (artwork.name ~ " - הדפס אמנותי") | dump | safe }},
+  "name": {{ (artwork.name ~ (" - Art Print" if isEn else " - הדפס אמנותי")) | dump | safe }},
   "image": "{{ site.siteUrl }}{{ artwork.image }}",
   "description": {{ (artwork.name ~ ", " ~ artwork.description) | dump | safe }},
   "url": "{{ site.siteUrl }}{{ page.url }}",
-  "brand": { "@id": "{{ site.siteUrl }}/#person" },
+  "brand": { "@type": "Brand", "name": {{ (site | localize(locale)).brand | dump | safe }} },
   "offers": {
     "@type": "AggregateOffer",
     "priceCurrency": "ILS",
@@ -53,6 +53,20 @@ eleventyComputed:
     "availability": "https://schema.org/InStock",
     "url": "{{ site.siteUrl }}{{ page.url }}"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VisualArtwork",
+  "@id": "{{ site.siteUrl }}/products/{{ artwork.slug }}/#artwork",
+  "name": {{ artwork.name | dump | safe }},
+  "description": {{ artwork.description | dump | safe }},
+  "image": "{{ site.siteUrl }}{{ artwork.image }}",
+  "artMedium": {{ artwork.galleryMedium | dump | safe }},
+  "creator": { "@id": "{{ site.siteUrl }}/#person" },
+  "copyrightHolder": { "@id": "{{ site.siteUrl }}/#person" },
+  "url": "{{ site.siteUrl }}{{ page.url }}"
 }
 </script>
 <script>
@@ -72,7 +86,7 @@ eleventyComputed:
 
 <section class="artwork-detail">
   {% set crumbs = [
-    { label: "Home" if locale == "en" else "בית", href: (locale | localePrefix) + "/" },
+    { label: "Home" if locale == "en" else "בית", href: "/" },
     { label: "Prints" if locale == "en" else "הדפסים", href: "/collections/prints/" },
     { label: artwork.name }
   ] %}
@@ -382,7 +396,7 @@ eleventyComputed:
       "description": {{ (artwork.testimony.text or artwork.name) | dump | safe }},
       "thumbnailUrl": "{{ site.siteUrl }}{{ artwork.testimony.video.poster or artwork.image }}",
       "contentUrl": "{{ site.siteUrl }}{{ artwork.testimony.video.file }}",
-      "uploadDate": "{{ buildDate }}"
+      "uploadDate": "{{ artwork.testimony.video.file | firstAdded }}"
     }
     </script>
     <video class="print-quality-video" controls playsinline{% if artwork.testimony.video.poster %} poster="{{ artwork.testimony.video.poster }}"{% endif %}>

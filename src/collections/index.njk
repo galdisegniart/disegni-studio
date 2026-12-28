@@ -7,8 +7,8 @@ pagination:
 layout: base.njk
 permalink: "{{ locale | localePrefix }}/collections/index.html"
 eleventyComputed:
-  title: "{{ (pages.shopIndex | localize(locale)).title }}"
-  description: "{{ (pages.shopIndex | localize(locale)).metaDescription }}"
+  title: "{{ (pages.shopIndex | localize(locale)).title | safe }}"
+  description: "{{ (pages.shopIndex | localize(locale)).metaDescription | safe }}"
   activeNav: "{{ 'Shop' if locale == 'en' else 'חנות' }}"
 ---
 {% set p = pages.shopIndex | localize(locale) %}

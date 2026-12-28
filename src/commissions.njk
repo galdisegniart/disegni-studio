@@ -10,8 +10,8 @@ scripts:
   - /js/intro-video.js
 permalink: "{{ locale | localePrefix }}/commissions/index.html"
 eleventyComputed:
-  title: "{{ (pages.commissions | localize(locale)).title }}"
-  description: "{{ (pages.commissions | localize(locale)).metaDescription }}"
+  title: "{{ (pages.commissions | localize(locale)).title | safe }}"
+  description: "{{ (pages.commissions | localize(locale)).metaDescription | safe }}"
   ogImage: "{{ (pages.commissions | localize(locale)).heroImage }}"
   activeNav: "{{ 'Commissions' if locale == 'en' else 'יצירות בהזמנה' }}"
 ---
@@ -157,7 +157,7 @@ eleventyComputed:
           "description": {{ (cs.testimonialText or cs.story or p.title) | dump | safe }},
           "thumbnailUrl": "{{ site.siteUrl }}{{ cs.testimonialVideoPoster or cs.image }}",
           "contentUrl": "{{ site.siteUrl }}{{ cs.testimonialVideo }}",
-          "uploadDate": "{{ buildDate }}"
+          "uploadDate": "{{ cs.testimonialVideo | firstAdded }}"
         }
         </script>
         <video class="case-study-video" controls playsinline{% if cs.testimonialVideoPoster %} poster="{{ cs.testimonialVideoPoster }}"{% endif %}>

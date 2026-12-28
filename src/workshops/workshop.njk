@@ -7,8 +7,8 @@ pagination:
 permalink: "{{ entry.locale | localePrefix }}/workshops/{{ entry.w.slug }}/index.html"
 layout: base.njk
 eleventyComputed:
-  title: "{{ entry.w.title }}"
-  description: "{{ entry.w.metaDescription }}"
+  title: "{{ entry.w.title | safe }}"
+  description: "{{ entry.w.metaDescription | safe }}"
   ogImage: "{{ entry.w.heroImage }}"
   activeNav: "{{ entry.w.cardTitle }}"
   locale: "{{ entry.locale }}"

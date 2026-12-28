@@ -7,8 +7,8 @@ pagination:
 permalink: "/workshops/{{ w.slug }}/booking-calendar/index.html"
 layout: base.njk
 eleventyComputed:
-  title: "תיאום מועד - {{ w.cardTitle }} | גל דִּיסֵנִי"
-  description: "בדקו זמינות ותאמו יום ושעה ל{{ w.cardTitle }} עם גל דִּיסֵנִי."
+  title: "תיאום מועד - {{ w.cardTitle | safe }} | גל דִּיסֵנִי"
+  description: "בדקו זמינות ותאמו יום ושעה ל{{ w.cardTitle | safe }} עם גל דִּיסֵנִי."
   activeNav: "{{ w.cardTitle }}"
 scripts:
   - /js/booking-calendar.js

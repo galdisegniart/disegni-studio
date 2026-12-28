@@ -10,8 +10,8 @@ noindex: true
 scripts:
   - /js/thank-you.js
 eleventyComputed:
-  title: "{{ (pages.thankYou | localize(locale)).title }}"
-  description: "{{ (pages.thankYou | localize(locale)).metaDescription }}"
+  title: "{{ (pages.thankYou | localize(locale)).title | safe }}"
+  description: "{{ (pages.thankYou | localize(locale)).metaDescription | safe }}"
 ---
 {% set p = pages.thankYou | localize(locale) %}
 <section class="thank-you section" data-thank-you

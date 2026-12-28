@@ -10,8 +10,8 @@ permalink: "{{ locale | localePrefix }}/collections/stickers/index.html"
 scripts:
   - /js/mark-list.js
 eleventyComputed:
-  title: "{{ (pages.stickers | localize(locale)).title }}"
-  description: "{{ (pages.stickers | localize(locale)).metaDescription }}"
+  title: "{{ (pages.stickers | localize(locale)).title | safe }}"
+  description: "{{ (pages.stickers | localize(locale)).metaDescription | safe }}"
   activeNav: "{{ 'Shop' if locale == 'en' else 'חנות' }}"
 ---
 {% include "partials/category-strip.njk" %}

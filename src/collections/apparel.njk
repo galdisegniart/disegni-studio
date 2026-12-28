@@ -11,8 +11,8 @@ scripts:
   - /js/catalog-filter.js
   - /js/mark-list.js
 eleventyComputed:
-  title: "{{ (pages.apparel | localize(locale)).title }}"
-  description: "{{ (pages.apparel | localize(locale)).metaDescription }}"
+  title: "{{ (pages.apparel | localize(locale)).title | safe }}"
+  description: "{{ (pages.apparel | localize(locale)).metaDescription | safe }}"
   activeNav: "{{ 'Shop' if locale == 'en' else 'חנות' }}"
 ---
 {% include "partials/category-strip.njk" %}

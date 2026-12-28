@@ -10,8 +10,8 @@ permalink: "{{ locale | localePrefix }}/collections/originals/index.html"
 scripts:
   - /js/mark-list.js
 eleventyComputed:
-  title: "{{ (pages.originals | localize(locale)).title }}"
-  description: "{{ (pages.originals | localize(locale)).metaDescription }}"
+  title: "{{ (pages.originals | localize(locale)).title | safe }}"
+  description: "{{ (pages.originals | localize(locale)).metaDescription | safe }}"
   activeNav: "{{ 'Available Originals' if locale == 'en' else 'מקוריות זמינות' }}"
 ---
 {% include "partials/category-strip.njk" %}

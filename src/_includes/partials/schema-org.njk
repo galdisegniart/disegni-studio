@@ -1,3 +1,10 @@
+{#- Who Gal is and what the studio is, on every page. Wording comes from the
+    site's own About page. Art therapy sessions are a
+    service on offer, never a job title. -#}
+{%- set isEn = locale == "en" -%}
+{%- set plainName = "Gal Disegni" if isEn else site.businessLegalName -%}
+{%- set otherNames = [site.businessLegalName, site.brand] if isEn else [site.brand, "Gal Disegni"] -%}
+{%- set about = pages.about | localize(locale or "he") -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -5,21 +12,37 @@
     {
       "@type": "Person",
       "@id": "{{ site.siteUrl }}/#person",
-      "name": "{{ site.brand }}",
-      "url": "{{ site.siteUrl }}/about/",
+      "name": {{ plainName | dump | safe }},
+      "alternateName": {{ otherNames | dump | safe }},
+      "url": "{{ site.siteUrl }}{{ locale | localePrefix }}/about/",
       "image": "{{ site.siteUrl }}/images/disegni-profile.webp",
-      "jobTitle": "{{ 'Visual Artist' if locale == 'en' else 'אמן ויוצר חזותי' }}",
+      "description": {{ about.bioLead | dump | safe }},
+      "jobTitle": {{ ("Visual Artist" if isEn else "אמן ויוצר חזותי") | dump | safe }},
+      "knowsAbout": {{ (["Original art", "Commissioned portraits", "Soul Painting", "Creative Arts Therapy", "Art workshops"] if isEn else ["אמנות מקורית", "פורטרטים בהזמנה", "ציור נשמתי", "תרפיה באמנות", "סדנאות אמנות"]) | dump | safe }},
+      "worksFor": { "@id": "{{ site.siteUrl }}/#business" },
       "sameAs": [{% for s in site.socials %}"{{ s.href }}"{% if not loop.last %}, {% endif %}{% endfor %}]
     },
     {
       "@type": "LocalBusiness",
       "@id": "{{ site.siteUrl }}/#business",
-      "name": "{{ site.brand }}",
+      "name": {{ plainName | dump | safe }},
+      "alternateName": {{ otherNames | dump | safe }},
       "url": "{{ site.siteUrl }}/",
       "image": "{{ site.siteUrl }}/images/disegni-profile.webp",
       "founder": { "@id": "{{ site.siteUrl }}/#person" },
-      "address": { "@type": "PostalAddress", "addressLocality": "חדרה", "addressCountry": "IL" },
+      "telephone": "{{ site.businessPhoneLink }}",
+      "email": "{{ site.supportEmail }}",
+      "address": { "@type": "PostalAddress", "addressLocality": "{{ 'Hadera' if isEn else site.businessCity }}", "addressCountry": "IL" },
       "sameAs": [{% for s in site.socials %}"{{ s.href }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.siteUrl }}/#website",
+      "name": {{ plainName | dump | safe }},
+      "alternateName": {{ otherNames | dump | safe }},
+      "url": "{{ site.siteUrl }}/",
+      "inLanguage": ["en", "he"],
+      "publisher": { "@id": "{{ site.siteUrl }}/#business" }
     }
   ]
 }

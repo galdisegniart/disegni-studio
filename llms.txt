@@ -1,8 +1,8 @@
 # Gal Disegni
 
-> Original hand-painted art, portraits, art prints, and visionary-art workshops by Israeli artist Gal Disegni, based in Hadera, Israel. Site is bilingual: English (default, root URLs) and Hebrew (/he/ prefix).
+> Original hand-painted art, portraits, art prints, art workshops, and 1-on-1 Creative Arts Therapy sessions by Israeli artist Gal Disegni (Hebrew: גל דיסני), based in Hadera, Israel. Site is bilingual: English (default, root URLs) and Hebrew (/he/ prefix).
 
-Gal Disegni creates original paintings and portraits (realistic, intuitive, and visionary styles - completely original, no AI), sells fine art prints and apparel of his artwork, takes private commissions, and runs in-person and ongoing art workshops.
+Gal Disegni creates original paintings and portraits (realistic, intuitive, and visionary styles - completely original, no AI), sells fine art prints and apparel of his artwork, takes private commissions, runs in-person and ongoing art workshops, and guides individuals in 1-on-1 Creative Arts Therapy sessions.
 
 ## Shop
 - [All Prints](https://disegni.studio/collections/prints/): fine art paper, stretched canvas, and framed prints of original artworks, made to order
@@ -11,14 +11,21 @@ Gal Disegni creates original paintings and portraits (realistic, intuitive, and 
 - [Stickers](https://disegni.studio/collections/stickers/)
 - [Gallery / all artworks](https://disegni.studio/)
 
+## 1-on-1 Creative Arts Therapy sessions
+- [1-on-1 sessions (Hebrew page)](https://disegni.studio/he/workshops/1-on-1-sessions/): personal one-hour sessions for adults and seniors, including people with memory decline, in the Hadera studio or at the client's home. No painting experience needed, all materials included. This is creative guidance, not clinical treatment.
+- Price: 300 ILS in the studio, 350 ILS at the client's home, 375 ILS in more distant towns (such as Zichron Yaakov)
+- Area: Hadera, Pardes Hanna-Karkur, Zichron Yaakov, Binyamina-Givat Ada, Emek Hefer, Or Akiva, Kfar HaRoeh, Menashe Regional Council
+
 ## Commissions
 - [Commissions](https://disegni.studio/commissions/): custom personal portraits and paintings, private inquiry process, multiple tiers and price points
+- [Home entrance sign (Hebrew page)](https://disegni.studio/signs/): a hand-painted wooden sign for a home, studio, or clinic, up to 40 cm, 1,800 ILS, ready within 6 weeks of the meeting, pickup from Hadera
 
 ## Workshops
 - [All Workshops](https://disegni.studio/workshops/): visionary-art painting workshops, in Hadera, Israel and ongoing/online formats
 - [Daily Art Workshop](https://disegni.studio/workshops/daily-art/)
 - [Ongoing Workshop](https://disegni.studio/workshops/monthly-art/)
 - [8-Session Track](https://disegni.studio/workshops/structured-art/)
+- [Soul Connection](https://disegni.studio/workshops/soul-connection/): a personal Zoom session of guided visualization, from anywhere in the world
 
 ## About & Policies
 - [About Gal Disegni](https://disegni.studio/about/)
@@ -31,4 +38,5 @@ Gal Disegni creates original paintings and portraits (realistic, intuitive, and 
 ## Notes
 - All artwork is genuinely hand-made by Gal Disegni - no AI-generated art.
 - Prices are shown in ILS (₪); international shipping available, shipping cost calculated by size/quantity at checkout.
-- Hebrew version of every page above is available at the same path under /he/ (e.g. https://disegni.studio/he/commissions/).
+- Unless marked as a Hebrew page, every page above has a Hebrew version at the same path under /he/ (e.g. https://disegni.studio/he/commissions/).
+- Phone and WhatsApp: +972-54-688-7030

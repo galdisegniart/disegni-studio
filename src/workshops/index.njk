@@ -6,8 +6,8 @@ pagination:
   addAllPagesToCollections: true
 layout: base.njk
 eleventyComputed:
-  title: "{{ (pages.workshopsIndex | localize(locale)).title }}"
-  description: "{{ (pages.workshopsIndex | localize(locale)).metaDescription }}"
+  title: "{{ (pages.workshopsIndex | localize(locale)).title | safe }}"
+  description: "{{ (pages.workshopsIndex | localize(locale)).metaDescription | safe }}"
   ogImage: "{{ (pages.workshopsIndex | localize(locale)).promoVideoPoster }}"
   activeNav: "{{ 'Workshops' if locale == 'en' else 'סדנאות' }}"
 permalink: "{{ locale | localePrefix }}/workshops/index.html"
@@ -28,7 +28,7 @@ scripts:
     "description": {{ w.metaDescription | dump | safe }},
     "thumbnailUrl": "{{ site.siteUrl }}{{ w.promoVideoPoster }}",
     "contentUrl": "{{ site.siteUrl }}{{ w.promoVideoFile }}",
-    "uploadDate": "{{ buildDate }}"
+    "uploadDate": "{{ w.promoVideoFile | firstAdded }}"
   }
   </script>
   <div class="workshop-hero-media{{ ' has-overlay' if w.heroVideoOverlay }}">

@@ -6,7 +6,7 @@ eleventyExcludeFromCollections: true
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for p in collections.all -%}
 {%- if p.url and not p.data.noindex and p.url != "/404.html" and not ("/booking-calendar/" in p.url) %}
-  <url><loc>{{ site.siteUrl }}{{ p.url }}</loc><lastmod>{{ buildDate }}</lastmod></url>
+  <url><loc>{{ site.siteUrl }}{{ p.url }}</loc>{% set changed = p | pageLastChanged %}{% if changed %}<lastmod>{{ changed }}</lastmod>{% endif %}</url>
 {% endif -%}
 {%- endfor %}
 </urlset>

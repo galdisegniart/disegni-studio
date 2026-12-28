@@ -7,8 +7,8 @@ pagination:
 permalink: "{{ locale | localePrefix }}/about/index.html"
 layout: base.njk
 eleventyComputed:
-  title: "{{ (pages.about | localize(locale)).title }}"
-  description: "{{ (pages.about | localize(locale)).metaDescription }}"
+  title: "{{ (pages.about | localize(locale)).title | safe }}"
+  description: "{{ (pages.about | localize(locale)).metaDescription | safe }}"
   ogImage: "{{ (pages.about | localize(locale)).portrait }}"
   activeNav: "{{ 'About' if locale == 'en' else 'אודות' }}"
 ---

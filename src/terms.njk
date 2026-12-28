@@ -7,8 +7,8 @@ pagination:
 layout: base.njk
 permalink: "{{ locale | localePrefix }}/terms/index.html"
 eleventyComputed:
-  title: "{{ (pages.terms | localize(locale)).title }}"
-  description: "{{ (pages.terms | localize(locale)).metaDescription }}"
+  title: "{{ (pages.terms | localize(locale)).title | safe }}"
+  description: "{{ (pages.terms | localize(locale)).metaDescription | safe }}"
 ---
 {% set p = pages.terms | localize(locale) %}
 {% set isEn = locale == "en" %}
