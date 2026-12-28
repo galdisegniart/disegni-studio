@@ -14,7 +14,7 @@
     {% for item in siteL.nav %}
     {% if item.visible != false %}
     {% if item.href == "/workshops/" %}
-    {% set navChildren = workshops | localizeAll(locale) | workshopNavChildren %}
+    {% set navChildren = (workshops | localizeAll(locale) | workshopNavChildren).concat(item.children or []) %}
     {% else %}
     {% set navChildren = item.children %}
     {% endif %}
@@ -78,7 +78,8 @@
       </a>
       {% endif %}
       {% endfor %}
-      {% else %}
+      {% endif %}
+      {% if not item.children or item.href == "/workshops/" %}
       <a class="header-search-result" href="{{ '' if item.noPrefix else prefix }}{{ item.href }}" data-search-text="{{ item.label }}" hidden>
         <span>{{ 'Category' if isEn else 'קטגוריה' }}</span>
         <strong>{{ item.label }}</strong>

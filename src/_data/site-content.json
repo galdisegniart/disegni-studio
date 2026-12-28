@@ -49,18 +49,20 @@
       {
         "label": "סדנאות",
         "href": "/workshops/",
-        "visible": true
+        "visible": true,
+        "children": [
+          {
+            "label": "סשנים אחד על אחד",
+            "href": "/workshops/1-on-1-sessions/",
+            "visible": true
+          }
+        ]
       },
       {
         "label": "פרינט קלאב",
         "href": "/he/print-club/",
         "noPrefix": true,
         "visible": true
-      },
-      {
-        "label": "סשנים אחד על אחד",
-        "href": "/workshops/1-on-1-sessions/",
-        "visible": false
       },
       {
         "label": "אודות",
