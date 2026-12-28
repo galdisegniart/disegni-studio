@@ -31,16 +31,9 @@
       return;
     }
     if (toggle) toggle.hidden = false;
-    // In Israel and the browser itself is set to Hebrew - very likely a
-    // Hebrew reader landing on the English default, so send them to the
-    // Hebrew version once rather than making them find the toggle.
-    var browserLangs = navigator.languages || [navigator.language || ""];
-    var looksHebrew = browserLangs.some(function (lang) {
-      return /^he/i.test(lang);
-    });
-    if (looksHebrew) {
-      window.location.replace("/he" + window.location.pathname + window.location.search);
-    }
+    // Visitors in Israel get the Hebrew version, whatever language their
+    // browser is set to. The English toggle stays there for anyone who wants it.
+    window.location.replace("/he" + window.location.pathname + window.location.search);
   }
 
   var cachedRaw = null;
