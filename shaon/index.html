@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14161c">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="שעון">
+<title>שעון נוכחות</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#14161c;color:#f3f1ec;font:17px system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:520px;margin:0 auto;padding:18px 16px 48px;display:grid;gap:12px}
+.status{color:#b9b6ad;min-height:24px}
+.status b{color:#f3f1ec;font-variant-numeric:tabular-nums}
+.top{background:#1d2029;border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#timer{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;text-align:right;line-height:1.1}
+.top.on #timer{color:#7bd389}
+#big{flex:none;min-width:112px;min-height:64px;border-radius:14px;border:0;font:700 22px system-ui,-apple-system,"Segoe UI",sans-serif;color:#14161c;background:#7bd389;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#big.out{background:#ef8a76}
+#big:active{transform:scale(.97)}
+#wsBtn{min-height:56px;border-radius:14px;border:0;font:700 20px system-ui,-apple-system,"Segoe UI",sans-serif;color:#14161c;background:#e8c26a;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#wsBtn:active{transform:scale(.98)}
+.top.ws{outline:2px solid #e8c26a}
+.top.ws #timer{color:#e8c26a}
+.tag{color:#e8c26a;font-size:14px;margin-inline-start:8px}
+label.chk{display:flex;align-items:center;gap:10px;color:#f3f1ec;font-size:17px}
+label.chk input{width:22px;height:22px;padding:0}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.card{background:#1d2029;border-radius:14px;padding:12px 14px}
+.card small{display:block;color:#b9b6ad;font-size:14px}
+.card b{font-size:22px;font-variant-numeric:tabular-nums}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bar h2{margin:0;font-size:19px}
+button.s{font:inherit;color:inherit;background:#262a35;border:0;border-radius:10px;padding:10px 14px;touch-action:manipulation}
+#days{display:grid;gap:10px}
+.day{background:#1d2029;border-radius:14px;padding:10px 14px;display:grid;gap:6px}
+.day>div:first-child{display:flex;justify-content:space-between;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;color:#d6d3ca;font-variant-numeric:tabular-nums;padding:6px 0;border-top:1px solid #2b2f3b;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;text-align:inherit}
+.row .t{direction:ltr;unicode-bidi:isolate}
+.empty{color:#b9b6ad;text-align:center;padding:16px}
+dialog{background:#1d2029;color:#f3f1ec;border:0;border-radius:16px;padding:18px;width:min(92vw,400px)}
+dialog::backdrop{background:#000a}
+dialog form,.box{display:grid;gap:12px}
+dialog h2{margin:0;font-size:19px}
+label{display:grid;gap:4px;color:#b9b6ad;font-size:15px}
+input{font:inherit;padding:12px;border-radius:10px;border:1px solid #3a3f4b;background:#14161c;color:inherit;width:100%;min-width:0}
+input[type=datetime-local],input[type=date]{direction:ltr;text-align:right;color-scheme:dark;min-height:48px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts button{flex:1 1 100px}
+button.s.save{background:#e8c26a;color:#14161c;font-weight:700}
+.del{color:#ff9d8a!important}
+.msg{color:#ff9d8a;text-align:center;min-height:20px}
+#wsBox{border:2px solid #e8c26a;border-radius:14px;padding:10px 12px;display:grid;gap:8px}
+#wsBox h3{margin:0;font-size:16px;color:#e8c26a}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px}
+.chip{font:inherit;color:#14161c;background:#e8c26a;border:0;border-radius:10px;padding:6px 4px;display:grid;justify-items:center;line-height:1.25}
+.chip b{font-size:18px}
+.chip span{font-size:13px;direction:ltr}
+.row.isws{background:#e8c26a26;border-inline-start:4px solid #e8c26a;padding-inline:8px}
+.note{color:#b9b6ad;font-size:14px;text-align:center;margin:0}
+#install{border:1px dashed #e8c26a;border-radius:14px;padding:10px 12px;color:#f3f1ec;font-size:15px;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="bar">
+    <div class="note" id="who"></div>
+    <button class="s" id="setBtn">הגדרות וגיבוי</button>
+  </div>
+  <div id="install" hidden></div>
+  <div class="top" id="top">
+    <div><div id="timer">0:00:00</div><div class="status" id="status"></div></div>
+    <button id="big">כניסה</button>
+  </div>
+  <button id="wsBtn">הנחיית סדנה</button>
+  <button class="s" id="backBtn" style="justify-self:center">התחלתי קודם, לרשום שעת כניסה</button>
+  <div class="msg" id="msg"></div>
+  <div class="cards">
+    <div class="card"><small>היום</small><b id="today">0:00</b></div>
+    <div class="card"><small>השבוע</small><b id="week">0:00</b></div>
+    <div class="card"><small>החודש</small><b id="monthTotal">0:00</b></div>
+  </div>
+  <div id="wsBox"><h3 id="wsLine"></h3><div class="chips" id="wsChips"></div></div>
+  <div class="bar">
+    <button class="s" id="prev" aria-label="חודש קודם">&rarr;</button>
+    <h2 id="monthTitle"></h2>
+    <button class="s" id="next" aria-label="חודש הבא">&larr;</button>
+  </div>
+  <div class="acts">
+    <button class="s" id="addBtn">הוספת משמרת ששכחתי</button>
+    <button class="s" id="addWsBtn">הוספת סדנה שהייתה</button>
+    <button class="s" id="offBtn">סימון יום ללא עבודה</button>
+    <button class="s" id="xlsBtn">ייצוא לאקסל</button>
+    <button class="s" id="pdfBtn">ייצוא ל-PDF</button>
+  </div>
+  <div id="days"></div>
+  <p class="note">תיעוד אישי בלבד, לא מחליף את מערכת הנוכחות הרשמית.<br>הנתונים נשמרים רק במכשיר הזה.</p>
+</main>
+
+<dialog id="dlg">
+  <form id="f">
+    <h2 id="dlgTitle">תיקון משמרת</h2>
+    <label>כניסה<input type="datetime-local" id="fIn" required></label>
+    <label id="fOutRow">יציאה<input type="datetime-local" id="fOut"></label>
+    <label class="chk"><input type="checkbox" id="fWs">הנחיית סדנה</label>
+    <div class="msg" id="fMsg"></div>
+    <div class="acts">
+      <button type="submit" class="s save">שמירה</button>
+      <button type="button" class="s" id="fCancel">ביטול</button>
+      <button type="button" class="s del" id="fDel">מחיקה</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="offDlg">
+  <form id="offForm">
+    <h2>יום ללא עבודה</h2>
+    <label>תאריך<input type="date" id="offDate" required></label>
+    <label>מה לרשום<input id="offLabel" maxlength="40" placeholder="לא עבדתי"></label>
+    <div class="acts">
+      <button type="submit" class="s save">שמירה</button>
+      <button type="button" class="s" id="offCancel">ביטול</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="setDlg">
+  <form id="setForm">
+    <h2 id="setTitle">הגדרות</h2>
+    <label>השם שלך<input id="sName" required maxlength="40" autocomplete="name"></label>
+    <label>מקום העבודה<input id="sPlace" required maxlength="40" autocomplete="organization"></label>
+    <div class="acts">
+      <button type="submit" class="s save">שמירה</button>
+      <button type="button" class="s" id="sCancel">סגירה</button>
+    </div>
+    <div class="box" id="backupBox">
+      <h2>גיבוי</h2>
+      <p class="note">מחיקת נתוני הדפדפן או החלפת טלפון מוחקות את הרישומים. כדאי לגבות פעם בחודש ולשמור את הקובץ מחוץ לטלפון.</p>
+      <p class="note" id="lastBackup"></p>
+    </div>
+    <div class="acts">
+      <button type="button" class="s" id="backupBtn">גיבוי לקובץ</button>
+      <button type="button" class="s" id="restoreBtn">שחזור מקובץ</button>
+    </div>
+    <div class="msg" id="sMsg"></div>
+    <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+  </form>
+</dialog>
+
+<script>
+const TZ = 'Asia/Jerusalem';
+const KEY = 'attendance.v1';
+const $ = (id) => document.getElementById(id);
+const say = (t) => { $('msg').textContent = t || ''; };
+const blank = () => ({ name: '', place: '', entries: [], off: [], backupAt: null });
+let data = blank(), broken = false, month = null, editing = null, startOnly = false;
+
+// ---------- storage: everything lives on this device only ----------
+const validIso = (v) => typeof v === 'string' && Number.isFinite(Date.parse(v));
+const validDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v)) && new Date(v).toISOString().startsWith(v);
+function clean(raw) {
+  if (!raw || !Array.isArray(raw.entries)) throw new Error('bad');
+  const entries = raw.entries.map((e) => {
+    if (!e || !validIso(e.in) || (e.out && !validIso(e.out))) throw new Error('bad');
+    return { id: String(e.id || newId()), in: new Date(e.in).toISOString(), out: e.out ? new Date(e.out).toISOString() : null, ...(e.kind === 'workshop' ? { kind: 'workshop' } : {}) };
+  }).sort((a, b) => a.in.localeCompare(b.in));
+  const off = (Array.isArray(raw.off) ? raw.off : []).filter((d) => d && validDate(d.date)).map((d) => ({ date: d.date, label: String(d.label || 'לא עבדתי').slice(0, 40) }));
+  return { name: String(raw.name || '').slice(0, 40), place: String(raw.place || '').slice(0, 40), entries, off, backupAt: validIso(raw.backupAt) ? raw.backupAt : null };
+}
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+function load() {
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); data = raw ? clean(JSON.parse(raw)) : blank(); broken = false; }
+  catch (_) {
+    // Never overwrite records that cannot be read: keep them and stop saving.
+    broken = true;
+    say(raw ? 'הנתונים השמורים פגומים. לא נמחק כלום. אפשר לשחזר מגיבוי.' : 'הדפדפן לא מאפשר שמירה. צאו ממצב פרטי.');
+  }
+}
+function save(next) {
+  try { localStorage.setItem(KEY, JSON.stringify(next)); data = next; return true; }
+  catch (_) { say('לא נשמר. אין מקום, או שהדפדפן במצב פרטי.'); return false; }
+}
+// Every change starts from what is stored now, so two open tabs cannot overwrite each other.
+function change(fn) {
+  load();
+  if (broken) return false;
+  const next = JSON.parse(JSON.stringify(data));
+  fn(next);
+  next.entries.sort((a, b) => a.in.localeCompare(b.in));
+  next.off.sort((a, b) => a.date.localeCompare(b.date));
+  const ok = save(next);
+  render();
+  return ok;
+}
+
+// ---------- time ----------
+const parts = (d, opts) => Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hourCycle: 'h23', ...opts }).formatToParts(d).map(p => [p.type, p.value]));
+const dayKey = (iso) => { const p = parts(new Date(iso), { year: 'numeric', month: '2-digit', day: '2-digit' }); return `${p.year}-${p.month}-${p.day}`; };
+const hhmm = (iso) => { const p = parts(new Date(iso), { hour: '2-digit', minute: '2-digit' }); return `${p.hour}:${p.minute}`; };
+const dur = (ms) => { const m = Math.max(0, Math.round(ms / 60000)); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
+const nowIso = () => new Date().toISOString();
+const isWs = (e) => !!e && e.kind === 'workshop';
+const openShift = () => data.entries.find(e => !e.out);
+const len = (e) => (e.out ? Date.parse(e.out) : Date.now()) - Date.parse(e.in);
+const sumLen = (list) => list.reduce((s, e) => s + len(e), 0);
+const dayTitle = (key) => new Intl.DateTimeFormat('he-IL', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'numeric' }).format(new Date(key + 'T12:00:00Z'));
+const monthFmt = (m, opts) => new Intl.DateTimeFormat('he-IL', { timeZone: 'UTC', ...opts }).format(new Date(m + '-15T12:00:00Z'));
+const monthTitle = () => monthFmt(month, { month: 'long', year: 'numeric' });
+const monthName = () => monthFmt(month, { month: 'long' });
+const shortDate = (k) => `${+k.slice(8, 10)}.${+k.slice(5, 7)}`;
+const fullDate = (k) => `${shortDate(k)}.${k.slice(0, 4)}`;
+const weekday = (k) => new Intl.DateTimeFormat('he-IL', { timeZone: 'UTC', weekday: 'long' }).format(new Date(k + 'T12:00:00Z'));
+// datetime-local value in Israel time <-> ISO
+const toLocalInput = (iso) => { const p = parts(new Date(iso), { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }); return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`; };
+function fromLocalInput(v) {
+  if (!v) return null;
+  const [d, t] = v.split('T'); const [y, mo, da] = d.split('-').map(Number); const [h, mi] = t.split(':').map(Number);
+  let guess = Date.UTC(y, mo - 1, da, h, mi);
+  for (let i = 0; i < 2; i++) { // correct by the zone offset at that moment
+    const p = parts(new Date(guess), { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    const shown = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+    guess += Date.UTC(y, mo - 1, da, h, mi) - shown;
+  }
+  return new Date(guess).toISOString();
+}
+
+// ---------- screen ----------
+function render() {
+  const open = openShift();
+  const big = $('big');
+  big.className = open ? 'out' : '';
+  big.textContent = open ? (isWs(open) ? 'סיום סדנה' : 'יציאה') : 'כניסה';
+  $('backBtn').hidden = !!open;
+  $('wsBtn').hidden = !!open;
+  $('who').textContent = [data.name, data.place].filter(Boolean).join(' · ');
+  const todayKey = dayKey(nowIso());
+  if (!month) month = todayKey.slice(0, 7);
+
+  if (open && len(open) > 14 * 3600 * 1000) say('המשמרת פתוחה יותר מ-14 שעות. אולי שכחת לצאת? אפשר לתקן אותה.');
+  const lastOut = [...data.entries].reverse().find(e => e.out);
+  $('status').innerHTML = open ? `${isWs(open) ? 'בהנחיית סדנה' : 'בעבודה'} מ <b>${hhmm(open.in)}</b>` : (lastOut ? `יצאת ב <b>${hhmm(lastOut.out)}</b>` : 'עוד לא נרשמה משמרת');
+  $('today').textContent = dur(sumLen(data.entries.filter(e => dayKey(e.in) === todayKey)));
+
+  const inMonth = data.entries.filter(e => dayKey(e.in).startsWith(month));
+  $('monthTotal').textContent = dur(sumLen(inMonth));
+  const ws = inMonth.filter(isWs);
+  $('wsBox').hidden = !ws.length;
+  $('wsLine').textContent = `סדנאות ב${monthName()}: ${ws.length} (${dur(sumLen(ws))} שעות)`;
+  $('wsChips').replaceChildren(...ws.map(e => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+    b.innerHTML = `<b>${shortDate(dayKey(e.in))}</b><span>${hhmm(e.in)}-${e.out ? hhmm(e.out) : ''}</span>`;
+    b.onclick = () => openDlg(e);
+    return b;
+  }));
+  $('xlsBtn').textContent = `אקסל: ${monthName()}`;
+  $('pdfBtn').textContent = `PDF: ${monthName()}`;
+  // The week starts on Sunday.
+  const sunday = new Date(todayKey + 'T12:00:00Z'); sunday.setUTCDate(sunday.getUTCDate() - sunday.getUTCDay());
+  const from = sunday.toISOString().slice(0, 10);
+  $('week').textContent = dur(sumLen(data.entries.filter(e => dayKey(e.in) >= from)));
+  tick();
+  $('monthTitle').textContent = monthTitle();
+
+  const byDay = {};
+  for (const e of inMonth) (byDay[dayKey(e.in)] ||= []).push(e);
+  const offDays = data.off.filter(d => d.date.startsWith(month) && !byDay[d.date]);
+  const keys = [...new Set([...Object.keys(byDay), ...offDays.map(d => d.date)])].sort().reverse();
+  const box = $('days');
+  box.innerHTML = '';
+  if (!keys.length) { box.innerHTML = '<div class="empty">אין רישומים בחודש הזה</div>'; return; }
+  for (const k of keys) {
+    const d = document.createElement('div'); d.className = 'day';
+    d.innerHTML = '<div><span></span><span></span></div>';
+    const [title, total] = d.firstChild.children;
+    title.textContent = dayTitle(k);
+    if (!byDay[k]) {
+      total.textContent = data.off.find(x => x.date === k).label;
+      const r = document.createElement('button'); r.className = 'row'; r.type = 'button'; r.textContent = 'הסרת הסימון';
+      r.onclick = () => change(n => { n.off = n.off.filter(x => x.date !== k); });
+      d.appendChild(r); box.appendChild(d); continue;
+    }
+    total.textContent = dur(sumLen(byDay[k]));
+    for (const e of byDay[k]) {
+      const r = document.createElement('button'); r.className = isWs(e) ? 'row isws' : 'row'; r.type = 'button';
+      r.innerHTML = `<span><span class="t">${hhmm(e.in)} - ${e.out ? hhmm(e.out) : 'פתוח'}</span>${isWs(e) ? '<span class="tag">סדנה</span>' : ''}</span><span>${dur(len(e))}</span>`;
+      r.onclick = () => openDlg(e);
+      d.appendChild(r);
+    }
+    box.appendChild(d);
+  }
+}
+
+// The running shift counts by the second.
+function tick() {
+  const open = openShift();
+  const s = open ? Math.max(0, Math.floor(len(open) / 1000)) : 0;
+  $('timer').textContent = `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  $('top').classList.toggle('on', !!open);
+  $('top').classList.toggle('ws', isWs(open));
+}
+
+// ---------- actions ----------
+let lastTap = 0;
+function toggle(kind) {
+  if (Date.now() - lastTap < 700) return; // a double tap must not enter and leave at once
+  lastTap = Date.now();
+  say('');
+  const ok = change(n => {
+    const open = n.entries.find(e => !e.out);
+    if (open) open.out = nowIso(); else n.entries.push({ id: newId(), in: nowIso(), out: null, ...(kind ? { kind } : {}) });
+  });
+  if (ok) { month = null; render(); if (navigator.vibrate) navigator.vibrate(40); }
+}
+$('big').onclick = () => toggle();
+$('wsBtn').onclick = () => toggle('workshop');
+
+function openDlg(e, startNow, ws) {
+  editing = e; startOnly = !!startNow;
+  $('fMsg').textContent = '';
+  $('dlgTitle').textContent = startNow ? 'מתי נכנסת?' : e ? 'תיקון משמרת' : ws ? 'הוספת סדנה שהייתה' : 'הוספת משמרת';
+  $('fOutRow').hidden = !!startNow;
+  $('fIn').value = e ? toLocalInput(e.in) : (startNow ? toLocalInput(nowIso()) : '');
+  // An open shift keeps an empty end, so its start can be fixed without inventing an end time.
+  $('fOut').value = e && e.out ? toLocalInput(e.out) : '';
+  $('fDel').hidden = !e;
+  $('fWs').checked = e ? isWs(e) : !!ws;
+  $('dlg').showModal();
+}
+$('fCancel').onclick = () => $('dlg').close();
+$('f').onsubmit = (ev) => {
+  ev.preventDefault();
+  const bad = (t) => { $('fMsg').textContent = t; };
+  const inn = fromLocalInput($('fIn').value), out = startOnly ? null : fromLocalInput($('fOut').value);
+  if (!inn) return bad('צריך שעת כניסה');
+  if (out && out <= inn) return bad('שעת היציאה צריכה להיות אחרי הכניסה');
+  if (!out) {
+    if (!editing && !startOnly) return bad('צריך שעת יציאה');
+    load();
+    if (data.entries.some(e => !e.out && (!editing || e.id !== editing.id))) return bad('כבר יש משמרת פתוחה. תקנו אותה או סיימו אותה.');
+    if (Date.parse(inn) > Date.now() + 60000) return bad('שעת הכניסה בעתיד');
+  } else if (Date.parse(out) - Date.parse(inn) > 14 * 3600 * 1000 && !confirm('המשמרת ארוכה: ' + dur(Date.parse(out) - Date.parse(inn)) + ' שעות. התאריכים נכונים?')) return;
+  const kind = $('fWs').checked ? 'workshop' : null;
+  const ok = change(n => {
+    let e = editing && n.entries.find(x => x.id === editing.id);
+    if (!e) { e = { id: newId() }; n.entries.push(e); }
+    e.in = inn; e.out = out;
+    if (kind) e.kind = kind; else delete e.kind;
+  });
+  if (!ok) return bad('לא נשמר');
+  month = dayKey(inn).slice(0, 7); render(); say(''); $('dlg').close();
+};
+$('fDel').onclick = () => {
+  if (!editing || !confirm('למחוק את המשמרת הזאת?')) return;
+  if (change(n => { n.entries = n.entries.filter(e => e.id !== editing.id); })) { say(''); $('dlg').close(); }
+};
+$('addBtn').onclick = () => openDlg(null);
+$('addWsBtn').onclick = () => openDlg(null, false, true);
+$('backBtn').onclick = () => openDlg(null, true);
+
+$('offBtn').onclick = () => { $('offDate').value = dayKey(nowIso()); $('offLabel').value = ''; $('offDlg').showModal(); };
+$('offCancel').onclick = () => $('offDlg').close();
+$('offForm').onsubmit = (ev) => {
+  ev.preventDefault();
+  const date = $('offDate').value, label = $('offLabel').value.trim() || 'לא עבדתי';
+  if (!validDate(date)) return;
+  if (change(n => { n.off = n.off.filter(d => d.date !== date); n.off.push({ date, label }); })) {
+    month = date.slice(0, 7); render(); $('offDlg').close();
+    say(data.entries.some(e => dayKey(e.in) === date) ? 'ביום הזה יש משמרת, ולכן הסימון לא יוצג.' : '');
+  }
+};
+
+const shift = (m, n) => { const [y, mo] = m.split('-').map(Number); const d = new Date(Date.UTC(y, mo - 1 + n, 1)); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`; };
+$('prev').onclick = () => { month = shift(month, -1); render(); };
+$('next').onclick = () => { month = shift(month, 1); render(); };
+
+// ---------- handing a file to the person ----------
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const safeName = (s) => s.replace(/[\\/:*?"<>|]/g, ' ').replace(/\s+/g, ' ').trim();
+// Same name for Excel and PDF, by the month on screen.
+const fileName = () => safeName(`${data.name} - דוח שעות ${data.place} - ${monthName()} ${month.slice(0, 4)}`);
+// iPhone home-screen apps handle downloads badly, so there the share sheet saves the file.
+async function give(blob, name) {
+  if (isIOS && navigator.canShare) {
+    const file = new File([blob], name, { type: blob.type });
+    if (navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return true; }
+      catch (err) { if (err.name === 'AbortError') return false; }
+    }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  return true;
+}
+
+// ---------- monthly report (Excel and PDF) ----------
+function report() {
+  const list = data.entries.filter(e => dayKey(e.in).startsWith(month));
+  const rows = list.map(e => ({ key: dayKey(e.in), sort: Date.parse(e.in), in: hhmm(e.in), out: e.out ? hhmm(e.out) : 'פתוח', ms: len(e), ws: isWs(e), note: isWs(e) ? 'הנחיית סדנה' : '' }));
+  for (const d of data.off.filter(d => d.date.startsWith(month) && !list.some(e => dayKey(e.in) === d.date))) rows.push({ key: d.date, sort: Date.parse(d.date), in: '', out: '', ms: 0, ws: false, note: d.label });
+  rows.sort((a, b) => a.sort - b.sort);
+  const ws = rows.filter(r => r.ws);
+  const wsMs = ws.reduce((s, r) => s + r.ms, 0), all = rows.reduce((s, r) => s + r.ms, 0);
+  return { rows, ws, wsMs, workMs: all - wsMs, all };
+}
+const heading = () => `${data.name} · ${data.place} · דוח שעות ${monthTitle()}`;
+
+// A zip with stored (uncompressed) files, enough for .xlsx.
+const enc = new TextEncoder();
+const le = (...pairs) => { const out = []; for (const [v, n] of pairs) for (let i = 0; i < n; i++) out.push((v >>> (8 * i)) & 255); return new Uint8Array(out); };
+function zip(files) {
+  const table = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  const crc = (b) => { let c = 0xffffffff; for (const x of b) c = table[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  const body = [], dir = []; let at = 0;
+  for (const [name, text] of Object.entries(files)) {
+    const n = enc.encode(name), d = enc.encode(text), c = crc(d);
+    const meta = [[20, 2], [0x0800, 2], [0, 2], [0, 2], [0x21, 2], [c, 4], [d.length, 4], [d.length, 4], [n.length, 2], [0, 2]];
+    const head = le([0x04034b50, 4], ...meta);
+    dir.push(le([0x02014b50, 4], [20, 2], ...meta, [0, 2], [0, 2], [0, 2], [0, 4], [at, 4]), n);
+    body.push(head, n, d); at += head.length + n.length + d.length;
+  }
+  const dirLen = dir.reduce((s, x) => s + x.length, 0), count = Object.keys(files).length;
+  return new Blob([...body, ...dir, le([0x06054b50, 4], [0, 4], [count, 2], [count, 2], [dirLen, 4], [at, 4], [0, 2])], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+
+function xlsx() {
+  const r = report(), out = [];
+  // styles: 1 header, 2 cell, 3 time, 4 workshop cell, 5 workshop time, 6 title, 7 total time
+  const str = (v, s = 2) => ({ v, s }), time = (ms, s = 3, f) => ({ n: ms / 86400000, s, f });
+  const add = (...cells) => { out.push(cells); return out.length; };
+  add(str(heading(), 6));
+  add(str(`סדנאות: ${r.ws.length} | שעות סדנה: ${dur(r.wsMs)}`, 6));
+  add();
+  const head = () => add(...['תאריך', 'יום', 'כניסה', 'יציאה', 'שעות משמרת', 'שעות סדנה', 'הערה'].map(h => str(h, 1)));
+  const line = (x) => add(str(fullDate(x.key), x.ws ? 4 : 2), str(weekday(x.key), x.ws ? 4 : 2), str(x.in, x.ws ? 4 : 2), str(x.out, x.ws ? 4 : 2),
+    !x.ws && x.ms ? time(x.ms) : str('', x.ws ? 4 : 2), x.ws ? time(x.ms, 5) : str(''), str(x.note, x.ws ? 4 : 2));
+  head();
+  const first = out.length + 1;
+  r.rows.forEach(line);
+  const last = out.length;
+  const sum = (col, ms) => last >= first ? time(ms, 7, `SUM(${col}${first}:${col}${last})`) : time(ms, 7);
+  const t = add(str('סך הכל', 1), str('', 1), str('', 1), str('', 1), sum('E', r.workMs), sum('F', r.wsMs), str('', 1));
+  add(str('סך הכל כולל סדנאות', 1), str('', 1), str('', 1), str('', 1), time(r.all, 7, `E${t}+F${t}`));
+  add(); add(str('ריכוז סדנאות', 6)); head(); r.ws.forEach(line);
+  const xml = (v) => String(v).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '').replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+  const sheet = out.map((cells, i) => `<row r="${i + 1}">${cells.map((c, j) => {
+    const ref = String.fromCharCode(65 + j) + (i + 1);
+    return c.n === undefined ? `<c r="${ref}" s="${c.s}" t="inlineStr"><is><t>${xml(c.v)}</t></is></c>` : `<c r="${ref}" s="${c.s}">${c.f ? `<f>${c.f}</f>` : ''}<v>${c.n}</v></c>`;
+  }).join('')}</row>`).join('');
+  const ns = 'http://schemas.openxmlformats.org', main = `${ns}/spreadsheetml/2006/main`, rel = `${ns}/officeDocument/2006/relationships`;
+  const xf = (font, fill, fmt = 0, border = 1) => `<xf numFmtId="${fmt}" fontId="${font}" fillId="${fill}" borderId="${border}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>`;
+  const fill = (rgb) => `<fill><patternFill patternType="solid"><fgColor rgb="${rgb}"/></patternFill></fill>`;
+  const font = (extra, size = 11) => `<font>${extra}<sz val="${size}"/><name val="Arial"/></font>`;
+  const side = (s) => `<${s} style="thin"><color rgb="FF999999"/></${s}>`;
+  return zip({
+    '[Content_Types].xml': `<Types xmlns="${ns}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`,
+    '_rels/.rels': `<Relationships xmlns="${ns}/package/2006/relationships"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+    'xl/workbook.xml': `<workbook xmlns="${main}" xmlns:r="${rel}"><sheets><sheet name="${month}" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+    'xl/_rels/workbook.xml.rels': `<Relationships xmlns="${ns}/package/2006/relationships"><Relationship Id="rId1" Type="${rel}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${rel}/styles" Target="styles.xml"/></Relationships>`,
+    'xl/styles.xml': `<styleSheet xmlns="${main}"><numFmts count="1"><numFmt numFmtId="164" formatCode="[h]:mm"/></numFmts><fonts count="3">${font('')}${font('<b/>')}${font('<b/>', 14)}</fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fill('FFEEEEEE')}${fill('FFFFE08A')}</fills><borders count="2"><border/><border>${['left', 'right', 'top', 'bottom'].map(side).join('')}</border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="8">${xf(0, 0, 0, 0)}${xf(1, 2)}${xf(0, 0)}${xf(0, 0, 164)}${xf(1, 3)}${xf(1, 3, 164)}${xf(2, 0, 0, 0)}${xf(1, 2, 164)}</cellXfs></styleSheet>`,
+    'xl/worksheets/sheet1.xml': `<worksheet xmlns="${main}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews><cols>${[22, 12, 9, 9, 14, 14, 18].map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${sheet}</sheetData><pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0" footer="0"/><pageSetup paperSize="9" fitToHeight="0"/></worksheet>`,
+  });
+}
+
+// PDF: the report is drawn on A4 canvases (the browser lays out the Hebrew) and wrapped in a PDF.
+// No print window: it is unreliable in home-screen apps.
+const PW = 1240, PH = 1754, M = 70, LINE = 40; // A4 at 150 dpi
+function drawPages() {
+  const r = report(), pages = [];
+  let c, g, y;
+  const newPage = () => {
+    c = document.createElement('canvas'); c.width = PW; c.height = PH; pages.push(c);
+    g = c.getContext('2d'); g.direction = 'rtl'; g.textAlign = 'right'; g.textBaseline = 'middle';
+    g.fillStyle = '#fff'; g.fillRect(0, 0, PW, PH); y = M;
+  };
+  const text = (t, size, bold) => { g.font = `${bold ? 700 : 400} ${size}px Arial, sans-serif`; g.fillStyle = '#000'; g.fillText(t, PW - M, y + size / 2, PW - 2 * M); y += size + 18; };
+  const cols = [170, 160, 120, 120, 120, 410]; // right to left
+  const row = (cells, bg, bold) => {
+    let x = PW - M;
+    g.font = `${bold ? 700 : 400} 22px Arial, sans-serif`;
+    cells.forEach((v, i) => {
+      x -= cols[i];
+      if (bg) { g.fillStyle = bg; g.fillRect(x, y, cols[i], LINE); }
+      g.strokeStyle = '#999'; g.strokeRect(x, y, cols[i], LINE);
+      g.fillStyle = '#000'; g.fillText(String(v), x + cols[i] - 10, y + LINE / 2, cols[i] - 16);
+    });
+    y += LINE;
+  };
+  const table = (title, rows) => {
+    const head = () => row(['תאריך', 'יום', 'כניסה', 'יציאה', 'שעות', 'הערה'], '#eee', true);
+    if (y + 60 + 2 * LINE > PH - M) newPage();
+    y += 16; text(title, 28, true); head();
+    for (const x of rows) {
+      if (y + LINE > PH - M) { newPage(); head(); }
+      row([fullDate(x.key), weekday(x.key), x.in, x.out, x.ms ? dur(x.ms) : '', x.note], x.ws ? '#ffe8a3' : null, x.ws);
+    }
+  };
+  newPage();
+  text(heading(), 36, true);
+  text(`משמרות: ${dur(r.workMs)}   |   סדנאות (${r.ws.length}): ${dur(r.wsMs)}   |   סך הכל: ${dur(r.all)}`, 26);
+  if (r.ws.length) table('ריכוז סדנאות', r.ws);
+  table('כל הרישומים', r.rows);
+  return pages;
+}
+function pdf() {
+  const jpgs = drawPages().map(c => Uint8Array.from(atob(c.toDataURL('image/jpeg', 0.92).split(',')[1]), ch => ch.charCodeAt(0)));
+  const chunks = [], offsets = []; let size = 0;
+  const put = (x) => { const b = typeof x === 'string' ? enc.encode(x) : x; chunks.push(b); size += b.length; };
+  const obj = (n, dict, stream) => {
+    offsets[n] = size; put(`${n} 0 obj\n${dict}\n`);
+    if (stream) { put('stream\n'); put(stream); put('\nendstream\n'); }
+    put('endobj\n');
+  };
+  put('%PDF-1.4\n');
+  obj(1, '<</Type/Catalog/Pages 2 0 R>>');
+  obj(2, `<</Type/Pages/Count ${jpgs.length}/Kids[${jpgs.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}]>>`);
+  jpgs.forEach((jpg, i) => {
+    const n = 3 + i * 3, draw = 'q 595 0 0 842 0 0 cm /I Do Q';
+    obj(n, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${n + 2} 0 R>>>>/Contents ${n + 1} 0 R>>`);
+    obj(n + 1, `<</Length ${draw.length}>>`, draw);
+    obj(n + 2, `<</Type/XObject/Subtype/Image/Width ${PW}/Height ${PH}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>`, jpg);
+  });
+  const count = 3 + jpgs.length * 3, xref = size;
+  put(`xref\n0 ${count}\n0000000000 65535 f \n`);
+  for (let n = 1; n < count; n++) put(`${String(offsets[n]).padStart(10, '0')} 00000 n \n`);
+  put(`trailer\n<</Size ${count}/Root 1 0 R>>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(chunks, { type: 'application/pdf' });
+}
+$('xlsBtn').onclick = () => { load(); if (!broken) give(xlsx(), `${fileName()}.xlsx`); };
+$('pdfBtn').onclick = () => { load(); if (!broken) give(pdf(), `${fileName()}.pdf`); };
+
+// ---------- settings, backup, restore ----------
+function openSettings() {
+  const first = !data.name || !data.place;
+  $('setTitle').textContent = first ? 'ברוכים הבאים' : 'הגדרות';
+  $('sName').value = data.name; $('sPlace').value = data.place;
+  $('sCancel').hidden = first;
+  $('backupBox').hidden = first;
+  $('backupBtn').hidden = first;
+  $('sMsg').textContent = '';
+  showLastBackup();
+  if (!$('setDlg').open) $('setDlg').showModal();
+}
+const showLastBackup = () => { $('lastBackup').textContent = data.backupAt ? `גיבוי אחרון: ${fullDate(dayKey(data.backupAt))}` : 'עוד לא נעשה גיבוי'; };
+$('setBtn').onclick = openSettings;
+$('sCancel').onclick = () => $('setDlg').close();
+// The first setup cannot be dismissed with the back button or Escape.
+$('setDlg').addEventListener('cancel', (ev) => { if (!data.name || !data.place) ev.preventDefault(); });
+$('setDlg').addEventListener('close', () => { if (!broken && (!data.name || !data.place)) openSettings(); });
+$('setForm').onsubmit = (ev) => {
+  ev.preventDefault();
+  const name = $('sName').value.trim(), place = $('sPlace').value.trim();
+  if (!name || !place) { $('sMsg').textContent = 'צריך שם ומקום עבודה'; return; }
+  if (!change(n => { n.name = name; n.place = place; })) { $('sMsg').textContent = 'לא נשמר. בדקו שהדפדפן לא במצב פרטי.'; return; }
+  // Ask the browser not to clear this site's data on its own.
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  $('setDlg').close();
+};
+$('backupBtn').onclick = async () => {
+  load();
+  if (broken) return;
+  const at = nowIso();
+  const blob = new Blob([JSON.stringify({ app: KEY, ...data, backupAt: at }, null, 2)], { type: 'application/json' });
+  if (await give(blob, safeName(`גיבוי שעון - ${data.name} - ${dayKey(at)}`) + '.json')) { change(n => { n.backupAt = at; }); showLastBackup(); }
+};
+$('restoreBtn').onclick = () => $('restoreFile').click();
+$('restoreFile').onchange = async () => {
+  const file = $('restoreFile').files[0];
+  $('restoreFile').value = '';
+  if (!file) return;
+  let next;
+  try {
+    const raw = JSON.parse(await file.text());
+    if (raw.app !== KEY) throw new Error('bad');
+    next = clean(raw);
+  } catch (_) { $('sMsg').textContent = 'זה לא קובץ גיבוי של השעון'; return; }
+  load();
+  if (!confirm(`בגיבוי ${next.entries.length} משמרות. הן יחליפו את ${data.entries.length} המשמרות שבמכשיר. להמשיך?`)) return;
+  if (!save(next)) { $('sMsg').textContent = 'השחזור נכשל'; return; }
+  broken = false; month = null; say(''); render(); $('setDlg').close();
+};
+
+// ---------- install hint, offline, start ----------
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if (!standalone) {
+  // On iPhone the installed app has its own storage, so install first and only then record.
+  $('install').textContent = isIOS ? 'באייפון: קודם כפתור שיתוף ⬆ ואז "הוסף למסך הבית". לרשום שעות רק מהאייקון שנוסף.'
+    : /Android/.test(navigator.userAgent) ? 'להוספה למסך הבית: תפריט ⋮ ואז "הוספה למסך הבית" או "התקנת האפליקציה".' : '';
+  $('install').hidden = !$('install').textContent;
+}
+function refresh() { load(); render(); }
+setInterval(tick, 1000);
+setInterval(refresh, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+addEventListener('storage', refresh);
+refresh();
+if (!broken && (!data.name || !data.place)) openSettings();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
